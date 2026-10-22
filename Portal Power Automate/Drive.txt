@@ -1,0 +1,179 @@
+Seccion;Nombre Archivo;ID Archivo;Tipo
+1;01. Presentación.mp4;1NG0HrRRAW1yCijjmwKaHClVv_T1MFEsD;video/mp4
+1;01. Presentación.srt;170MV3-8fsqtQD6z0m7SoD9NRp-oKwEKf;application/octet-stream
+1;02. Introducción al curso.mp4;1IHpKrpFkFXFhAo4VaTDkrLFjuBnhr4MO;video/mp4
+1;02. Introducción al curso.srt;1rKiCG75E99TOxV9aINgYV8CNiep4BRL_;application/octet-stream
+1;02.1 Noticia en Gartner;1VxnxPM4dUlYkL2QPSgozgREJl0p6Hr-n;application/octet-stream
+1;03. Que vamos a ver en el curso.mp4;1v8p_jdXV-yOlNLTw1JWmHvLSzhGEBn-o;video/mp4
+1;03. Que vamos a ver en el curso.srt;1iPwjj4zFaRbjdGCXQGmxZ36_xiD6xd7b;application/octet-stream
+1;04. A quien va dirigido este curso.mp4;17Q42bd33PZbwiwUZsd9b5uF0maucyjYY;video/mp4
+1;04. A quien va dirigido este curso.srt;1ySEjLvgh3FI-b_qaNBOUXJ1lHUCnMfcr;application/octet-stream
+2;01. Que es Power Platform y Power Automate.mp4;1IXqpFxkUSxVL0G9Op9TsvHU7FlbvAp5w;video/mp4
+2;01. Que es Power Platform y Power Automate.srt;1ub0QYcDrz3OeOC_0tjG-IWS1OSlnOJbm;application/octet-stream
+2;02. Que son los Citizen developers y los Pro developers.mp4;1YPdzf8HVeBNqs6CSiw3ph7QObTN1_8bN;video/mp4
+2;02. Que son los Citizen developers y los Pro developers.srt;1n-gvR3qMdqAYXX8jRCTqG5Pc1HVX-nr0;application/octet-stream
+2;03. Cuestionario 1 Conceptos básicos.html;18fCZmfFifFmFtYmNW5Yil4I3LrflABC0;text/html
+2;04. Licenciamiento de Power Automate.mp4;1wXIWJNKpPRxWaT78KNWJTa715ZgGiJo1;video/mp4
+2;04. Licenciamiento de Power Automate.srt;1XkXexspCmofBXkAbnapFlUze-Z0nEV5L;application/octet-stream
+2;04.1 Precios de Power Automate.html;1q-sjKh5HIMlmGz16rRZkTm9RN9_xvcbY;text/html
+2;04.2 Tipos de licencias de Power Automate.html;1yJuQyejrYjNFDxkUxCkn8XBOUBSygg99;text/html
+2;05. Precios y otras consideraciones del licenciamiento.mp4;1vKxAb44owQd6yH3BTzgWKGUcbNsljdg_;video/mp4
+2;05. Precios y otras consideraciones del licenciamiento.srt;1BIhe5jUJdqVlKHAiMH3qYozs1ThIY_-C;application/octet-stream
+2;06. Cuentas de prueba (trial).mp4;1Tww-R8uOmLJcXdfM16PglHDKAZAe37qA;video/mp4
+2;06. Cuentas de prueba (trial).srt;10KucTGDVb9-fB_bPXWrArbKqPqpxOTdw;application/octet-stream
+2;06.1 Power Automate página principal. Crear cuenta trial..html;1H5ATBrP0jX8Bfev7De5SZJRpgDUaN3zp;text/html
+2;07. Crear una cuenta tipo onmicrosoft y cuenta trial.mp4;1o3u0Yc-5OCxWNN8Yyo_K7M7NY6ROw_Oa;video/mp4
+2;07. Crear una cuenta tipo onmicrosoft y cuenta trial.srt;11SsebOQi99tVYMjavb6aDmKTDk0cHM5X;application/octet-stream
+2;08. Cuentas de desarrollador.mp4;1fpUcwDqIvNwIAPmg8B-_4wPlhfpOgbpR;video/mp4
+2;08. Cuentas de desarrollador.srt;1Cd6XS2spIRyYDNS7n0EFrpfWml7L8P2o;application/octet-stream
+2;08.1 Crear cuenta desarrollador.html;1BATVywiqYX0P1jQ3vC0Tayj1Ju59uGjk;text/html
+2;09. Inciso sobre la creación de cuentas de desarrollador.mp4;1K21slI0SxeCSpFxHwTeUSZLKgw0Ozwwh;video/mp4
+2;09. Inciso sobre la creación de cuentas de desarrollador.srt;1WoXFuoMHAqpiXmqNLzE1Bdx6ExC6n6_G;application/octet-stream
+2;10. Crear una cuenta de desarrollador (con sorpresa incluida).mp4;1Gl0dNZcaxMTmetqdNQII-1cWq2dkfUXb;video/mp4
+2;10. Crear una cuenta de desarrollador (con sorpresa incluida).srt;1QizjGap5Oy4VY1iWaO0kFeXvuLi0yrMh;application/octet-stream
+2;11. Simulando la creación de una cuenta de desarrollador.mp4;1s_438gQ7QAqo9vVearAmZwBeKxf-vJhe;video/mp4
+2;11. Simulando la creación de una cuenta de desarrollador.srt;15iJ1dye8-v_fGIQzraGK5aZsFkWnfjtJ;application/octet-stream
+2;12. Nota final sobre las cuentas de desarrollador.mp4;1mawDwdEY2xMgISWQX2KkeC5TSKV-Jb-1;video/mp4
+2;12. Nota final sobre las cuentas de desarrollador.srt;1gadMiJQ1Y9nMEeHzj0MifG5NCijweDMZ;application/octet-stream
+2;13. Primer vistazo al portal de creación de Power Automate.mp4;1H69ZBhR5XOlXacjtBo9AqY_xgSieJuwu;video/mp4
+2;13. Primer vistazo al portal de creación de Power Automate.srt;1g3YXs9jAuBdPbbo2y2a4T-XZ62KV9-zI;application/octet-stream
+2;14. Que son los entornos en Power Automate.mp4;1DK9XIhdjVsn3X83cFL_mKnud_j1SB6j_;video/mp4
+2;14. Que son los entornos en Power Automate.srt;15kwzP9jJqt3e0kTVSe4hj2FhPqPaCbtg;application/octet-stream
+2;15. Gestión de los entornos.mp4;1fu1sKtXqyCZWzB6ny46aBltDXJLx5uCd;video/mp4
+2;15. Gestión de los entornos.srt;1FeKPVevU2JwUgny4Ure0qUtkuW0iTPF9;application/octet-stream
+2;16. Creación de un entorno.mp4;1I0UCHNCcaTdjnjLqiR1oczKbsjnwWcbT;video/mp4
+2;16. Creación de un entorno.srt;1zc1rHSbEyuZiVyqsCf3pSMdQmiFCF6Dw;application/octet-stream
+2;17. Eliminación de un entorno.mp4;1mjRwgbsUJXO5MTImxILJzQtZxjKBcZY8;video/mp4
+2;17. Eliminación de un entorno.srt;1Ms7MQlTzIqhe2m_R2Qw8UMLEaYAyoZTP;application/octet-stream
+2;18. Administración de entornos.mp4;14jZPxxQiSEr5TPIdc27u6Uc0bwyEbVmD;video/mp4
+2;18. Administración de entornos.srt;1bRelxfUWVNnFhcY85Ce6_5QOaZAAXCC9;application/octet-stream
+2;19. Soluciones.mp4;1Suil87oJIwfqYxkkyuBBfCKKvn4P9bgA;video/mp4
+2;19. Soluciones.srt;1FNPW5p6kUfrxQ54cHtqkMhBR8A1VS_Jz;application/octet-stream
+2;20. Publicadores.mp4;1agRUatXQ5MU-EUofo7N0dhcSKrOcsWAD;video/mp4
+2;20. Publicadores.srt;1WOFkb-IzJHrbBiUFjE0VZ8yACujd85ja;application/octet-stream
+2;21. Creación de un publicadores y soluciones.mp4;1iKmLwkdvmMVDwT11ExQIe1Kf-wP2ZtG7;video/mp4
+2;21. Creación de un publicadores y soluciones.srt;1MA7E_vRHl68tLYtHa-67rv4Oav54KNus;application/octet-stream
+2;22. Flujos de trabajo.mp4;1iIIQssOLOqAxULrjJUF_YxRCJHhdHpMZ;video/mp4
+2;22. Flujos de trabajo.srt;1kisqjMOm9lIJm8WPS4RuXxgNfDcsxBRS;application/octet-stream
+2;23. Entendiendo las variables y los tipos de datos.mp4;1IY7FbNWtvp4-9lKoXiYvEMhR-Whug-qJ;video/mp4
+2;23. Entendiendo las variables y los tipos de datos.srt;1kJEZQsLhK2xCKoAPcSfg1H5ERZjcwF7P;application/octet-stream
+2;24. Entendiendo los condicionales.mp4;1sHXXntzid1AHuJPUrq0U2SchEsBgUavX;video/mp4
+2;24. Entendiendo los condicionales.srt;1czPQ_5PYAsj6C3n9UFTULdAD-gOSzsQ4;application/octet-stream
+2;25. Entendiendo los bucles.mp4;1hOpYVEjab5sDUu30ZT4SqQ1O4J6TE8KF;video/mp4
+2;25. Entendiendo los bucles.srt;1D6ZJgLOWKtNlGgPnBNZWlU6m7qQ1dWLH;application/octet-stream
+3;01. Que son los flujos de nube y cuando usarlos.mp4;1BL2bGki2JNxEnAPr-7dDVUHGrT32WWCV;video/mp4
+3;01. Que son los flujos de nube y cuando usarlos.srt;1eubN3AzG229TcGkatkvsEi3i17_DN0VQ;application/octet-stream
+3;02. Antes de crear nuestro primer flujo.mp4;1XyfV2qfJn7DlrZX2xo1_zHhra7MXkvHC;video/mp4
+3;02. Antes de crear nuestro primer flujo.srt;1c97ck4mKIg_XtGi_ynHZ7VcqlPdXS6NY;application/octet-stream
+3;03. El portal de Power Automate y el nuevo diseñador de flujos.mp4;1dUpozcACvCzLEmc1c4pPGMI-Txc_8fxn;video/mp4
+3;03. El portal de Power Automate y el nuevo diseñador de flujos.srt;1-gip01U7PezAP0wdOUjt_W4ST97wOblN;application/octet-stream
+3;04. Primer flujo (flujos instantáneos).mp4;1A0heYktJ4_RYw-fegvQZKsmOBaH803o6;video/mp4
+3;04. Primer flujo (flujos instantáneos).srt;1grGTOwDeiL81FYl7jhxbLhhoem2-yX4g;application/octet-stream
+3;05. Probar los flujos.mp4;1rpZLAcV0XZdE4P2rm_9J9GUOABeakeXU;video/mp4
+3;05. Probar los flujos.srt;1MSQEsNtubH7OI-jtDil2LDuth_tV4ftC;application/octet-stream
+3;06. Consideraciones finales del primer flujo.mp4;1Du-l3v7_luqR44mszCxGHNNLGROGljUK;video/mp4
+3;06. Consideraciones finales del primer flujo.srt;1ZSmKWLlbdVBftrOMLmU7WCwmem1oFyVN;application/octet-stream
+3;07. Flujos programados.mp4;1w3KKtqTJdBFPikjZzJLemXGs7QpbsdLF;video/mp4
+3;07. Flujos programados.srt;1s_BEC_DK40y0BAjet0k67KFN2e01NO1L;application/octet-stream
+3;08. Describir para diseñar flujo.mp4;1dBAVwS1uQAXRrfvyCrKpse4klMF-lEOK;video/mp4
+3;08. Describir para diseñar flujo.srt;12ncUR7iHe0Kio_8Jo8WkKg3ONg8V347T;application/octet-stream
+3;09. Flujos automáticos.mp4;1i-iI7EZ0YCDbhB_yanQ_B0SlBPNpXjw8;video/mp4
+3;09. Flujos automáticos.srt;1jdlAgLktlU9K5erbGOmksIR35vyilrut;application/octet-stream
+3;10. Flujos desde plantillas.mp4;1Su7uBHhoIYQwd318rXLJ_IuGy8IcIstv;video/mp4
+3;10. Flujos desde plantillas.srt;18lbCDZx39RHgTd9aYyYEswTupRVfEsuH;application/octet-stream
+3;11. Datos dinámicos.mp4;1St-Ut-qKqTrwTGfxamFvXM2KLZ6Of82a;video/mp4
+3;11. Datos dinámicos.srt;1r0IwnG3kQ0ZKzwI9pkvJDDHq9tTnuzyl;application/octet-stream
+3;12. Funciones de expresión.mp4;1nlL0ettPLdPu1pQMKvx40GTQkyhq0pyF;video/mp4
+3;12. Funciones de expresión.srt;1KAnzQFAHgreMEEXmOHo34nMIqGpMo7Gn;application/octet-stream
+3;12.1 Guía de referencia de las funciones de expresión de flujo de trabajo en Azure Logic Apps y Power Automate.html;1MaHnhrrlFM0bwKE5gpqLJ2YLQlx6JjPp;text/html
+3;13. Variables.mp4;1WJCfx46lqCU55W_hCTO_NtL7M4PkS2a8;video/mp4
+3;13. Variables.srt;1XWux4MJU1c78PlGGwwPAZ00tpSSNG24y;application/octet-stream
+3;14. Control - Condiciones.mp4;1E4CVdmdkoDjnSikZxaRx4HoDLIoDzrmy;video/mp4
+3;14. Control - Condiciones.srt;1MIv37GvReTVcVCzF5wiAGiG4jUrEQrOK;application/octet-stream
+3;15. Control - Bucles.mp4;1E9SKMyaN6vq_lQN6kHDcOi9anRrJkrfQ;video/mp4
+3;15. Control - Bucles.srt;1RMRTrnKthG0etTnT5m0QPDNvRwYlQqfw;application/octet-stream
+3;16. Control - Switch.mp4;1CVyK6t9llCAj_KesbEDG8dZj9xGJarcY;video/mp4
+3;16. Control - Switch.srt;1Oc3Fj1_hjifvS472YqBdVz2CY4X21C-v;application/octet-stream
+3;17. Control - Terminar flujo.mp4;1MnXcmvGwAffZrrO6sZJO0Ppjeyl4Ksq2;video/mp4
+3;17. Control - Terminar flujo.srt;1Hui2usxE5tGb9MINml1Jx3lz02es7wTY;application/octet-stream
+3;18. Control - Scopes.mp4;1OioWmqekIGE10LRUqPcRsjn5TX3Qzg4e;video/mp4
+3;18. Control - Scopes.srt;1Ckv5FG0m3uopks_RCx39gLV77h4qpjB9;application/octet-stream
+3;19. Compose.mp4;1rPpc-gMI61lNVWBB7LBq7SxYRqlzyUfl;video/mp4
+3;19. Compose.srt;1n4daG5U4RvPZ_ZJckFXTD2ug4bhSnPE5;application/octet-stream
+3;20. ¿Qué es JSON y por que es importante.mp4;1vlWr9vhQWAcR5-dvEU_SeXyjgLBhNSPM;video/mp4
+3;20. ¿Qué es JSON y por que es importante.srt;1QDETXjhDL2lm1hLVJbtcwO_nlSFvqIld;application/octet-stream
+3;21. Trabajar con JSON en Power Automate.mp4;1jshhn39xH6t0kyKUbM2MzhkilSavBY71;video/mp4
+3;21. Trabajar con JSON en Power Automate.srt;1hNm_iWDMdCIk8_JQaNiQfFQRoSOSDtc9;application/octet-stream
+3;22. Gestión de conexiones.mp4;1iqhVIcn6Bi7tCDABX0cmJE39QLiBldIR;video/mp4
+3;22. Gestión de conexiones.srt;15Gk4M9hEiXj2kjOrnGy15uxb0VbJQ76x;application/octet-stream
+3;23. Gestión de errores.mp4;1mil-yzsRMbc97_fhRo9kEMxLj5Ffyvsv;video/mp4
+3;23. Gestión de errores.srt;1tbZ-18n4v5V-Gitlm5EPSi_L33bpTihl;application/octet-stream
+3;24. Trabajar con Email - Recepción de correos.mp4;16sxjo98iKQ_P5rGxkpSGl8ZjfDwrNKhH;video/mp4
+3;24. Trabajar con Email - Recepción de correos.srt;100Ys1IVeBGfpZhV01OwaJ5uAylVc0PKE;application/octet-stream
+3;25. Trabajar con Email - Envío de correos.mp4;1JX2GPBrzKN3BWE0cQz0J0ANUJWXg4F8Q;video/mp4
+3;25. Trabajar con Email - Envío de correos.srt;1M7FiH_X0YktJTLukgqPG9p8oC-bcWD3D;application/octet-stream
+3;26. Trabajar con Sharepoint y Excel On-Line.mp4;1nr4ofDs_yrBRaPqMvQf0ld4yLN2AdHSy;video/mp4
+3;26. Trabajar con Sharepoint y Excel On-Line.srt;1hM0y3GcDGyrZ5vuAbJ0xHVXymLpz5Eq1;application/octet-stream
+3;27. Compartir flujos.mp4;1Oago3oNhaBCQJQwlbSqKAR6IeIyBydaw;video/mp4
+3;27. Compartir flujos.srt;1JvKaDxZ1e8xYBtAY0XCV0C2tf6Utz7Ff;application/octet-stream
+4;01. Que son los flujos de aprobación y casos de uso.mp4;1HICkjr-u4sPlUcvXLr-OTsjnLvQR78Oa;video/mp4
+4;01. Que son los flujos de aprobación y casos de uso.srt;1uh0zErWEqXujHebAXMCrnPcy1_y3sZWX;application/octet-stream
+4;02. Creando un flujo de aprobación por correo electrónico.mp4;1sA8FZ0rCGhTsFZf39Aagwvl3MM8fkg9N;video/mp4
+4;02. Creando un flujo de aprobación por correo electrónico.srt;1BSU7bwGRzjx10PJAPpoGCFH18fdT0O44;application/octet-stream
+4;03. Controlar la respuesta de un flujo de aprobación.mp4;1MeHBEyVRuA20FrvOAkOOgHktNOxQQmin;video/mp4
+4;03. Controlar la respuesta de un flujo de aprobación.srt;1jTNDGReBElsap3U4LlcUW5yElgHrvT3C;application/octet-stream
+4;04. Aprobadores de fuera de la organización.mp4;1vmq7F0jXLb7_1zlHGPH9IMXBC8fdkF7E;video/mp4
+4;04. Aprobadores de fuera de la organización.srt;1wmDhjWi5k3uuJsRaO0sPN8Rc_G6Zai8j;application/octet-stream
+4;05. Flujos de aprobación en Teams.mp4;1YKcxjAhkatBKv-XC98CN1RUJBNdhzcGT;video/mp4
+4;05. Flujos de aprobación en Teams.srt;1uLkbqz0J50jMrmjfT9Lp5o-m9XGfCjW-;application/octet-stream
+5;01. Presentación del módulo (novedad).mp4;1R2N5e-IWRPTvQwSHi1yQfBoUp5-dw6zv;video/mp4
+5;01. Presentación del módulo (novedad).srt;1r58EYKzhVrNLkoi3-Fl0rVBKZR6hN0Ya;application/octet-stream
+5;02. Reutilización con flujos secundarios (novedad).mp4;13p4QlqXEyH-Rr0my2Hr5VZTegkZsaQ-M;video/mp4
+5;02. Reutilización con flujos secundarios (novedad).srt;1Hq6OdNBz-0aYmyqh8DgZYIA_mgOsOxXQ;application/octet-stream
+5;03. Historial de de cambios en los flujos (novedad).mp4;18rh2wOLo9TOudPqGgZMFOaMZVlA3Cqor;video/mp4
+5;03. Historial de de cambios en los flujos (novedad).srt;18M9nnVyxVFfvsJO5bw4UmwF9A_EVMbvd;application/octet-stream
+5;04. Historial de ejecuciones de los flujos (novedad).mp4;1V0_LtwXCF6Kj76duoAbgaZ3TcpbowhPu;video/mp4
+5;04. Historial de ejecuciones de los flujos (novedad).srt;1I7C5cKJXLKNTjBB6Gdek1Xbqcc0CyJA6;application/octet-stream
+6;01. Que son las funciones en Power Automate.mp4;1vYkeHAJLAYlaK_Z2M-qiYT5JtbveDZPF;video/mp4
+6;01. Que son las funciones en Power Automate.srt;1fWKxI-WW4boZOJgzIy_o047qEBaJLP7Z;application/octet-stream
+6;02. Funciones para manipular texto - Trim.mp4;1xk19AlUd5xlsw3FPiDxf1gHNFvF6Rxj7;video/mp4
+6;02. Funciones para manipular texto - Trim.srt;1D-pnJ4HDwcXEBxAP5s4ijlZfw1xjqP1m;application/octet-stream
+6;03. Funciones para manipular texto - Split.mp4;1thYpKXYVVENS7tXwF99ACIhFpLCl93NY;video/mp4
+6;03. Funciones para manipular texto - Split.srt;11TUoO6S50EYgJyWu92IUKEZxnJ1-1rw1;application/octet-stream
+6;04. Funciones para manipular array - Join.mp4;1J3LqIyaZfypNx1II67lswyBh0B7XK13O;video/mp4
+6;04. Funciones para manipular array - Join.srt;1nk_Qjxj6L6DRADCWtpSlPFR4iksh0nTr;application/octet-stream
+6;05. Funciones para manipular array - First y Last.mp4;1nXKVtihp0gghlw037YWdQ57Pwl5TwAWC;video/mp4
+6;05. Funciones para manipular array - First y Last.srt;1Zs1EOyiQxYz0qRceQKgNioR3s0M1YrVk;application/octet-stream
+6;06. Funciones para manipular array - Take.mp4;1RiOP2dsA3ZkVzTAKSA5p6MSMMXu1VMH9;video/mp4
+6;06. Funciones para manipular array - Take.srt;1Er54CavaA4KlOpEzWSzVBtW0Efr6ICE9;application/octet-stream
+6;07. Funciones para manipular array - Skip.mp4;1cYxw99NMXYEJLEAp8Ih5jPO3IHzA15Ms;video/mp4
+6;07. Funciones para manipular array - Skip.srt;1Ue2NjmPFFL6IUFzfaeb4mN8Gs2BJW59R;application/octet-stream
+6;08. Funciones para manipular array - Length.mp4;19NFrax-v9gMvR4Zb3synSuOpS5_sUxAc;video/mp4
+6;08. Funciones para manipular array - Length.srt;1uKrMiGqgJ_3F6Tp1-5Ir7LLY6BH4uLw4;application/octet-stream
+7;01. Soluciones manejadas y no manejadas.mp4;1d-avKLr3sc9pwCmePehe5T5becNFz1Sy;video/mp4
+7;01. Soluciones manejadas y no manejadas.srt;1HI2a8MOsAJks33n2FnSffzEc9VV-GqTn;application/octet-stream
+7;02. Exportar solución.mp4;1_Xs4uPoI_2p7pNdbyuQI3NyVnR8mPoz5;video/mp4
+7;02. Exportar solución.srt;1Ry7ixmen6VQ8mtFqGg8DS3Q3BC6cJLWa;application/octet-stream
+7;03. Importar solución.mp4;1xp9rHyCYqTmZdUxhpXYkppg_nwLObcvj;video/mp4
+7;03. Importar solución.srt;111vOIE8qeXtXa6MfD0JeZ8NsSrTZI3tE;application/octet-stream
+7;04. Variables de entorno.mp4;1qWJcr09cXadp-BwVIG_Kt-jZX1_lRbD6;video/mp4
+7;04. Variables de entorno.srt;1b0_PM4pog6X8MRLu4AsCn_bMFawRGeB1;application/octet-stream
+7;05. Automatizar despliegue con Azure DevOps.mp4;1BD7tb4Yp4gcRCE8xHt9QsOV2O62Ys94J;video/mp4
+7;05. Automatizar despliegue con Azure DevOps.srt;1vGZECjxGrfUB-BYT0ZORAM7QyUNjGZH8;application/octet-stream
+7;06. ¿Por que Azure DevOps.mp4;1lW8eEoC5qYVt5bjfpkUk5wdsLak6X7Ja;video/mp4
+7;06. ¿Por que Azure DevOps.srt;1z55kFRwAPZLqPp3lR-M2YvaCwgKyAoDw;application/octet-stream
+7;07. Crear nueva cuenta de Azure DevOps.mp4;1cl5t2CdDdCo2Av4H_NB3qrweUEdSJbGV;video/mp4
+7;07. Crear nueva cuenta de Azure DevOps.srt;1pw6PwSJBx8v8HxXr4QMiwUkGGH-Tt7E8;application/octet-stream
+7;07.1 Crear una cuenta en Azure DevOps.html;1nwRIs2FxsExNV3BCjwexdzPkotwz-n4a;text/html
+7;08. Crear identidades (aplicaciones de usuario).mp4;1FwZ6OctHSJouIfSuxF_XBZl2-GgI_d4p;video/mp4
+7;08. Crear identidades (aplicaciones de usuario).srt;19OU3hEghotWaHDK6aaAhxVMnposrma_s;application/octet-stream
+7;09. Gestionar y configurar las identidades en Power Platform.mp4;1TZJiG7BHjhQrIBEOtVhtODIEDJfaXPRt;video/mp4
+7;10. Crear un nuevo proyecto en Azure DevOps.mp4;16GXIFVpInlKiOe7jNzHqjtDy5lZMYbx6;video/mp4
+7;10. Crear un nuevo proyecto en Azure DevOps.srt;16bJiiyw4xzdij6M4FkytsPnLd7-msybi;application/octet-stream
+7;11. Configurar la identidad en Azure DevOps (conexiones de servicio).mp4;1dP_iAe6mmg8tRXCbx-FIKFG6xcGXt12W;video/mp4
+7;11. Configurar la identidad en Azure DevOps (conexiones de servicio).srt;1CEfeLMiJdluBbd1Tkyc5W1PjHkHHJOj3;application/octet-stream
+7;12. Crear una pipeline para automatizar el despliegue I.mp4;1_tQCD9gk1GGrSkGa_H7SEzbQm_ie3fXZ;video/mp4
+7;13. Crear una pipeline para automatizar el despliegue II - Artefactos.mp4;18Gv81xt26Nedgm0-99oF78Q3wGki5z-b;video/mp4
+7;13. Crear una pipeline para automatizar el despliegue II - Artefactos.srt;1M3Su47m4ttpLyIDRZcbt1AISKYuYoEp5;application/octet-stream
+7;14. Crear una release para automatizar el despliegue.mp4;1Hkosl7fGRIVpveNFBlSz5cPmHsymi9zF;video/mp4
+7;14. Crear una release para automatizar el despliegue.srt;1PIhwa2Epwx1CTD3sKreScXKT8Ypzz7Py;application/octet-stream

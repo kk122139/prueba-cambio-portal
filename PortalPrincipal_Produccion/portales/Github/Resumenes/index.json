@@ -1,0 +1,86 @@
+{
+  "Seccion_1": [
+    "01_Porque_Necesito_un_Control_de_Versiones.md",
+    "02_Sistema_Control_Versiones_Centralizada_vs_Distribuida.md",
+    "03_Acerca_del_Curso_y_Valoracion.md",
+    "04_Instalacion_Configuracion_Herramientas_Curso.md",
+    "05_Crear_una_Cuenta_en_GitHub.md",
+    "06_Configuracion_Inicial_de_Git.md"
+  ],
+  "Seccion_2": [
+    "01_comandos_basicos_y_ciclo_de_vida.md",
+    "02_practica_de_comandos_git.md",
+    "03_git_clone.md",
+    "04_git_stage.md",
+    "05_git_commit_y_mas_opciones.md",
+    "06_git_log_y_mas_opciones.md",
+    "07_Git_Push_y_GitHub.md",
+    "08_Trabajo_con_Otros_Usuarios_y_Commits.md",
+    "09_Git_Pull_y_GitHub.md",
+    "10_Git_Fetch.md",
+    "11_Flujo_de_Trabajo_Git.md",
+    "12_Sincronizacion_Git.md"
+  ],
+  "Seccion_3": [
+    "01_Introduccion.md",
+    "02_Crear_una_Rama.md",
+    "03_Renombrar_y_Borrar_Ramas.md",
+    "04_Fusionar_Ramas_Merge.md",
+    "05_Crear_Rama_y_Git_Checkout.md",
+    "06_Comando_Switch.md",
+    "07_Conflictos_al_Fusionar_Ramas.md",
+    "08_Practica_Conflictos_al_Fusionar_Ramas.md",
+    "09_Que_es_Fast_Forward.md"
+  ],
+  "Seccion_4": [
+    "01_Configurar_e_Iniciar_Nuevo_Repositorio.md",
+    "02_Git_Checkout_y_Detached_Head.md",
+    "03_Git_Restore.md",
+    "04_Git_Reset.md",
+    "05_Git_Revert.md",
+    "06_Git_Ignore.md",
+    "07_Configuracion_de_GitHub_y_Git_Push.md",
+    "08_Git_Tags.md",
+    "09_Git_Fetch.md",
+    "10_Git_Stash.md",
+    "11_Pull_Request_en_GitHub.md",
+    "12_Resolver_Conflictos_en_GitHub.md",
+    "13_Archivo_README.md",
+    "14_Proyecto_Forking.md"
+  ],
+  "Seccion_5": [
+    "01_Inicializacion_del_Proyecto.md",
+    "02_Configuracion_del_Archivo_gitignore.md",
+    "03_Creacion_y_Personalizacion_del_README.md",
+    "04_Creacion_del_Repositorio_y_Sincronizacion_en_GitHub.md",
+    "05_Creacion_de_Rama_y_Archivo_Formulario_HTML.md",
+    "07_Creacion_Rama_Feature_Estilos_CSS_Fusionar_Rama.md",
+    "08_Anadir_Colaborador.md",
+    "09_Trabajo_del_Colaborador_Script_JS_y_Fusionar_Rama.md",
+    "10_Sincronizacion_con_GitHub.md",
+    "11_Aceptar_Pull_Request_y_Fusionar_Rama_en_GitHub.md"
+  ],
+  "Seccion_6": [
+    "01_Introduccion.md",
+    "02_Crear_un_Repositorio_Git.md",
+    "03_Interfaz_Git_en_Visual_Studio.md",
+    "04_Clonar_un_Repositorio.md",
+    "05_Commit_y_Push_a_GitHub.md",
+    "06_Fetch_y_Pull.md",
+    "07_Stash.md",
+    "08_Crear_y_Trabajar_con_Ramas.md",
+    "09_Resolver_Conflictos_de_Fusion_Merge.md",
+    "10_Eliminar_Rama.md",
+    "11_Pull_Request.md",
+    "12_Ver_Historico_de_Commits.md",
+    "13_Ver_Historico.md"
+  ],
+  "Seccion_7": [
+    "01_Introduccion.md",
+    "02_Creacion_de_Proyecto_y_Git_Init.md",
+    "03_Control_de_Versiones_Git_y_VS_Code.md",
+    "04_Git_Ignore.md",
+    "07_Git_Lens.md",
+    "08_README_y_Archivos_Markdown.md"
+  ]
+}

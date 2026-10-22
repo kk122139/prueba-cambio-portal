@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 3: Google Sheets como CRM y Chatbots</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap');
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px 0;
+        }
+
+        .slide {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            margin: 40px auto;
+            padding: 50px 60px;
+            max-width: 900px;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid #e0e0e0;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            color: #1a237e; /* Azul oscuro */
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        h2 {
+            font-size: 1.8em;
+            color: #555;
+            font-weight: 300;
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.4em;
+            color: #00695c; /* Verde azulado */
+            border-bottom: 2px solid #b2dfdb;
+            padding-bottom: 8px;
+            margin-top: 20px;
+        }
+
+        ul, ol {
+            font-size: 1.2em;
+            line-height: 1.8;
+            padding-left: 30px;
+        }
+
+        li {
+            margin-bottom: 15px;
+        }
+
+        strong {
+            font-weight: 700;
+            color: #004d40; /* Verde oscuro */
+        }
+        
+        code {
+            background-color: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .slide-title h1 {
+            text-align: center;
+            font-size: 3.5em;
+        }
+
+        .slide-title h2 {
+            text-align: center;
+        }
+
+        .two-columns {
+            display: flex;
+            gap: 40px;
+            width: 100%;
+        }
+
+        .column {
+            flex: 1;
+        }
+        
+        ol li {
+            margin-bottom: 20px;
+        }
+        
+        ol ul {
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            max-width: 700px;
+            border-radius: 8px;
+            margin: 25px auto;
+            border: 2px dashed #b2dfdb;
+            background-color: #f5f5f5;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00695c;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        /* --- ESTILOS PARA EL BOTÓN DE IMPRIMIR --- */
+        .print-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #1a237e;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: background-color 0.3s, transform 0.3s;
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            background-color: #00695c;
+            transform: translateY(-2px);
+        }
+
+        /* --- ESTILOS PARA OCULTAR EL BOTÓN AL IMPRIMIR --- */
+        @media print {
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DIAPOSITIVA 1: Título -->
+    <div class="slide slide-title">
+        <h1>Clase 3: Usando Google Sheets como CRM y Primer Chatbot</h1>
+        <h2>Cómo guardar los datos de tus clientes automáticamente y crear agentes conversacionales.</h2>
+    </div>
+
+    <!-- DIAPOSITIVA 2: Recap & Objective -->
+    <div class="slide">
+        <h1>Recapitulando y Cerrando el Círculo</h1>
+        <h3>¿Dónde nos quedamos?</h3>
+        <ul>
+            <li>Teníamos un flujo que captura datos de un formulario y agenda una cita en <strong>Cal.com</strong>.</li>
+            <li>El cliente recibe una confirmación automática de su reunión.</li>
+            <li><strong>El paso que falta:</strong> ¿Dónde queda registrada esa cita? Necesitamos un lugar para almacenar y gestionar a nuestros nuevos clientes potenciales.</li>
+        </ul>
+        <h3>Objetivo de Hoy:</h3>
+        <p style="font-size: 1.2em;">Vamos a conectar nuestro flujo a <strong>Google Sheets</strong> para que funcione como un CRM básico. Cada vez que se cree una cita, los datos del cliente se guardarán automáticamente en una nueva fila.</p>
+    </div>
+
+    <!-- DIAPOSITIVA 3: Google Sheets Node -->
+    <div class="slide">
+        <h1>Tu Primer CRM: Simple y Efectivo con Google Sheets</h1>
+        <h3>El Nodo "Google Sheets"</h3>
+        <p>No necesitas un software de CRM complejo para empezar. Google Sheets es una herramienta gratuita, flexible y muy fácil de integrar con n8n para llevar un registro de tus leads.</p>
+        <ol>
+            <li><strong>Añade el Nodo:</strong> Busca y arrastra el nodo <code>Google Sheets</code> a tu workflow, justo después del nodo de confirmación de Gmail.</li>
+            <li><strong>Selecciona la Operación:</strong> La acción que queremos realizar es <strong>"Append Row"</strong> (Añadir Fila), para agregar la información del nuevo cliente al final de nuestra hoja.</li>
+            <li><strong>Nómbralo:</strong> Una buena práctica es renombrar el nodo a algo descriptivo, como "CRM" o "Guardar en Hoja de Cálculo".</li>
+        </ol>
+        <img src="img_crm1.png" alt="Nodo de Google Sheets en n8n" style="width:100%; max-width:700px; border-radius: 8px; margin-top: 15px; display: block; margin-left: auto; margin-right: auto;">
+    </div>
+
+    <!-- DIAPOSITIVA 4: Autenticación -->
+    <div class="slide">
+        <h1>La Conexión Mágica: Autenticación con OAuth 2.0</h1>
+        <h3>Adiós a las API Keys (a veces)</h3>
+        <p>A diferencia de OpenAI o Cal.com donde tuvimos que generar y copiar una API Key, Google Sheets usa un método más directo y seguro llamado <strong>OAuth 2.0</strong>.</p>
+        <ul>
+            <li><strong>¿Qué es OAuth 2.0?</strong> Es un estándar que permite a una aplicación (n8n) acceder a tus datos en otra (Google) sin necesidad de compartir tu contraseña.</li>
+            <li><strong>El Proceso es Simple:</strong>
+                <ol>
+                    <li>En las credenciales del nodo, elige "Conectar mi cuenta".</li>
+                    <li>Se abrirá una ventana de Google para que inicies sesión.</li>
+                    <li>Acepta los permisos que n8n te solicita para poder ver y editar tus hojas de cálculo.</li>
+                    <li>¡Listo! La conexión queda establecida de forma segura.</li>
+                </ol>
+            </li>
+        </ul>
+        <img src="img_crm2.png" alt="Proceso de autenticación con Google" style="width:100%; max-width:700px; border-radius: 8px; margin-top: 15px; display: block; margin-left: auto; margin-right: auto;">
+    </div>
+    
+    <!-- DIAPOSITIVA 5: Mapeo de datos -->
+    <div class="slide">
+        <h1>Organizando la Información: Mapeo de Campos</h1>
+        <h3>De n8n a tu Hoja de Cálculo</h3>
+        <p>Una vez conectado, debemos decirle a n8n qué dato va en cada columna de nuestra hoja de cálculo.</p>
+        <ol>
+            <li><strong>Prepara tu Hoja:</strong> Crea un Google Sheet con las columnas que necesitas. Por ejemplo: <code>Nombre</code>, <code>Email</code> y <code>Estado</code>.</li>
+            <li><strong>Selecciona el Documento:</strong> En el nodo de n8n, busca y selecciona el archivo que acabas de crear en el campo "Document".</li>
+            <li><strong>Mapea los Valores (Values to Send):</strong>
+                <ul>
+                    <li><strong>Nombre:</strong> Arrastra la variable con el nombre del cliente desde el nodo <strong>Cal.com Trigger</strong>.</li>
+                    <li><strong>Email:</strong> Haz lo mismo con la variable del correo electrónico.</li>
+                    <li><strong>Estado:</strong> Aquí podemos escribir un valor fijo o <strong>estático</strong>. Como este flujo solo se activa al agendar, escribiremos directamente "Agendado".</li>
+                </ul>
+            </li>
+        </ol>
+        <img src="img_crm3.png" alt="Mapeo de campos en el nodo de Google Sheets" style="width:100%; max-width:700px; border-radius: 8px; margin-top: 15px; display: block; margin-left: auto; margin-right: auto;">
+    </div>
+
+    <!-- DIAPOSITIVA 6: Prueba Final -->
+    <div class="slide">
+        <h1>¡Todo Conectado! La Prueba de Fuego</h1>
+        <h3>Recorrido Completo del Flujo de Trabajo</h3>
+        <p>Ahora tenemos un sistema completo. Hagamos una última prueba para ver cómo todos los nodos trabajan en armonía:</p>
+        <ol>
+            <li><strong>Inicio:</strong> Un usuario llena el formulario de contacto (Flujo 1).</li>
+            <li><strong>Intervención IA:</strong> OpenAI redacta y Gmail envía un correo personalizado con el enlace de Cal.com.</li>
+            <li><strong>Acción del Cliente:</strong> El usuario hace clic y agenda una reunión.</li>
+            <li><strong>Confirmación Automática:</strong> El trigger de Cal.com se activa (Flujo 2), enviando un correo de confirmación.</li>
+            <li><strong>Registro en CRM:</strong> Inmediatamente después, el nodo de Google Sheets añade una nueva fila con el <strong>nombre del cliente, su correo y el estado "Agendado"</strong> a nuestra hoja de cálculo.</li>
+        </ol>
+        <p><strong>¡Felicidades!</strong> Has creado tu primer flujo de automatización inteligente y funcional de principio a fin.</p>
+    </div>
+
+    <!-- DIAPOSITIVA 7: Próximos Pasos -->
+    <div class="slide">
+        <h1>Adelanto Próxima Clase: Chatbots y Agentes</h1>
+        <h3>Construyendo Agentes Conversacionales</h3>
+        <p>Ahora que dominamos el flujo de datos, es hora de crear sistemas que puedan interactuar activamente con los usuarios.</p>
+        <ul>
+            <li><strong>Introducción a los Nodos de Chatbot y Agentes:</strong>
+                <ul>
+                    <li>Exploraremos los nodos específicos en n8n diseñados para crear conversaciones.</li>
+                    <li>Diferenciaremos entre un chatbot simple que sigue reglas y un agente de IA que puede tomar decisiones de forma autónoma.</li>
+                </ul>
+            </li>
+            <li><strong>Construcción de un Chatbot con Telegram:</strong>
+                <ul>
+                    <li>Usaremos Telegram como plataforma para nuestro primer bot conversacional por su facilidad de integración.</li>
+                    <li>Aprenderemos a configurar el trigger de Telegram para "escuchar" mensajes y a enviar respuestas dinámicas.</li>
+                </ul>
+            </li>
+        </ul>
+        <h2>¡Prepárate para dar vida a tus propias conversaciones automatizadas!</h2>
+    </div>
+
+    <!-- --- BOTÓN PARA IMPRIMIR --- -->
+    <button id="printButton" class="print-btn">Imprimir a PDF</button>
+
+    <!-- --- SCRIPT PARA LA FUNCIONALIDAD DEL BOTÓN --- -->
+    <script>
+        document.getElementById('printButton').addEventListener('click', function() {
+            window.print();
+        });
+    </script>
+
+</body>
+</html>

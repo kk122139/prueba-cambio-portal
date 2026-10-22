@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GESSOF Academy — Portal Power Apps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --primary: #742774;
+  --primary-dark: #571d57;
+  --primary-light: #9b4d9b;
+  --primary-soft: rgba(116,39,116,0.08);
+  --accent: #742774;
+  --accent-dark: #5a1d5a;
+  --green: #0e9f6e;
+  --orange: #d97706;
+  --blue: #2563eb;
+  --red: #dc2626;
+  --gray: #6b7280;
+  --bg-main: #f6f5f8;
+  --bg-card: #ffffff;
+  --bg-elevated: #faf9fb;
+  --text-primary: #16121f;
+  --text-secondary: #564f63;
+  --text-muted: #8d8699;
+  --border: #e9e6ee;
+  --border-hover: #cfc9d8;
+  --shadow-sm: 0 1px 2px rgba(22,18,31,0.05), 0 1px 3px rgba(22,18,31,0.04);
+  --shadow-md: 0 4px 12px rgba(22,18,31,0.07), 0 2px 4px rgba(22,18,31,0.04);
+  --shadow-lg: 0 16px 40px rgba(22,18,31,0.12), 0 4px 12px rgba(22,18,31,0.06);
+  --shadow-primary: 0 6px 18px rgba(116,39,116,0.28);
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --gradient-purple: linear-gradient(135deg, #742774, #9b4d9b);
+  --gradient-hero: linear-gradient(118deg, #3d1140 0%, #742774 48%, #a4459b 100%);
+  --header-bg: rgba(255,255,255,0.82);
+  --font: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', 'Consolas', monospace;
+}
+
+body.dark {
+  --primary: #c478c4;
+  --primary-light: #d9a3d9;
+  --bg-main: #131019;
+  --bg-card: #1d1926;
+  --bg-elevated: #262130;
+  --text-primary: #f2eff6;
+  --text-secondary: #b3acc1;
+  --text-muted: #7d7689;
+  --border: #2e2839;
+  --border-hover: #443c52;
+  --primary-soft: rgba(196,120,196,0.12);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.35);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,0.5);
+  --header-bg: rgba(19,16,25,0.82);
+  --gradient-hero: linear-gradient(118deg, #2a0b2d 0%, #5e2060 48%, #8a3a82 100%);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+::selection { background: rgba(116,39,116,0.18); }
+button { font-family: var(--font); }
+:focus-visible { outline: 2px solid var(--primary-light); outline-offset: 2px; }
+
+/* ══════ HEADER ══════ */
+.pa-header {
+  background: var(--header-bg);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+}
+.pa-logo {
+  display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0; margin-right: 16px;
+}
+.pa-logo img { width: 32px; height: 32px; }
+.pa-brand { display: flex; flex-direction: column; line-height: 1.1; }
+.pa-brand .b-name { font-size: 14px; font-weight: 800; letter-spacing: -0.2px; color: var(--text-primary); }
+.pa-brand .b-sub { font-size: 10px; font-weight: 600; color: var(--primary-light); text-transform: uppercase; letter-spacing: 1.2px; }
+.pa-nav { display: flex; gap: 2px; flex: 1; }
+.pa-nav-tab {
+  padding: 8px 16px;
+  color: var(--text-secondary);
+  font-size: 13px; font-weight: 500;
+  cursor: pointer; border: none; background: none;
+  border-radius: 10px;
+  display: flex; align-items: center; gap: 8px;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+  white-space: nowrap;
+  letter-spacing: -0.1px;
+}
+.pa-nav-tab i { font-size: 12px; opacity: 0.75; }
+.pa-nav-tab:hover { background: var(--primary-soft); color: var(--primary); }
+.pa-nav-tab:hover i { opacity: 1; }
+.pa-nav-tab.active {
+  background: var(--gradient-purple); color: white; font-weight: 600;
+  box-shadow: var(--shadow-primary);
+}
+.pa-nav-tab.active i { opacity: 1; }
+.pa-header-right {
+  display: flex; align-items: center; gap: 14px;
+  color: var(--text-secondary); font-size: 12px; flex-shrink: 0;
+}
+.pa-progress-wrap {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-main); border: 1px solid var(--border);
+  padding: 6px 14px; border-radius: 30px;
+}
+.pa-progress-wrap span { font-weight: 700; font-size: 11px; color: var(--primary); min-width: 28px; text-align: right; }
+.pa-progress-bar { width: 90px; height: 6px; background: var(--border); border-radius: 10px; overflow: hidden; }
+.pa-progress-fill {
+  height: 100%; background: var(--gradient-purple); border-radius: 10px;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pa-user-chip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 12px 5px 5px; border-radius: 30px;
+  border: 1px solid var(--border); background: var(--bg-main);
+  font-weight: 600; color: var(--text-secondary);
+}
+.pa-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--gradient-purple);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: white;
+}
+.pa-theme-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bg-main); border: 1px solid var(--border);
+  color: var(--text-secondary); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; transition: all 0.2s;
+}
+.pa-theme-btn:hover { border-color: var(--primary-light); color: var(--primary); transform: rotate(15deg); }
+
+/* ══════ CONTENIDO PRINCIPAL ══════ */
+.pa-main { max-width: 1200px; margin: 0 auto; padding: 32px 24px 24px; }
+.pa-screen { display: none; }
+.pa-screen.active { display: block; animation: fadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ══════ HERO ══════ */
+.pa-hero {
+  background: var(--gradient-hero);
+  border-radius: var(--radius-xl);
+  padding: 40px 36px;
+  margin-bottom: 28px;
+  border: none;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  color: white;
+}
+.pa-hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 85% -20%, rgba(255,255,255,0.16), transparent 45%),
+    radial-gradient(circle at -10% 110%, rgba(255,255,255,0.08), transparent 40%);
+}
+.pa-hero::after {
+  content: ''; position: absolute; right: -60px; top: -60px;
+  width: 240px; height: 240px; border-radius: 50%;
+  border: 40px solid rgba(255,255,255,0.06); pointer-events: none;
+}
+.pa-hero > * { position: relative; z-index: 1; }
+.pa-hero .bg-icon {
+  position: absolute; right: 20px; top: 10px;
+  font-size: 130px; opacity: 0.07; color: white;
+  pointer-events: none; z-index: 0;
+}
+.pa-hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,0.14); color: white;
+  border: 1px solid rgba(255,255,255,0.22);
+  backdrop-filter: blur(4px);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 20px; margin-bottom: 16px;
+}
+.pa-hero h1 {
+  font-size: 30px; font-weight: 800; letter-spacing: -0.6px;
+  margin-bottom: 12px; color: white; line-height: 1.2;
+}
+.pa-hero p { font-size: 14.5px; color: rgba(255,255,255,0.82); line-height: 1.65; max-width: 640px; }
+.pa-hero a { color: inherit; }
+.pa-hero .hero-cta {
+  display: inline-flex; align-items: center; gap: 9px;
+  margin-top: 18px; padding: 11px 24px;
+  background: white; color: #742774;
+  border-radius: 10px; font-size: 13px; font-weight: 700;
+  text-decoration: none; box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.pa-hero .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,0.3); }
+
+/* Stats */
+.pa-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+.pa-stat {
+  background: rgba(255,255,255,0.1); padding: 16px 14px; border-radius: var(--radius-lg);
+  text-align: center; border: 1px solid rgba(255,255,255,0.16);
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, transform 0.2s;
+}
+.pa-stat:hover { background: rgba(255,255,255,0.16); transform: translateY(-2px); }
+.pa-stat .val { font-size: 26px; font-weight: 800; color: white; letter-spacing: -0.5px; }
+.pa-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 4px; font-weight: 500; }
+
+/* ══════ CARDS GRID ══════ */
+.pa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.pa-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 22px;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); cursor: default;
+  box-shadow: var(--shadow-sm);
+}
+.pa-card:hover { border-color: var(--border-hover); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.pa-card h3 {
+  font-size: 15px; font-weight: 700; color: var(--text-primary);
+  margin-bottom: 8px; display: flex; align-items: center; gap: 10px;
+  letter-spacing: -0.2px;
+}
+.pa-card p { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+.pa-card .icon-circle {
+  width: 40px; height: 40px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 18px; flex-shrink: 0;
+}
+
+/* ══════ SECCIONES CURSO ══════ */
+.pa-section { margin-bottom: 34px; }
+.pa-section-header {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 16px; padding: 14px 16px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+}
+.pa-section-num {
+  width: 44px; height: 44px;
+  background: var(--gradient-purple);
+  border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 800; font-size: 17px; flex-shrink: 0;
+  box-shadow: var(--shadow-primary);
+}
+.pa-section-info { flex: 1; }
+.pa-section-info h2 { font-size: 17px; font-weight: 700; color: var(--text-primary); margin: 0; letter-spacing: -0.3px; }
+.pa-section-info span { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+.pa-priority-badge {
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  padding: 5px 12px; border-radius: 20px; white-space: nowrap;
+}
+.pa-mark-section {
+  padding: 8px 16px; background: none;
+  border: 1px solid var(--border); border-radius: 20px;
+  font-size: 11.5px; font-weight: 600; color: var(--text-secondary);
+  cursor: pointer; display: flex; align-items: center; gap: 6px;
+  transition: all 0.18s; white-space: nowrap;
+}
+.pa-mark-section:hover { border-color: var(--green); color: var(--green); background: rgba(14,159,110,0.06); }
+.pa-mark-section.completed { border-color: var(--green); color: white; background: var(--green); }
+
+/* Video Carousel */
+.pa-video-scroll {
+  display: flex; gap: 14px; overflow-x: auto;
+  padding: 4px 2px 18px; scroll-behavior: smooth;
+}
+.pa-video-scroll::-webkit-scrollbar { height: 6px; }
+.pa-video-scroll::-webkit-scrollbar-track { background: transparent; }
+.pa-video-scroll::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 10px; }
+.pa-video-scroll::-webkit-scrollbar-thumb:hover { background: var(--primary-light); }
+.pa-video-card {
+  min-width: 205px; max-width: 205px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+  cursor: pointer; transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+.pa-video-card:hover { border-color: var(--primary-light); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.pa-video-card.watched { border-color: rgba(14,159,110,0.5); }
+.pa-video-thumb {
+  height: 104px;
+  background: var(--gradient-purple);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 30px; position: relative;
+  overflow: hidden;
+}
+.pa-video-thumb::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 80% 0%, rgba(255,255,255,0.18), transparent 55%);
+}
+.pa-video-thumb > i { transition: transform 0.25s; }
+.pa-video-card:hover .pa-video-thumb > i { transform: scale(1.18); }
+.pa-video-thumb .vid-badge {
+  position: absolute; bottom: 8px; right: 8px;
+  background: rgba(0,0,0,0.45); backdrop-filter: blur(4px); color: white;
+  font-size: 8.5px; font-weight: 700; letter-spacing: 0.8px;
+  padding: 3px 9px; border-radius: 20px;
+}
+.pa-video-thumb .check-circle {
+  position: absolute; top: 8px; left: 8px;
+  width: 23px; height: 23px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.55);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; transition: all 0.2s;
+  background: rgba(0,0,0,0.15);
+}
+.pa-video-card.watched .check-circle {
+  background: var(--green); border-color: var(--green);
+}
+.pa-video-card.watched .pa-video-thumb { filter: saturate(0.75); }
+.pa-video-info { padding: 13px 15px 15px; }
+.pa-video-info .clase {
+  font-size: 9.5px; font-weight: 800; color: var(--primary-light);
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.pa-video-info .titulo {
+  font-size: 13px; font-weight: 600; color: var(--text-primary);
+  margin: 6px 0 12px; line-height: 1.4; letter-spacing: -0.1px;
+  display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+  min-height: 36px;
+}
+.pa-video-info .btn-ver {
+  width: 100%; padding: 8px;
+  border: none; background: var(--primary-soft);
+  color: var(--primary); border-radius: 9px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  transition: all 0.18s;
+}
+.pa-video-info .btn-ver:hover { background: var(--primary); color: white; box-shadow: var(--shadow-primary); }
+body.dark .pa-video-info .btn-ver:hover { color: white; }
+
+/* Material card */
+.pa-material-card {
+  min-width: 200px; max-width: 200px;
+  background: var(--bg-card); border: 1px dashed var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+  cursor: pointer; transition: all 0.2s; flex-shrink: 0;
+}
+.pa-material-card:hover { border-color: var(--blue); transform: translateY(-3px); }
+.pa-material-thumb {
+  height: 100px;
+  background: rgba(59,130,246,0.06);
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  color: var(--blue); font-size: 32px; position: relative;
+}
+.pa-material-thumb .format-badge {
+  position: absolute; bottom: 8px; right: 8px;
+  background: var(--blue); color: white;
+  font-size: 9px; font-weight: 700; padding: 2px 8px; border-radius: 4px;
+  text-transform: uppercase;
+}
+
+/* ══════ HERRAMIENTAS ══════ */
+.pa-tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+.pa-tool-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 20px;
+  cursor: pointer; transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: var(--shadow-sm);
+  position: relative; overflow: hidden;
+}
+.pa-tool-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--gradient-purple); opacity: 0;
+  transition: opacity 0.2s;
+}
+.pa-tool-card:hover { border-color: var(--border-hover); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.pa-tool-card:hover::after { opacity: 1; }
+.pa-tool-card h4 { font-size: 14.5px; font-weight: 700; margin: 12px 0 6px; color: var(--text-primary); letter-spacing: -0.2px; }
+.pa-tool-card p { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; }
+.pa-tool-card .link { font-size: 12px; color: var(--primary); font-weight: 700; margin-top: 10px; display: inline-block; text-decoration: none; }
+.pa-tool-card .link:hover { text-decoration: underline; }
+.pa-cmd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 16px; }
+.pa-cmd-item {
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 13px 14px;
+  transition: border-color 0.18s;
+}
+.pa-cmd-item:hover { border-color: var(--primary-light); }
+.pa-cmd-item .label { font-size: 10.5px; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+.pa-cmd-item code { font-size: 12px; color: var(--primary); font-family: var(--mono); font-weight: 600; }
+body.dark .pa-cmd-item code { color: #d9a3d9; }
+
+/* ══════ GLOSARIO ══════ */
+.pa-search-wrap { position: relative; max-width: 460px; margin-bottom: 24px; }
+.pa-search-wrap i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 13px; }
+.pa-search {
+  width: 100%; padding: 13px 18px 13px 42px;
+  border: 1px solid var(--border); border-radius: 30px;
+  font-size: 13.5px; background: var(--bg-card); color: var(--text-primary);
+  outline: none; transition: border 0.2s, box-shadow 0.2s;
+  font-family: var(--font);
+  box-shadow: var(--shadow-sm);
+}
+.pa-search::placeholder { color: var(--text-muted); }
+.pa-search:focus { border-color: var(--primary-light); box-shadow: 0 0 0 4px var(--primary-soft); }
+.pa-glosario-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 13px; }
+.pa-glosario-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 18px;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: var(--shadow-sm);
+}
+.pa-glosario-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--primary-light); }
+.pa-glosario-card .cat { font-size: 9.5px; font-weight: 800; color: var(--primary-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.pa-glosario-card .term { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; letter-spacing: -0.3px; }
+.pa-glosario-card .desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+.pa-glosario-card .ejemplo {
+  margin-top: 12px; padding: 9px 12px;
+  background: var(--bg-elevated); border-radius: 8px;
+  border-left: 3px solid var(--primary-light);
+  font-family: var(--mono); font-size: 11px; color: var(--text-secondary);
+  line-height: 1.5; word-break: break-word;
+}
+.pa-cat-header {
+  grid-column: 1 / -1; margin-top: 24px; margin-bottom: 8px;
+  border-bottom: 1px solid var(--border); padding-bottom: 10px;
+}
+.pa-cat-header h3 { font-size: 17px; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 10px; letter-spacing: -0.3px; }
+.pa-cat-header h3 i { color: var(--primary-light); font-size: 14px; }
+
+/* ══════ EVALUACION ══════ */
+.pa-quiz {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); padding: 32px;
+  box-shadow: var(--shadow-md);
+  max-width: 780px;
+}
+.pa-quiz .q-counter { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.pa-quiz .q-nivel {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  padding: 4px 12px; border-radius: 20px; margin-bottom: 18px;
+}
+.pa-quiz .q-text { font-size: 17px; font-weight: 700; color: var(--text-primary); margin-bottom: 22px; line-height: 1.5; letter-spacing: -0.2px; }
+.pa-option {
+  display: flex; align-items: flex-start; gap: 13px;
+  padding: 14px 16px; border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg); margin-bottom: 10px;
+  cursor: pointer; transition: all 0.16s;
+  background: var(--bg-card);
+}
+.pa-option:hover { border-color: var(--primary-light); background: var(--bg-elevated); transform: translateX(3px); }
+.pa-option.selected { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 3px var(--primary-soft); }
+.pa-option .letter {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--border-hover);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: var(--text-secondary); flex-shrink: 0;
+  transition: all 0.16s;
+}
+.pa-option.selected .letter { border-color: var(--primary); color: white; background: var(--primary); }
+.pa-option .opt-text { font-size: 13.5px; color: var(--text-primary); line-height: 1.5; padding-top: 4px; }
+.pa-quiz-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 24px; padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.pa-btn {
+  padding: 10px 24px; border-radius: 10px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--border); background: var(--bg-card);
+  color: var(--text-primary); transition: all 0.18s;
+  display: flex; align-items: center; gap: 8px;
+}
+.pa-btn:hover { background: var(--bg-elevated); border-color: var(--border-hover); }
+.pa-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.pa-btn.primary { background: var(--gradient-purple); color: white; border-color: transparent; box-shadow: var(--shadow-primary); }
+.pa-btn.primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
+/* ══════ LEARN GRID ══════ */
+.pa-learn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.pa-learn-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+.pa-learn-card:hover { box-shadow: var(--shadow-md); }
+.pa-learn-card h3 { font-size: 15.5px; font-weight: 700; color: var(--text-primary); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; letter-spacing: -0.3px; }
+.pa-learn-card h3 i { color: var(--primary); background: var(--primary-soft); width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+.pa-learn-card li {
+  font-size: 13px; color: var(--text-secondary); margin-bottom: 10px;
+  list-style: none; display: flex; align-items: center; gap: 10px; line-height: 1.5;
+}
+.pa-priority-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
+.pa-priority-item { padding: 14px 16px; border-radius: var(--radius-lg); border: 1px solid; transition: transform 0.18s; }
+.pa-priority-item:hover { transform: translateY(-2px); }
+.pa-priority-item .p-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 5px; }
+.pa-priority-item .p-sections { font-size: 13.5px; font-weight: 700; color: var(--text-primary); }
+.pa-priority-item .p-detail { font-size: 11.5px; color: var(--text-secondary); margin-top: 4px; line-height: 1.45; }
+
+/* ══════ MODAL VIDEO ══════ */
+.pa-modal-overlay {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(10,6,15,0.6); z-index: 200;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  justify-content: center; align-items: center; padding: 20px;
+}
+.pa-modal-overlay.active { display: flex; animation: fadeIn 0.2s ease; }
+.pa-modal {
+  background: var(--bg-card); border-radius: var(--radius-xl);
+  width: 100%; max-width: 820px; max-height: 90vh;
+  overflow-y: auto; box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  animation: modalUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes modalUp { from { opacity: 0; transform: translateY(24px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.pa-modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; border-bottom: 1px solid var(--border);
+}
+.pa-modal-header h2 { font-size: 16px; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 10px; }
+.pa-modal-close {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: none; background: var(--bg-main);
+  cursor: pointer; font-size: 18px; color: var(--text-secondary);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.pa-modal-close:hover { background: var(--border); }
+.pa-modal-body { padding: 24px; }
+.pa-video-placeholder {
+  aspect-ratio: 16/9; background: #000; border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 12px; margin-bottom: 20px;
+}
+.pa-video-placeholder .play-big {
+  width: 70px; height: 70px; border-radius: 50%;
+  background: var(--primary); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; cursor: pointer; transition: transform 0.2s;
+}
+.pa-video-placeholder .play-big:hover { transform: scale(1.1); }
+.pa-video-placeholder p { color: rgba(255,255,255,0.6); font-size: 13px; }
+
+/* removed — .pa-logo-svg is now in header block */
+
+/* ══════ FOOTER ══════ */
+.pa-footer {
+  background: var(--bg-card); padding: 22px 20px;
+  text-align: center; font-size: 12px; color: var(--text-muted);
+  border-top: 1px solid var(--border); margin-top: 48px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-weight: 500;
+}
+
+/* ══════ RESPONSIVE ══════ */
+@media (max-width: 980px) {
+  .pa-brand { display: none; }
+  .pa-user-chip span { display: none; }
+  .pa-nav-tab span { display: none; }
+  .pa-nav-tab { padding: 9px 13px; }
+  .pa-nav-tab i { font-size: 14px; }
+}
+@media (max-width: 768px) {
+  .pa-header { padding: 0 14px; }
+  .pa-main { padding: 20px 14px; }
+  .pa-hero { padding: 28px 22px; }
+  .pa-hero h1 { font-size: 23px; }
+  .pa-stats { grid-template-columns: repeat(2, 1fr); }
+  .pa-learn-grid { grid-template-columns: 1fr; }
+  .pa-tool-grid { grid-template-columns: 1fr 1fr; }
+  .pa-progress-wrap { display: none; }
+  .pa-section-header { flex-wrap: wrap; }
+  .pa-quiz { padding: 22px 18px; }
+}
+@media (max-width: 520px) {
+  .pa-tool-grid { grid-template-columns: 1fr; }
+}
+</style>
+    <script defer src="../assets/js/course-section-progress.js" data-course-progress="powerapps"></script>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="pa-header">
+  <div class="pa-logo">
+    <img src="icons8-aplicaciones-power-de-microsoft-96.png" alt="Power Apps">
+    <div class="pa-brand">
+      <span class="b-name">GESSOF Academy</span>
+      <span class="b-sub">Power Apps</span>
+    </div>
+  </div>
+  <nav class="pa-nav">
+    <button class="pa-nav-tab active" onclick="switchTab('inicio')"><i class="fas fa-home"></i> <span>Inicio</span></button>
+    <button class="pa-nav-tab" onclick="switchTab('herramientas')"><i class="fas fa-tools"></i> <span>Herramientas</span></button>
+    <button class="pa-nav-tab" onclick="switchTab('curso')"><i class="fas fa-play-circle"></i> <span>Curso</span></button>
+    <button class="pa-nav-tab" onclick="switchTab('evaluacion')"><i class="fas fa-clipboard-check"></i> <span>Evaluacion</span></button>
+    <button class="pa-nav-tab" onclick="switchTab('glosario')"><i class="fas fa-book"></i> <span>Glosario</span></button>
+  </nav>
+  <div class="pa-header-right">
+    <div class="pa-progress-wrap">
+      <div class="pa-progress-bar"><div class="pa-progress-fill" id="progressFill" style="width:0%"></div></div>
+      <span id="progressText">0%</span>
+    </div>
+    <div class="pa-user-chip">
+      <div class="pa-avatar"><i class="fas fa-user"></i></div>
+      <span>Invitado</span>
+    </div>
+    <button class="pa-theme-btn" onclick="toggleTheme()" title="Cambiar tema"><i class="fas fa-moon"></i></button>
+  </div>
+</header>
+
+<!-- ═══ MAIN ═══ -->
+<main class="pa-main">
+
+  <!-- ════ INICIO ════ -->
+  <div class="pa-screen active" id="screen-inicio">
+    <div class="pa-hero">
+      <div class="bg-icon"><i class="fas fa-th-large"></i></div>
+      <div class="pa-hero-badge"><i class="fas fa-bolt"></i> Power Apps · Low-Code & Pro-Code</div>
+      <h1>Aprende Power Apps desde Cero hasta Experto</h1>
+      <p>Domina la plataforma de Microsoft para crear aplicaciones empresariales sin codigo o con codigo profesional: Canvas Apps, Model-Driven Apps, Power Fx, Dataverse y conectores.</p>
+      <div class="pa-stats">
+        <div class="pa-stat"><div class="val">10</div><div class="lbl">Secciones del Curso</div></div>
+        <div class="pa-stat"><div class="val">106</div><div class="lbl">Clases en Video</div></div>
+        <div class="pa-stat"><div class="val">~7h</div><div class="lbl">Horas de Video</div></div>
+        <div class="pa-stat"><div class="val">6</div><div class="lbl">Preguntas de Evaluacion</div></div>
+      </div>
+    </div>
+    <div class="pa-learn-grid">
+      <div class="pa-learn-card">
+        <h3><i class="fas fa-graduation-cap"></i> Lo que aprenderas</h3>
+        <ul style="padding:0">
+          <li><i class="fas fa-check-circle" style="color:var(--green)"></i> Power Apps Canvas & Model-Driven</li>
+          <li><i class="fas fa-check-circle" style="color:var(--green)"></i> Power Fx (lenguaje de formulas)</li>
+          <li><i class="fas fa-check-circle" style="color:var(--green)"></i> Dataverse y conectores</li>
+          <li><i class="fas fa-check-circle" style="color:var(--green)"></i> Flujos con Power Automate</li>
+          <li><i class="fas fa-check-circle" style="color:var(--green)"></i> Integracion con SharePoint, Excel y APIs REST</li>
+        </ul>
+      </div>
+      <div class="pa-learn-card" style="border-left:4px solid var(--primary)">
+        <h3><i class="fas fa-list-ul"></i> Requisitos de Ingreso</h3>
+        <ul style="padding:0">
+          <li><i class="fas fa-arrow-right" style="color:var(--primary)"></i> Cuenta de <strong>Microsoft 365</strong></li>
+          <li><i class="fas fa-arrow-right" style="color:var(--primary)"></i> NO es necesario saber programar</li>
+          <li><i class="fas fa-arrow-right" style="color:var(--primary)"></i> Conocimiento basico de Excel es un plus</li>
+        </ul>
+        <div style="background:var(--bg-main);padding:10px;border-radius:8px;font-size:12px;margin-top:12px;border:1px solid var(--border)">
+          <p style="margin:0;color:var(--text-muted)"><i class="fas fa-exclamation-triangle" style="color:var(--orange)"></i> Sin cuenta M365? Accede al <a href="#" style="color:var(--primary);font-weight:600">plan de desarrollador gratuito</a></p>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--bg-card);border-radius:var(--radius-xl);padding:20px;border:1px solid var(--border);box-shadow:var(--shadow-sm)">
+      <h2 style="font-size:17px;font-weight:700;margin-bottom:5px">Estructura del Curso</h2>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px">10 secciones · 106 clases · ~7 horas de video</p>
+      <div class="pa-priority-grid">
+        <div class="pa-priority-item" style="background:rgba(239,68,68,0.06);border-color:rgba(239,68,68,0.2)"><div class="p-label" style="color:#ef4444">Imprescindible</div><div class="p-sections">S2-S7, S10 · Core</div><div class="p-detail">PowerApps, funciones, datos, formularios, caso practico</div></div>
+        <div class="pa-priority-item" style="background:rgba(245,158,11,0.06);border-color:rgba(245,158,11,0.2)"><div class="p-label" style="color:#f59e0b">Muy recomendado</div><div class="p-sections">S8-S9</div><div class="p-detail">Listas, procesos, parametros, firmas</div></div>
+        <div class="pa-priority-item" style="background:rgba(107,114,128,0.06);border-color:rgba(107,114,128,0.2)"><div class="p-label" style="color:#6b7280">Opcional</div><div class="p-sections">S1</div><div class="p-detail">Introduccion</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ HERRAMIENTAS ════ -->
+  <div class="pa-screen" id="screen-herramientas">
+    <div class="pa-hero">
+      <div class="pa-hero-badge"><i class="fas fa-tools"></i> Ecosistema Power Platform</div>
+      <h1>Herramientas y Tecnologias</h1>
+      <p>Todo el stack tecnologico utilizado en el curso, con acceso directo a la documentacion oficial de Microsoft.</p>
+    </div>
+    <div class="pa-tool-grid">
+      <div class="pa-tool-card"><div class="icon-circle" style="background:linear-gradient(135deg,#742774,#9b4d9b);width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:16px"><i class="fas fa-th-large"></i></div><h4>Power Apps</h4><p>Plataforma principal. Canvas Apps, Model-Driven Apps y portales.</p><a class="link" href="https://learn.microsoft.com/es-es/power-apps/" target="_blank" rel="noopener">Documentacion oficial →</a></div>
+      <div class="pa-tool-card"><div class="icon-circle" style="background:#0066ff;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:16px"><i class="fas fa-bolt"></i></div><h4>Power Automate</h4><p>Automatizacion de flujos de trabajo e integraciones entre servicios.</p><a class="link" href="https://learn.microsoft.com/es-es/power-automate/" target="_blank" rel="noopener">Documentacion →</a></div>
+      <div class="pa-tool-card"><div class="icon-circle" style="background:#00a4ef;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:16px"><i class="fas fa-database"></i></div><h4>Dataverse</h4><p>Base de datos relacional en la nube con seguridad y logica de negocio integrada.</p><a class="link" href="https://learn.microsoft.com/es-es/power-apps/maker/data-platform/" target="_blank" rel="noopener">Documentacion →</a></div>
+      <div class="pa-tool-card"><div class="icon-circle" style="background:#f59e0b;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:16px"><i class="fas fa-square-root-variable"></i></div><h4>Power Fx</h4><p>Lenguaje de formulas basado en Excel para la logica de las aplicaciones.</p><a class="link" href="https://learn.microsoft.com/es-es/power-platform/power-fx/overview" target="_blank" rel="noopener">Referencia Power Fx →</a></div>
+      <div class="pa-tool-card"><div class="icon-circle" style="background:#038387;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:16px"><i class="fas fa-sitemap"></i></div><h4>SharePoint</h4><p>Fuente de datos con listas y bibliotecas de documentos para las apps.</p><a class="link" href="https://learn.microsoft.com/es-es/sharepoint/" target="_blank" rel="noopener">Documentacion →</a></div>
+      <div class="pa-tool-card"><div class="icon-circle" style="background:#217346;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:16px"><i class="fas fa-file-excel"></i></div><h4>Excel / OneDrive</h4><p>Tablas de Excel como origen de datos rapido para prototipos y apps ligeras.</p><a class="link" href="https://learn.microsoft.com/es-es/connectors/excelonlinebusiness/" target="_blank" rel="noopener">Conectar Excel →</a></div>
+      <div class="pa-tool-card"><div class="icon-circle" style="background:#6264a7;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:16px"><i class="fas fa-comments"></i></div><h4>Microsoft Teams</h4><p>Embeber y distribuir Power Apps directamente dentro de Teams.</p><a class="link" href="https://learn.microsoft.com/es-es/power-apps/teams/overview" target="_blank" rel="noopener">Integrar con Teams →</a></div>
+      <div class="pa-tool-card"><div class="icon-circle" style="background:#ff6c37;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:16px"><i class="fas fa-plug"></i></div><h4>Conectores</h4><p>+1000 conectores a servicios como SQL, Outlook, Twitter, SAP y mas.</p><a class="link" href="https://learn.microsoft.com/es-es/connectors/connector-reference/" target="_blank" rel="noopener">Ver conectores →</a></div>
+      <div class="pa-tool-card"><div class="icon-circle" style="background:#0078d4;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:16px"><i class="fas fa-shield-alt"></i></div><h4>Centro de Administracion</h4><p>Gestion de entornos, DLP, licencias y monitoreo de la Power Platform.</p><a class="link" href="https://admin.powerplatform.microsoft.com/" target="_blank" rel="noopener">Admin Center →</a></div>
+    </div>
+    <div style="background:var(--bg-card);border-radius:var(--radius-xl);padding:20px;border:1px solid var(--border);box-shadow:var(--shadow-sm)">
+      <h3 style="font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px"><i class="fas fa-square-root-variable" style="color:var(--primary)"></i> Formulas Power Fx Esenciales</h3>
+      <div class="pa-cmd-grid">
+        <div class="pa-cmd-item"><div class="label">Navegar a pantalla</div><code>Navigate(Screen2, Fade)</code></div>
+        <div class="pa-cmd-item"><div class="label">Filtrar registros</div><code>Filter(Tabla, Columna = "valor")</code></div>
+        <div class="pa-cmd-item"><div class="label">Crear registro</div><code>Patch(Tabla, Defaults(Tabla), {Col: val})</code></div>
+        <div class="pa-cmd-item"><div class="label">Buscar un registro</div><code>LookUp(Tabla, ID = varID)</code></div>
+        <div class="pa-cmd-item"><div class="label">Coleccion local</div><code>Collect(colDatos, {Nombre: "X"})</code></div>
+        <div class="pa-cmd-item"><div class="label">Variable global</div><code>Set(varUsuario, User().Email)</code></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ CURSO ════ -->
+  <div class="pa-screen" id="screen-curso">
+    <div class="pa-hero">
+      <div class="bg-icon"><i class="fas fa-th-large"></i></div>
+      <div class="pa-hero-badge"><i class="fas fa-play-circle"></i> Power Apps de Cero a Experto</div>
+      <h1>Contenido del Curso</h1>
+      <p>10 secciones · 106 clases organizadas por nivel de prioridad. Marca las clases como completadas para llevar tu progreso.</p>
+      <a href="https://drive.google.com/drive/folders/12a7rlVhoCnyDxkMU4eYOphBcvRYovOGw" target="_blank" rel="noopener" class="hero-cta"><i class="fab fa-google-drive"></i> Abrir carpeta de videos en Drive</a>
+    </div>
+    <div id="courseContainer"></div>
+  </div>
+
+  <!-- ════ EVALUACION ════ -->
+  <div class="pa-screen" id="screen-evaluacion">
+    <div class="pa-hero">
+      <div class="pa-hero-badge"><i class="fas fa-clipboard-check"></i> Pon a prueba lo aprendido</div>
+      <h1>Evaluacion de Conocimientos</h1>
+      <p>Mide tu dominio de Power Apps y la Power Platform. Aprobacion: 80% (12/15).</p>
+    </div>
+    <div class="pa-quiz" id="quizPanel">
+      <div class="q-counter" id="qCounter">Pregunta 1 de 15</div>
+      <div class="q-nivel" id="qNivel" style="background:rgba(16,185,129,0.1);color:#10b981">Basico</div>
+      <div class="q-text" id="qText"></div>
+      <div id="qOptions"></div>
+      <div class="pa-quiz-nav">
+        <button class="pa-btn" id="btnPrev" onclick="prevQ()" disabled><i class="fas fa-arrow-left"></i> Anterior</button>
+        <span style="font-size:12px;color:var(--text-muted)" id="qProgress">1 / 15</span>
+        <button class="pa-btn primary" id="btnNext" onclick="nextQ()">Siguiente <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ GLOSARIO ════ -->
+  <div class="pa-screen" id="screen-glosario">
+    <div class="pa-hero">
+      <div class="pa-hero-badge"><i class="fas fa-book"></i> Terminologia de Power Apps</div>
+      <h1>Glosario de Power Apps</h1>
+      <p>Todos los terminos, conceptos y patrones importantes de la plataforma. Busqueda en tiempo real.</p>
+    </div>
+    <div class="pa-search-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" class="pa-search" placeholder="Buscar termino (ej: Patch, Gallery, Dataverse)..." id="glossaryInput" oninput="filterGlossary()">
+    </div>
+    <div class="pa-glosario-grid" id="glossaryGrid"></div>
+  </div>
+
+</main>
+
+<!-- ═══ MODAL VIDEO ═══ -->
+<div class="pa-modal-overlay" id="videoModal">
+  <div class="pa-modal">
+    <div class="pa-modal-header">
+      <h2><i class="fas fa-th-large" style="color:var(--primary)"></i> <span id="modalTitle">Video del Curso</span></h2>
+      <button class="pa-modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="pa-modal-body">
+      <div id="videoPlayerWrap" class="pa-video-placeholder">
+        <div class="play-big"><i class="fas fa-play" style="margin-left:3px"></i></div>
+        <p>Video no disponible aun</p>
+      </div>
+      <div style="background:var(--bg-main);padding:20px;border-radius:var(--radius-lg);border:1px solid var(--border)">
+        <h3 style="font-size:15px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px">
+          <i class="fas fa-graduation-cap" style="color:var(--primary)"></i> Resumen de la Clase
+        </h3>
+        <p id="modalSummary" style="font-size:13px;color:var(--text-secondary);line-height:1.6">El resumen didactico se mostrara aqui cuando los datos esten conectados.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="pa-footer">
+  <svg viewBox="0 0 96 96" width="20" height="20" style="opacity:0.5">
+    <path d="M52 8 L88 28 L88 68 L52 88 L16 68 L16 28 Z" fill="#742774" opacity="0.3"/>
+    <path d="M52 24 L72 36 L72 60 L52 72 L32 60 L32 36 Z" fill="#742774" opacity="0.5"/>
+    <text x="52" y="56" text-anchor="middle" fill="#742774" font-size="28" font-weight="700" font-family="Segoe UI">P</text>
+  </svg>
+  GESSOF Academy · Portal Educativo · Power Apps de Cero a Experto · 10 secciones · 106 clases · ~7 horas de video
+</footer>
+
+<script>
+// ═══════════ DATOS ═══════════
+const DRIVE_FOLDER = "https://drive.google.com/drive/folders/12a7rlVhoCnyDxkMU4eYOphBcvRYovOGw";
+
+const SECTIONS = [
+  {n:1,name:"Introduccion",pri:4,priL:"Opcional",priC:"#6b7280",dur:"24 min",videos:[
+    {num:"01",title:"Objetivos del Curso",driveId:"1E77KYi67vPyI2q0yNvC8aBHGOKDvS5nG"},
+    {num:"02",title:"Introduccion a la Power Platform",driveId:"1JLpkLarivXtRoAvwPqnDlXX6STNEiJV3"},
+    {num:"03",title:"Concepto NoCode",driveId:"1R_ZUspVeZwt1vs2cnsYNFK6xAgbrtj0M"},
+    {num:"04",title:"Ecosistema NoCode",driveId:"1O2BiDuVh5avr8iwdSl0tEmAJGnOwIj41"}
+  ]},
+  {n:2,name:"Empezamos con PowerApps",pri:1,priL:"Imprescindible",priC:"#ef4444",dur:"38 min",videos:[
+    {num:"01",title:"Inicializando Power Apps",driveId:"19go1d3aiS6uJ4OjqdSDLKQgQCcoFnLs9"},
+    {num:"02",title:"Crear apps con plantillas",driveId:"1HAiYZ_OaQXzchSQb5CA_lPmmUEsUAfuu"},
+    {num:"03",title:"Dataverse para almacenar datos",driveId:"1fsN06O0WeB8lhOuuCmEMQxGiLq-HC1Ff"},
+    {num:"04",title:"Entornos",driveId:"1d7imFtrIKG0wonBpHm0Nx1pwLybdhwhR"},
+    {num:"05",title:"Integraciones con Power Automate",driveId:"14P_pjS-E_CQ9e-HYOpBrpOIl5FMGPNMr"},
+    {num:"06",title:"Algoritmos de inteligencia artificial",driveId:"1wDvd76s4IcxcA06odqBbUccZaC9hjRwh"},
+    {num:"07",title:"Conexiones",driveId:"1pwXqa8iTMXYHpGkzjDqqJVNn-_Eohmt6"},
+    {num:"08",title:"Otros Elementos",driveId:"1P1xlboBSycMeFUCuFmW5b7Q1srcN9TIz"}
+  ]},
+  {n:3,name:"Crea tu primera aplicacion",pri:1,priL:"Imprescindible",priC:"#ef4444",dur:"48 min",videos:[
+    {num:"01",title:"Crear aplicacion conectada a BD",driveId:"1o7g3pA4qrwCwK2qDABiBPZal1PrPLuGk"},
+    {num:"02",title:"Estructura y Navegacion",driveId:"1xJ2ZZutzJl-g0PyDODCSPpQ73_TWW3Rf"},
+    {num:"03",title:"Elementos Disponibles",driveId:"1qRWXWhjj8f1Zj4vrrocOgnzFBjyvcjPw"},
+    {num:"04",title:"Configuracion de Estilo",driveId:"13FnepVXcgWERIXx0yF1oV_AwDAHDTU15"},
+    {num:"05",title:"Propiedades de una App",driveId:"1qnzt_yRQzLbrFKjZFljgJFCaF561GZqN"},
+    {num:"06",title:"Bases de Datos",driveId:"1FkIs3-mwTSXxsTPJJBgIVhUOpK9KA5Bk"},
+    {num:"07",title:"Variables y Colecciones",driveId:"1xnPtNyhCBmLYHoo3jlwEKXEWLIXs_eBa"},
+    {num:"08",title:"Insertar elementos multimedia",driveId:"1Lf7f6el9ybF0o3v-APhczIQ-AkNb3cMX"},
+    {num:"09",title:"Formulario de Edicion",driveId:"1HJcFwTMqUE5PfomXFo17MoDGrGOFKFvu"},
+    {num:"10",title:"Galerias",driveId:"1BF63SIEUyMhcA0K35cK4YOyhWMwucJSj"},
+    {num:"11",title:"Gestion de Versiones",driveId:"1xIcXpHwtDm6l4448SmpFJU7c6MBQ-7tZ"},
+    {num:"12",title:"Gestion de Permisos",driveId:"1xg8D4aHPVtIZaPFbBUEhTkyxliCw_Hcv"}
+  ]},
+  {n:4,name:"Funciones y expresiones logicas",pri:1,priL:"Imprescindible",priC:"#ef4444",dur:"1h 3 min",videos:[
+    {num:"01",title:"Introduccion a las expresiones",driveId:"1sNgIOzWf1stm7SLsLp4Z11VkF70lshEF"},
+    {num:"02",title:"Navegacion",driveId:"1OrP2MpHcNT4nw7pTU5fbjEEM3ut3balv"},
+    {num:"03",title:"Enlaces externos",driveId:"1oao8a-NfntNMkjjR-KflgdzrzY6r9HmJ"},
+    {num:"04",title:"Informacion dinamica",driveId:"1OTYRFdzP2c7_2GJy_xyXrKdyCcOP3Dp_"},
+    {num:"05",title:"Tiempo y fechas - Parte 1",driveId:"1M8XcqIPBf7SQBvOa0FKbtD77xWb0Nev3"},
+    {num:"06",title:"Tiempo y fechas - Parte 2",driveId:"1JUdBH7Dp_ZjJB69emy7HgmmxHN7Aby5P"},
+    {num:"07",title:"Colores",driveId:"1O5fjXCEfl6QqsSNY45JdBSqI2fduLxkQ"},
+    {num:"08",title:"Cadenas de texto - Parte 1",driveId:"1Kpt9ykUtdd_OHTaJaRulLEWqdrq6SvEz"},
+    {num:"09",title:"Cadenas de texto - Parte 2",driveId:"1XSfZl4C_0gp4WuHLYIHmIWKiDp41XnMF"},
+    {num:"10",title:"Funciones numericas",driveId:"1envYtfFJq8H2XTmMsiPsq0o9kQJJ0EYr"},
+    {num:"11",title:"Guardar evidencias",driveId:"1PqT3wP_D6AelYlUKRabO4AmslbqWiz4e"},
+    {num:"12",title:"Notificaciones",driveId:"11Pujjxc0rS9wNL0HHIWiBt01GPFQF65I"},
+    {num:"13",title:"Condiciones",driveId:"1-JLrRPptgQoKp9IWJqSefxkAUkWAS5Mj"},
+    {num:"14",title:"Comprobacion de datos",driveId:"17L4ML61i-aFGe4wUWbpObYfylXoYr_o-"},
+    {num:"15",title:"Extraer contenido",driveId:"1aGfrX9GsZ7PEqPY7LgnwFXzOmNE8tQxZ"},
+    {num:"16",title:"Mostrar caracteres especificos",driveId:"1sX8-NjmB1dkzZBerdYgy3kTGlWLvkMup"}
+  ]},
+  {n:5,name:"Estructura de datos y variables",pri:1,priL:"Imprescindible",priC:"#ef4444",dur:"1h 15 min",videos:[
+    {num:"01",title:"Colecciones en Power Apps",driveId:"1Z5DTeuy8iBZDJsqeF1-XUmLg_KjEZQIG"},
+    {num:"02",title:"Contenido estatico en colecciones",driveId:"16g5ijvRBT5TguBgoiIoCf6GMv5z4VfYC"},
+    {num:"03",title:"Contenido dinamico en colecciones",driveId:"1GhwOPezHpONIB6Cr0D2ch7Iz1-lmQogM"},
+    {num:"04",title:"Colecciones en galerias",driveId:"1nzyX3I4x5es6Vwuuc_Nc40MOHpHf-16G"},
+    {num:"05",title:"Eliminar elementos",driveId:"1WZhuMJNpKJx4B9y_tOSamU2PWVCdqz8H"},
+    {num:"06",title:"Eliminar elementos dinamicamente",driveId:"109Fz6ENmgKzMVy0mqqwgQ9dWfKlME_Jq"},
+    {num:"07",title:"Eliminar elementos y condiciones",driveId:"1nB6nPKATGmDmd5UrY5bSid4PFFfhlf1B"},
+    {num:"08",title:"Limpiar datos",driveId:"1x3k-v6llMMAsL100_ExXkcJGM3M_P0M_"},
+    {num:"09",title:"Obtener elementos",driveId:"1zEFbQZacEVez_kczTHITtfI2Ym4zhqQ4"},
+    {num:"10",title:"Variables de pantalla",driveId:"1JKvvhFywMKra6rQj0WsWj4-u8YeUspvA"},
+    {num:"11",title:"Variables globales",driveId:"1Gv1JBof8EnGxtHCtDQMQaNPJ0yUMmz8I"},
+    {num:"12",title:"Columnas de colecciones",driveId:"1fFiRSeMVP8YCL_wE_7hO91fjd_ykKVxm"},
+    {num:"13",title:"Filtrar datos - Parte 1",driveId:"1in-gSL9dZNop6FFvi6qk1NNv589UKu_Z"},
+    {num:"14",title:"Filtrar datos - Parte 2",driveId:"1jWQTmIlhrOiyLP-7cnfZr9ajxn6rDA9X"},
+    {num:"15",title:"Visualizar datos filtrados - Parte 1",driveId:"1FWRZuzzJEA37nvSgwYgxy8aOMW7EJp1U"},
+    {num:"16",title:"Visualizar datos filtrados - Parte 2",driveId:"1gX_Y4JhKTmRBy_stplCr_Fy0FHqUz_n7"},
+    {num:"17",title:"Ordenar elementos",driveId:"1JKv4OGV7vCy88D_wvrMZ5JHJswU8B1VY"},
+    {num:"18",title:"Actualizar elementos y condiciones",driveId:"1-IjsjbgmzkUjhpCVT49F0w4Ax9Eg5_TL"},
+    {num:"19",title:"Eliminar duplicados",driveId:"1BSlAj-MXZxT0HeWel3V6wuQF0jYsiY84"}
+  ]},
+  {n:6,name:"Formularios y Excel como base de datos",pri:1,priL:"Imprescindible",priC:"#ef4444",dur:"32 min",videos:[
+    {num:"01",title:"Actualizar datos",driveId:"1cyARoktYtXUvYq2mMPaGzL9yKenERyey"},
+    {num:"02",title:"Almacenar datos de formularios",driveId:"1Sr5phelm9H6TzO6jDTlA_bnBR2W0S0OX"},
+    {num:"03",title:"Estados de formularios",driveId:"1X5swmm7LZ16Jmp6dschUIeoesz1JzQS4"},
+    {num:"04",title:"Modificacion de estados",driveId:"1pBQhqIyU0vuSlbPoAcqHgOxg_Sp5f0SZ"},
+    {num:"05",title:"Eliminar elementos permanentemente",driveId:"1uVSNUh0Hn1StWKJsfTkDJR9kyVyxRSrL"},
+    {num:"06",title:"Diseno de Pop-up",driveId:"1ouDQFKeu_TSmeHN86d23e0E613JYQQue"},
+    {num:"07",title:"Confirmar eliminacion de elemento",driveId:"1vf6wJ6rIDKwqKrOVTUH2k72hTRQivU0t"}
+  ]},
+  {n:7,name:"Aprobaciones y bases de datos externas",pri:1,priL:"Imprescindible",priC:"#ef4444",dur:"1h 3 min",videos:[
+    {num:"01",title:"Caso Practico - Gestion de Solicitudes",driveId:"1qsuWIKedcoKoIPyNhYbOZxSnlEJSPF47"},
+    {num:"02",title:"Diseno de aplicacion",driveId:"1zU5l-U7g7jycTDc_Ed4Vuxl6xdslKtBo"},
+    {num:"03",title:"Estructura de base de datos",driveId:"1V6gMtUpcAJOQb2KvXjBvTCoXSoJR3OWd"},
+    {num:"04",title:"Entrada de datos",driveId:"1CevOZ0LpzaLaFRW41E8YTNcb65UFWzy4"},
+    {num:"05",title:"Logica de aplicacion",driveId:"1Whkttjp4BhuqD0I5FMd9tvAIsTVGSZs1"},
+    {num:"06",title:"Integracion con Power Automate",driveId:"1GD4TbpZXPD-MYNOf4RLYvpji0od-914y"},
+    {num:"07",title:"Crear flujo de nube",driveId:"16w6Sk0FyRP2jbyUSYSqEDayZKhmXQuly"},
+    {num:"08",title:"Sistema de aprobaciones",driveId:"1Sxk2BAF-7pz48JqlDjViJlcXLXSMCFMn"},
+    {num:"09",title:"Evaluar condiciones",driveId:"1D9kBXDKxUuL8l5j-X6tOCAsZPvuIm0UG"},
+    {num:"10",title:"App en funcionamiento",driveId:"1A5VPSGs0f4J-30k8la0UkUj0RI7I5Ned"},
+    {num:"11",title:"Actualizar origenes de datos",driveId:"1h348p8T5XwvTtYewo5ByGNenkg1GsaV4"}
+  ]},
+  {n:8,name:"Listas, formularios y procesos automaticos",pri:2,priL:"Muy recomendado",priC:"#f59e0b",dur:"34 min",videos:[
+    {num:"01",title:"Caso Practico - Aprobacion de Material",driveId:"1XDpuhuzGyA0TEN9dFAiiJ5r6vNPl-o6c"},
+    {num:"02",title:"Power Apps como Trigger",driveId:"1qAOSzWTTcBgpIx8WV_cPW7TkqGSB5e_3"},
+    {num:"03",title:"Ejecucion de flujo",driveId:"1qPEWxMdLYVgBegwSUh3tjUa49-EJ0Fuh"},
+    {num:"04",title:"Probar solucion",driveId:"1IsmQhO8kofljw63XQqVTF21FOCw8mG06"},
+    {num:"05",title:"Proceso backend",driveId:"1QgKDeZTS7fVOXWd0-MjvXQPpiR5we8nJ"},
+    {num:"06",title:"Desplegar solucion",driveId:"1I5bGFKSVkTQoVGtFwtlNrVnjWPYjUkB7"},
+    {num:"07",title:"Gestionar notificaciones",driveId:"1J0gWTRXiLy4phPjiAYDiDfj3yQd9BLkb"}
+  ]},
+  {n:9,name:"Paso de parametros y digitalizacion de firmas",pri:2,priL:"Muy recomendado",priC:"#f59e0b",dur:"41 min",videos:[
+    {num:"01",title:"Caso Practico - Digitalizacion Firmas",driveId:"19zGMutpzjSIM9aeTy_6Xu2Y2EHs--Kd8"},
+    {num:"02",title:"Estructura y navegacion de la app",driveId:"103YUJBa-cNUjtMtJ5zJFDjAwbr7c7IQx"},
+    {num:"03",title:"Crear variable para almacenar contenido",driveId:"1f1UfIyiCZrRRfHS6ZI8Hlv8PAors9u8R"},
+    {num:"04",title:"Obtener contenido de imagenes",driveId:"1wDKDxN8voeSY5HKFhzfX_cQB8d-stiEM"},
+    {num:"05",title:"Proceso Power Automate",driveId:"1pj74rs853BVvRpABESHpSq5ao8pHtZ96"},
+    {num:"06",title:"Recepcion de parametros",driveId:"1jFed2WUeDUVktWTgST-a82djl97c_BIr"},
+    {num:"07",title:"Documento base",driveId:"1WOBj0TuMsCeGjD-HhEo-qtoyY4JtMIyk"},
+    {num:"08",title:"Firma de Contrato",driveId:"12JBLDV_SYOwTsf5Dq4n7UmjcghnAbpx1"},
+    {num:"09",title:"Integracion de app y proceso automatico",driveId:"1j1xUeVABOn1I87zFAxdxnWhgCPKpCGw5"}
+  ]},
+  {n:10,name:"Caso Practico - Aplicacion",pri:1,priL:"Imprescindible",priC:"#ef4444",dur:"—",videos:[
+    {num:"01",title:"Enunciado Ejercicio",driveId:"1sKrhBsMOZh5As_-Sj8TS21MKaTuyCmrY"},
+    {num:"02",title:"Estructura aplicacion",driveId:"1shjMDmaWHvBI-A3fuy8Ht5W6aDeK_1im"},
+    {num:"03",title:"Logica de navegacion",driveId:"18GkyIt3AGX3RBjULr4-gtQno5BrcPh9H"},
+    {num:"04",title:"Bases de datos asociadas",driveId:"1xNZThXDNTYZ8SmO02xklYEUPErKeWVD8"},
+    {num:"05",title:"Enviar datos a la BD",driveId:"1Y2QbMY2aLHaIBwoIqJLWswjeWDi7YWNt"},
+    {num:"06",title:"Crear proceso backend",driveId:"1Dd_BkyHxg1Kyall9PUdDOVqrsue6hEXO"},
+    {num:"07",title:"Test backend",driveId:"1Aabti-PplMV8lqt07zmaXs7ikb8ZqYy-"},
+    {num:"08",title:"Visualizar elementos BD",driveId:"1A8yXT75fBILqFJrS7mWX1IpVmhxcqNI7"},
+    {num:"09",title:"Buscador datos BD",driveId:"1QQFTp-dmK9uLfd2fhbyCd6XRzpKrBLGz"},
+    {num:"10",title:"Estilos en elementos de la BD",driveId:"1SE7d2rV10r0ziAm10KbjoqIKCbGe_ARt"},
+    {num:"11",title:"Mostrar datos estaticos",driveId:"1d6HbvFMgwEPdiYvuWQ8i38Jd32y1FleG"},
+    {num:"12",title:"Previsualizacion de documentos",driveId:"1TQ4gMLH7Zd60PQWeqSqUEVQ508p_z_Ka"},
+    {num:"13",title:"Testing de la aplicacion",driveId:"1Peua9YYkWfpB56VrKQ8ApCmRhDw7pRl4"}
+  ]}
+];
+
+const GLOSSARY = [
+  {cat:"Fundamentos de Power Apps",term:"Canvas App",desc:"Aplicacion con diseno libre tipo arrastrar y soltar (drag & drop). Control total del layout, ideal para apps personalizadas.",ej:"Blank canvas → agregar Gallery + Form"},
+  {cat:"Fundamentos de Power Apps",term:"Model-Driven App",desc:"Aplicacion generada automaticamente a partir del modelo de datos en Dataverse. Enfocada en procesos de negocio.",ej:"Nueva app Model-Driven → seleccionar tablas"},
+  {cat:"Fundamentos de Power Apps",term:"Screen",desc:"Pantalla individual dentro de una Canvas App. Cada app puede tener multiples pantallas con navegacion entre ellas.",ej:"Navigate(DetailScreen, ScreenTransition.Fade)"},
+  {cat:"Fundamentos de Power Apps",term:"Gallery",desc:"Control que muestra una lista de registros de un origen de datos. Cada item puede personalizarse con controles internos.",ej:"Gallery1.Items = Filter(Empleados, Depto = \"IT\")"},
+  {cat:"Fundamentos de Power Apps",term:"Form",desc:"Control para ver, editar o crear registros de un origen de datos. Se vincula a una tabla o lista.",ej:"EditForm(Form1); SubmitForm(Form1)"},
+  {cat:"Power Fx",term:"Patch",desc:"Funcion para crear o modificar registros en un origen de datos. Es la operacion CRUD mas flexible.",ej:"Patch(Tabla, LookUp(Tabla, ID=1), {Nombre: \"Nuevo\"})"},
+  {cat:"Power Fx",term:"Filter",desc:"Funcion que devuelve un subconjunto de registros que cumplen una condicion. Delegable en la mayoria de origenes.",ej:"Filter(Productos, Precio > 100, Activo = true)"},
+  {cat:"Power Fx",term:"LookUp",desc:"Devuelve el primer registro que cumple una condicion. Util para buscar un registro especifico.",ej:"LookUp(Usuarios, Email = User().Email)"},
+  {cat:"Power Fx",term:"Navigate",desc:"Funcion para navegar a otra pantalla con una transicion opcional.",ej:"Navigate(Screen2, ScreenTransition.Cover)"},
+  {cat:"Power Fx",term:"Set / UpdateContext",desc:"Set crea variables globales, UpdateContext crea variables de contexto local a una pantalla.",ej:"Set(varUsuario, User().FullName)"},
+  {cat:"Datos y Conectores",term:"Dataverse",desc:"Base de datos relacional en la nube de Microsoft. Incluye seguridad a nivel de fila, logica de negocio y APIs automaticas.",ej:"Dataverse → Nueva tabla → Agregar columnas"},
+  {cat:"Datos y Conectores",term:"Conector",desc:"Puente entre Power Apps y un servicio externo (SharePoint, SQL, Outlook, APIs REST, etc.).",ej:"Agregar datos → SharePoint → Seleccionar lista"},
+  {cat:"Datos y Conectores",term:"Delegacion",desc:"Capacidad de que el filtrado/ordenamiento se ejecute en el servidor y no localmente. Crucial para rendimiento con grandes volumenes.",ej:"Filter delegable en SharePoint: =, StartsWith"},
+  {cat:"Datos y Conectores",term:"Collect / ClearCollect",desc:"Funciones para crear y llenar colecciones locales (tablas en memoria). ClearCollect limpia y recarga.",ej:"ClearCollect(colEmpleados, Empleados)"},
+  {cat:"Automatizacion",term:"Power Automate",desc:"Plataforma de Microsoft para crear flujos de trabajo automatizados que se integran con Power Apps.",ej:"Boton.OnSelect = MiFlujo.Run(paramID)"},
+  {cat:"Seguridad",term:"Roles de Seguridad",desc:"Definen que tablas, filas y columnas puede ver o editar un usuario en Dataverse.",ej:"Rol 'Vendedor' → CRUD en Oportunidades, solo lectura en Clientes"},
+  {cat:"Seguridad",term:"DLP Policy",desc:"Directiva de prevencion de perdida de datos. Clasifica conectores como 'Business' o 'Non-Business' para controlar flujos de datos.",ej:"Admin Center → DLP → Crear politica"},
+  {cat:"Despliegue",term:"Solucion",desc:"Contenedor que agrupa apps, flujos, tablas y componentes para transportar entre entornos (dev → prod).",ej:"Solucion administrada → Exportar → Importar en prod"}
+];
+
+const QUIZ = [
+  {nivel:"Basico",nBg:"rgba(16,185,129,0.1)",nColor:"#10b981",sec:"S3",text:'En Power Apps, ¿cual es la funcion correcta para navegar de una pantalla a otra?',opts:['GoTo(Screen2)','Navigate(Screen2, ScreenTransition.Fade)','Redirect(Screen2)','Screen.Change(Screen2)'],correct:1,just:'Navigate() es la funcion de Power Fx para cambiar de pantalla, con transiciones opcionales como Fade, Cover, etc.'},
+  {nivel:"Basico",nBg:"rgba(16,185,129,0.1)",nColor:"#10b981",sec:"S4/S5",text:'¿Cual es la forma correcta de crear un nuevo registro en un origen de datos con Power Fx?',opts:['Insert(Tabla, {Campo: "valor"})','Patch(Tabla, Defaults(Tabla), {Campo: "valor"})','Add(Tabla, {Campo: "valor"})','Create(Tabla, {Campo: "valor"})'],correct:1,just:'Patch() con Defaults() como segundo argumento crea un nuevo registro. Es la funcion CRUD fundamental de Power Fx.'},
+  {nivel:"Basico",nBg:"rgba(16,185,129,0.1)",nColor:"#10b981",sec:"S3",text:'Para que un Gallery muestre solo los registros activos, ¿que formula se usa en la propiedad Items?',opts:['Gallery.Data = "Activos"','Items = Select(Tabla, Activo)','Items = Filter(Tabla, Estado = "Activo")','Items = Query(Tabla, WHERE Activo)'],correct:2,just:'Filter() es la funcion de Power Fx que devuelve un subconjunto de registros que cumplen una condicion.'},
+  {nivel:"Intermedio",nBg:"rgba(245,158,11,0.1)",nColor:"#f59e0b",sec:"S5",text:'¿Que es la "delegacion" en Power Apps y por que es importante?',opts:['Un patron de diseno para delegar tareas a otros usuarios','La capacidad de ejecutar filtros en el servidor en lugar de localmente','Un tipo especial de conector premium','Una forma de compartir apps entre entornos'],correct:1,just:'La delegacion permite que el filtrado y ordenamiento se ejecute en el servidor de datos, evitando el limite de 500/2000 registros locales.'},
+  {nivel:"Intermedio",nBg:"rgba(245,158,11,0.1)",nColor:"#f59e0b",sec:"S7",text:'¿Cual es la principal ventaja de usar Dataverse como origen de datos en lugar de listas de SharePoint?',opts:['Es gratuito para todos los usuarios','Ofrece seguridad a nivel de fila, relaciones y logica de negocio integrada','Solo funciona con Model-Driven Apps','Permite usar JavaScript en las formulas'],correct:1,just:'Dataverse ofrece un modelo relacional robusto con roles de seguridad, business rules, columnas calculadas y APIs automaticas.'},
+  {nivel:"Avanzado",nBg:"rgba(239,68,68,0.1)",nColor:"#ef4444",sec:"S11",text:'Para transportar una aplicacion de un entorno de desarrollo a produccion, ¿cual es la forma recomendada?',opts:['Exportar la app como .msapp y subirla manualmente','Usar soluciones administradas (managed solutions) con import/export','Copiar y pegar los componentes en una nueva app','Compartir la app con el grupo de produccion'],correct:1,just:'Las soluciones administradas son el metodo oficial de ALM en Power Platform. Empaquetan apps, flujos y tablas para transporte seguro entre entornos.'}
+];
+
+// Clave propia del curso (convención del portal principal). Migra el avance
+// guardado bajo la clave antigua 'gessof-watched' si existe.
+const PROGRESS_KEY = 'powerapps_progress_v1';
+let watchedVideos = new Set(JSON.parse(localStorage.getItem(PROGRESS_KEY) || localStorage.getItem('gessof-watched') || '[]'));
+let currentQ = 0;
+let answers = {};
+
+function saveProgress() {
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify([...watchedVideos]));
+  // Notificar al portal principal para que actualice la barra de progreso en vivo
+  if (window.parent !== window) {
+    window.parent.postMessage({ type: 'VIDEO_WATCHED' }, '*');
+  }
+}
+
+// ═══════════ NAVEGACION ═══════════
+function switchTab(tab) {
+  document.querySelectorAll('.pa-screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + tab).classList.add('active');
+  const tabs = ['inicio','herramientas','curso','evaluacion','glosario'];
+  document.querySelectorAll('.pa-nav-tab').forEach((t, i) => {
+    t.classList.toggle('active', tabs[i] === tab);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('dark');
+  const dark = document.body.classList.contains('dark');
+  document.querySelector('.pa-theme-btn i').className = dark ? 'fas fa-sun' : 'fas fa-moon';
+  localStorage.setItem('gessof-theme', dark ? 'dark' : 'light');
+}
+if (localStorage.getItem('gessof-theme') === 'dark') {
+  document.body.classList.add('dark');
+  document.querySelector('.pa-theme-btn i').className = 'fas fa-sun';
+}
+
+// ═══════════ CURSO ═══════════
+function renderCourse() {
+  const c = document.getElementById('courseContainer');
+  let html = '';
+  SECTIONS.forEach(sec => {
+    const totalV = sec.videos.length;
+    const watchedV = sec.videos.filter(v => watchedVideos.has(sec.n + '-' + v.num)).length;
+    const allDone = watchedV === totalV;
+    html += `<div class="pa-section">
+      <div class="pa-section-header">
+        <div class="pa-section-num">${sec.n}</div>
+        <div class="pa-section-info">
+          <h2>Seccion ${sec.n}: ${sec.name}</h2>
+          <span>${watchedV} / ${totalV} clases completadas${sec.dur ? ' · ' + sec.dur : ''}</span>
+        </div>
+        <span class="pa-priority-badge" style="background:${sec.priC}12;color:${sec.priC}">${sec.priL}</span>
+        <button class="pa-mark-section ${allDone?'completed':''}" onclick="markSection(${sec.n})">
+          <i class="fas fa-check-double"></i> ${allDone?'Completada':'Completar seccion'}
+        </button>
+      </div>
+      <div class="pa-video-scroll">`;
+    sec.videos.forEach(v => {
+      const key = sec.n + '-' + v.num;
+      const w = watchedVideos.has(key);
+      html += `<div class="pa-video-card ${w?'watched':''}" id="vc-${key}">
+        <div class="pa-video-thumb" onclick="toggleWatch('${key}')">
+          <i class="fas fa-play-circle" style="opacity:0.7"></i>
+          <div class="check-circle">${w?'<i class="fas fa-check"></i>':''}</div>
+          <div class="vid-badge">VIDEO</div>
+        </div>
+        <div class="pa-video-info">
+          <div class="clase">Clase ${v.num}</div>
+          <div class="titulo">${v.title}</div>
+          <button class="btn-ver" onclick="openVideo('${sec.name}','${v.num}','${v.title}','${v.driveId||''}')"><i class="fas fa-play-circle"></i> Ver Clase</button>
+        </div>
+      </div>`;
+    });
+    if (sec.materials) {
+      sec.materials.forEach(m => {
+        html += `<div class="pa-material-card">
+          <div class="pa-material-thumb">
+            <i class="fas fa-${m.fmt==='html'?'external-link-alt':'file-download'}"></i>
+            <div class="format-badge">${m.fmt}</div>
+          </div>
+          <div class="pa-video-info">
+            <div class="clase">Material Complementario</div>
+            <div class="titulo">${m.title}</div>
+            <button class="btn-ver" style="border-color:var(--blue);color:var(--blue)"><i class="fas fa-${m.fmt==='html'?'link':'download'}"></i> ${m.fmt==='html'?'Abrir Enlace':'Descargar'}</button>
+          </div>
+        </div>`;
+      });
+    }
+    html += `</div></div>`;
+  });
+  c.innerHTML = html;
+}
+
+function toggleWatch(key) {
+  const card = document.getElementById('vc-' + key);
+  if (watchedVideos.has(key)) {
+    watchedVideos.delete(key);
+    card.classList.remove('watched');
+    card.querySelector('.check-circle').innerHTML = '';
+  } else {
+    watchedVideos.add(key);
+    card.classList.add('watched');
+    card.querySelector('.check-circle').innerHTML = '<i class="fas fa-check"></i>';
+  }
+  saveProgress();
+  updateProgress();
+}
+
+function markSection(n) {
+  const sec = SECTIONS.find(s => s.n === n);
+  if (!sec) return;
+  const allDone = sec.videos.every(v => watchedVideos.has(n + '-' + v.num));
+  sec.videos.forEach(v => {
+    if (allDone) watchedVideos.delete(n + '-' + v.num);
+    else watchedVideos.add(n + '-' + v.num);
+  });
+  saveProgress();
+  renderCourse();
+  updateProgress();
+}
+
+function updateProgress() {
+  let total = 0, watched = 0;
+  SECTIONS.forEach(s => { total += s.videos.length; s.videos.forEach(v => { if (watchedVideos.has(s.n + '-' + v.num)) watched++; }); });
+  const pct = total > 0 ? Math.round((watched / total) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = pct + '%';
+  // Total dinámico para la barra de progreso del portal principal
+  localStorage.setItem('powerapps_total_videos', total);
+}
+
+function openVideo(secName, num, title, driveId) {
+  document.getElementById('modalTitle').textContent = 'Clase ' + num + ': ' + title;
+  document.getElementById('modalSummary').textContent = 'Resumen de "' + title + '" de la seccion "' + secName + '".';
+  const wrap = document.getElementById('videoPlayerWrap');
+  if (driveId && driveId !== 'undefined') {
+    wrap.innerHTML = '<iframe src="https://drive.google.com/file/d/' + driveId + '/preview" style="width:100%;aspect-ratio:16/9;border:none;border-radius:var(--radius)" allow="autoplay" allowfullscreen></iframe>';
+  } else {
+    wrap.innerHTML = '<div class="play-big"><i class="fas fa-play" style="margin-left:3px"></i></div><p>Video no disponible aun — falta el ID de Drive</p>';
+  }
+  document.getElementById('videoModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('videoModal').classList.remove('active');
+  document.body.style.overflow = 'auto';
+  const wrap = document.getElementById('videoPlayerWrap');
+  wrap.innerHTML = '<div class="play-big"><i class="fas fa-play" style="margin-left:3px"></i></div><p>Video no disponible aun</p>';
+}
+
+// ═══════════ GLOSARIO ═══════════
+function renderGlossary() {
+  const g = document.getElementById('glossaryGrid');
+  let html = '';
+  let currentCat = '';
+  GLOSSARY.forEach(item => {
+    if (item.cat !== currentCat) {
+      currentCat = item.cat;
+      html += `<div class="pa-cat-header"><h3><i class="fas fa-bookmark"></i> ${currentCat}</h3></div>`;
+    }
+    html += `<div class="pa-glosario-card" data-search="${(item.term + ' ' + item.desc + ' ' + item.cat).toLowerCase()}">
+      <div class="cat">${item.cat}</div>
+      <div class="term">${item.term}</div>
+      <div class="desc">${item.desc}</div>
+      ${item.ej ? '<div class="ejemplo">' + item.ej + '</div>' : ''}
+    </div>`;
+  });
+  g.innerHTML = html;
+}
+
+function filterGlossary() {
+  const q = document.getElementById('glossaryInput').value.toLowerCase().trim();
+  document.querySelectorAll('.pa-glosario-card').forEach(card => {
+    card.style.display = (!q || card.dataset.search.includes(q)) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.pa-cat-header').forEach(h => {
+    h.style.display = q === '' ? 'block' : 'none';
+  });
+}
+
+// ═══════════ EVALUACION ═══════════
+function renderQuiz() {
+  const q = QUIZ[currentQ];
+  document.getElementById('qCounter').textContent = 'Pregunta ' + (currentQ + 1) + ' de ' + QUIZ.length;
+  document.getElementById('qNivel').textContent = q.nivel + ' · ' + q.sec;
+  document.getElementById('qNivel').style.background = q.nBg;
+  document.getElementById('qNivel').style.color = q.nColor;
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('qProgress').textContent = (currentQ + 1) + ' / ' + QUIZ.length;
+  document.getElementById('btnPrev').disabled = currentQ === 0;
+  document.getElementById('btnNext').innerHTML = currentQ === QUIZ.length - 1 ? 'Ver resultados <i class="fas fa-check"></i>' : 'Siguiente <i class="fas fa-arrow-right"></i>';
+  const letters = ['A', 'B', 'C', 'D'];
+  let html = '';
+  q.opts.forEach((opt, i) => {
+    const sel = answers[currentQ] === i ? 'selected' : '';
+    html += `<div class="pa-option ${sel}" onclick="selectOpt(${i})">
+      <div class="letter">${letters[i]}</div>
+      <div class="opt-text">${opt}</div>
+    </div>`;
+  });
+  document.getElementById('qOptions').innerHTML = html;
+}
+
+function selectOpt(i) { answers[currentQ] = i; renderQuiz(); }
+function nextQ() { if (currentQ < QUIZ.length - 1) { currentQ++; renderQuiz(); } }
+function prevQ() { if (currentQ > 0) { currentQ--; renderQuiz(); } }
+
+document.getElementById('videoModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ═══════════ INIT ═══════════
+renderCourse();
+renderGlossary();
+renderQuiz();
+updateProgress();
+</script>
+</body>
+</html>

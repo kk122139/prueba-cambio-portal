@@ -1,0 +1,157 @@
+Seccion;Nombre Seccion;Nombre_Archivo;ID_Archivo_Drive;Tipo Archivo
+1;Sección 1;01. Porque Necesito un Control de Versiones.mp4;1q34jk8UkY49hBi27siT6PruFu0evr212;video/mp4
+1;Sección 1;01. Porque Necesito un Control de Versiones.srt;1ESnnvNg3MLYXNKmHxJxAGM4ysnHhYaQ8;application/octet-stream
+1;Sección 1;02. Sistema Control Versiones Centralizada vs Distribuida.mp4;1O0JBCa3fZorilVd6ZxpNWgsPSa8y2VZN;video/mp4
+1;Sección 1;02. Sistema Control Versiones Centralizada vs Distribuida.srt;16v9JuFOjNG08SvvbZMd0YOPWiN3NdcLu;application/octet-stream
+1;Sección 1;03. Acerca del Curso y Valoración.mp4;1BmhsWxzYoCnl8V1USdHnAtRdhH61CYjw;video/mp4
+1;Sección 1;03. Acerca del Curso y Valoración.srt;1Ur-lSwt-DQ_ObpyUNimjAtwZJAnmFi_m;application/octet-stream
+1;Sección 1;04. Instalación Configuración Herramientas Curso.mp4;1RP0mA4XLWpnDPG1Ob3TjT-Ibk892_IGi;video/mp4
+1;Sección 1;04. Instalación Configuración Herramientas Curso.srt;1_dsehv9ZnHtHNXce91rNsUFs8WF1Fw_B;application/octet-stream
+1;Sección 1;05. Crear una Cuenta en GitHub.mp4;1V5MKvkXj442c1LlLOU3ok2SU4QKJaEJM;video/mp4
+1;Sección 1;05. Crear una Cuenta en GitHub.srt;1BwlaIg69n3ygw_7yPwnWyMfFuZO3EuPk;application/octet-stream
+1;Sección 1;06. Configuración Inicial de Git.mp4;1lzzYkAbK4W4XwGWvFpiFl45BavBCrUfy;video/mp4
+1;Sección 1;06. Configuración Inicial de Git.srt;1jqUHySmQpKJ0x2-2J_cz60zA7XqYKdCa;application/octet-stream
+2;Sección 2;01. Comandos Básicos Git y Ciclo de Vida.mp4;1ZW1l0dZi0ENz4sEY9R1WgaEmHLiWZHKq;video/mp4
+2;Sección 2;01. Comandos Básicos Git y Ciclo de Vida.srt;1IfQE8RkiYly1yHvRiJv0J3HQxp38221O;application/octet-stream
+2;Sección 2;01.1 ciclo_vida_git_comandos_basicos.jpg;1cJb9Ekzyzu0xynh4Iv_IYe6Gl2Q1Sn0v;image/jpeg
+2;Sección 2;02. Práctica de Comandos Git.mp4;1ZhlWDczzbEPrOMJc-MjNvg66kI8ZAIyv;video/mp4
+2;Sección 2;02. Práctica de Comandos Git.srt;1XhkgZbjrTTfp0tqIfOWXtlZTuDURrDHM;application/octet-stream
+2;Sección 2;03. Git Clone.mp4;179qzPysUT7BYWW-MAdYvByxejHPDqX19;video/mp4
+2;Sección 2;03. Git Clone.srt;1HnCfpGXRXrhwMC4v0daVwK42oW9g77d5;application/octet-stream
+2;Sección 2;04. Git Stage.mp4;1-TF_3st5MnasseRJ9ZVE1FHKhAawormJ;video/mp4
+2;Sección 2;04. Git Stage.srt;1cxB5hPbG9VWIM9LNQMD14C7Ro4SmB6V9;application/octet-stream
+2;Sección 2;05. Git Commit y Más Opciones.mp4;1RzqXhxXELsQsAmgZZH9t8c9UY6SOE7iP;video/mp4
+2;Sección 2;05. Git Commit y Más Opciones.srt;1OQp4E6msoNJw6p1t7de4jSrlYziVPzL6;application/octet-stream
+2;Sección 2;06. Git Log y Más Opciones.mp4;1uRMkLtRyDqO9gt4gCGYy7AQMW3z7mMLZ;video/mp4
+2;Sección 2;06. Git Log y Más Opciones.srt;1shgvCC7ZSt3grfnbcaydng26TDywK1pw;application/octet-stream
+2;Sección 2;07. Git Push y GitHub.mp4;1_C41YPwiWvtEWjWKLpjJJq2T1gIBgD13;video/mp4
+2;Sección 2;07. Git Push y GitHub.srt;12bGuN_sWlx5LGur9BjnPYKKQHrMcztmi;application/octet-stream
+2;Sección 2;08. Trabajo con Otros Usuarios y Commits.mp4;1ISUFFrQfZOgQ8REJ66pVefvOBSp4ds_T;video/mp4
+2;Sección 2;08. Trabajo con Otros Usuarios y Commits.srt;1BeYnEY9yBLdxPccw89WzWbrHiXqS7krS;application/octet-stream
+2;Sección 2;09. Git Pull y GitHub.mp4;1a2CgfV_dHuCEUjpwF9DA68aAr3kK2gIa;video/mp4
+2;Sección 2;09. Git Pull y GitHub.srt;1mH2DFy1R_bo0-8BzFcTcCn-66I__kLuL;application/octet-stream
+2;Sección 2;10. Git Fetch.mp4;1lNgwK7041Bdkbv7DhUndOcJ4uxpQTUYW;video/mp4
+2;Sección 2;10. Git Fetch.srt;1Z3pXqz4FgDegws3PIYd1HPOfXzdUggXX;application/octet-stream
+2;Sección 2;11. Flujo de Trabajo Git.mp4;1WIQJy2zMYYF_msGRrc5RkW4K7wiJ2PX0;video/mp4
+2;Sección 2;11. Flujo de Trabajo Git.srt;18-CqcoXhTpKDF5GXFQHvCkr7cpi-yv3B;application/octet-stream
+2;Sección 2;12. Sincronización Git.mp4;1O8Xec1wgKhIJ6L_wKozI2ZQIahoAcE3_;video/mp4
+2;Sección 2;12. Sincronización Git.srt;14qMo8AFx-zQSpaBW1YjOVOyxo7GgHezK;application/octet-stream
+2;Sección 2;13. Cuestionario Evaluación - Sección Comandos Básicos.html;1-myyXy-cePZbNPgpMjjO7xenMJHb3XtA;text/html
+3;Sección 3;01. Introducción.mp4;1tLGT5KHa6J5D6mtqwbWHTiTmZpgmCKSc;video/mp4
+3;Sección 3;01. Introducción.srt;1iWPK8v39r9mu1GB96UbUtcpkSEs26aO4;application/octet-stream
+3;Sección 3;02. Crear una Rama.mp4;1ht6nGHO-KgeVurmi_a5vVNHb14Mzh4f_;video/mp4
+3;Sección 3;02. Crear una Rama.srt;10OBn-kPjOlpelaq7udYU9lxg7gaN49iC;application/octet-stream
+3;Sección 3;03. Renombrar y Borrar Ramas.mp4;1RTHRGWWHugvumaTDL7tkng_kogyczJIw;video/mp4
+3;Sección 3;03. Renombrar y Borrar Ramas.srt;1hTkCG3WVj-NTEuhxDNbakPW2V1D4I343;application/octet-stream
+3;Sección 3;04. Fusionar Ramas (Merge).mp4;1Q1jSrSXtUwI6wPDiHnR1kqC1eX8G8i4y;video/mp4
+3;Sección 3;04. Fusionar Ramas (Merge).srt;1qQ7gQN9uHbwKZHnXYptIJ5H1fTTeBBF4;application/octet-stream
+3;Sección 3;05. Crear Rama y Git Checkout.mp4;1f7pJms5N8antzFGoyrJEeJmL3VwrDEKI;video/mp4
+3;Sección 3;05. Crear Rama y Git Checkout.srt;1vQMf-DKhM7hUqTsAhYo7cppmiVdJ4kVf;application/octet-stream
+3;Sección 3;06. Comando Switch.mp4;1Y-yoprX2rsgZ92lqvj90CCbhS5CoixBG;video/mp4
+3;Sección 3;06. Comando Switch.srt;1cSnzKNONX_2JOamkqoDjnA4uwUcM9FDy;application/octet-stream
+3;Sección 3;07. Conflictos al Fusionar Ramas.mp4;1FTyeNlouPqTIIRuifC-QomFfSt0GTcWW;video/mp4
+3;Sección 3;07. Conflictos al Fusionar Ramas.srt;16JlpfHQtlKO_4dO-EDhxVX1OY5eJcz8_;application/octet-stream
+3;Sección 3;08. Práctica Conflictos al Fusionar Ramas.mp4;14Y12tdk-ypn_OW9tmOTD72b2xKWG9BML;video/mp4
+3;Sección 3;08. Práctica Conflictos al Fusionar Ramas.srt;1YqXxJfMdlaDjdTo5sU9lUw1RDbU3NbE5;application/octet-stream
+3;Sección 3;09. Qué es Fast Forward.mp4;1Aw3UjEcRF8MdX2cgrKH_cWyq69DG7fs3;video/mp4
+3;Sección 3;09. Qué es Fast Forward.srt;1zfw_7PC6QHCbspU9SgVM3gELiPYxVeX8;application/octet-stream
+3;Sección 3;10. Cuestionario Evaluación - Ramas Merge Conflictos.html;1cVKIX7rg3pnGDJJsmgjUVbs_s0NIwAZi;text/html
+4;Sección 4;01. Configurar e Iniciar Nuevo Repositorio.mp4;16UnCKWk0HYZCdYa7fqIXvSKcjF-4ewgd;video/mp4
+4;Sección 4;01. Configurar e Iniciar Nuevo Repositorio.srt;1HqVyWT7A73SEKHHpIbgD_Fw5SFhaYRMw;application/octet-stream
+4;Sección 4;02. Git Checkout y Detached Head.mp4;1TAHkDM88iyEb3QtamaI-JyDOrOUgLfT4;video/mp4
+4;Sección 4;02. Git Checkout y Detached Head.srt;1lI838S0Hp-WNoE4NBBj7EfpqhyPaKCjS;application/octet-stream
+4;Sección 4;03. Git Restore.mp4;13cIERlVnLw_gR5R7MycDROkDXYMNG0Nt;video/mp4
+4;Sección 4;03. Git Restore.srt;1T3Omd-MpluHZ1eZ3kgHK-4JJzsgP05WV;application/octet-stream
+4;Sección 4;04. Git Reset.mp4;190gTBNvAznEX1P7kOZYrTz1Uw_3T6Oti;video/mp4
+4;Sección 4;04. Git Reset.srt;1LdPxbu7jR2XG_cpMY7KwYPO6e4-xiSbt;application/octet-stream
+4;Sección 4;05. Git Revert.mp4;1-VGrgwcbuJU4iH4_CJkbQik3Z9-BAtWG;video/mp4
+4;Sección 4;05. Git Revert.srt;1AK0ZSF1aFb6YzFo3EwrnYSh77vyMMaZV;application/octet-stream
+4;Sección 4;06. Git Ignore.mp4;1VXW2l19poVLkL7NMOmeyP03Oqm9AJhrt;video/mp4
+4;Sección 4;06. Git Ignore.srt;1uDmbsriUDhKuoqkUm184FkfqfLvCyzfR;application/octet-stream
+4;Sección 4;07. Configuración de GitHub y Git Push.mp4;1RUveuBeQc5avE8plWvRkhm35ybfhrvdb;video/mp4
+4;Sección 4;07. Configuración de GitHub y Git Push.srt;1hvTtC8qNW3JUxEkKkjS3rDuCwhYdeEjy;application/octet-stream
+4;Sección 4;08. Git Tags.mp4;1YdCgnAJbdue7nUVQ10vvQvsXeHq2446M;video/mp4
+4;Sección 4;08. Git Tags.srt;1zsMFbSD6eD-WmcTuShwEvNNmMacAgxzJ;application/octet-stream
+4;Sección 4;09. Git Fetch.mp4;1JsANh39MrNJKVb_Lu_nXx0SjJxMutntj;video/mp4
+4;Sección 4;09. Git Fetch.srt;1sSfUU-uFGs22zFFyJoHSrMpipswjdFyM;application/octet-stream
+4;Sección 4;10. Git Stash.mp4;13uymKYEFStVQdBo0Tbv3Kmofp5cs-okH;video/mp4
+4;Sección 4;10. Git Stash.srt;1riIq14Cm-LBLzirHvjT01Mybg8ctUThq;application/octet-stream
+4;Sección 4;11. Pull Request en GitHub.mp4;1MXWL-GyKmty5SwKzuciPsGtdfgzb_OZj;video/mp4
+4;Sección 4;11. Pull Request en GitHub.srt;1YgV2b6l8O-3PRyogXyxWDA1_0moLJBYH;application/octet-stream
+4;Sección 4;12. Resolver Conflictos en GitHub.mp4;1JYktXM2WfZyBxfKIsi9y8nu2pdgWnirl;video/mp4
+4;Sección 4;12. Resolver Conflictos en GitHub.srt;1Lj1twsfhE4LbXKS_60fnduL21YncvyWC;application/octet-stream
+4;Sección 4;13. Archivo README.mp4;1BnYnadYmvvY9uXSL37LQD7JpiRKqXvPs;video/mp4
+4;Sección 4;13. Archivo README.srt;19JBA8NzU5dB2gJ7C07mUUhaCFEVJdFqP;application/octet-stream
+4;Sección 4;14. Proyecto Forking.mp4;1tonLhLcg4YzBzqg8nKgKHM0d8k79O1Cd;video/mp4
+4;Sección 4;14. Proyecto Forking.srt;1mxeTzdb2TPhhNJ1DWDWLaVpd6usqzB3s;application/octet-stream
+4;Sección 4;15. Cuestionario Evaluación - Configuración Iniciación.html;1JY97ja_Wuck_zPSZk4BJLHgrL58plgAr;text/html
+4;Sección 4;16. Descarga los Archivos Fuente de Esta Sección.html;14QJuZ1fVhHeXZosTh4_FDlZlKKAREFTT;text/html
+4;Sección 4;16.1 practica_repositorio2.rar;1Y02-OFgTC0dImoInbLPiaoD3PmEDh3Mi;application/x-rar
+5;Sección 5;01. Inicialización del Proyecto.mp4;10UObx7O_UmakbEOMiEyH38uf34eJLTPM;video/mp4
+5;Sección 5;01. Inicialización del Proyecto.srt;1oy2-0T67s0Wdxqp_aW_HHMc6S7brr2Vo;application/octet-stream
+5;Sección 5;02. Configuración del Archivo .gitignore.mp4;1s199RKN3WXsXp4qH5ncenwy2jme1DogM;video/mp4
+5;Sección 5;02. Configuración del Archivo .gitignore.srt;1v_kExkn8K7yARBXu1vQR_d8_dbsndJJf;application/octet-stream
+5;Sección 5;03. Creación y Personalización del README.md.mp4;1xH5HfIzGKfCjEA5wBeIc_7QyI-HundiQ;video/mp4
+5;Sección 5;03. Creación y Personalización del README.md.srt;18Y8SQzcihrK8uO2rSLusn5uywMo9ChAy;application/octet-stream
+5;Sección 5;04. Creación del Repositorio y Sincronización en GitHub.mp4;1sEtUaaPU1RdND-ALqWWh2-WfHbarTrfL;video/mp4
+5;Sección 5;04. Creación del Repositorio y Sincronización en GitHub.srt;16N0HnQBtjwKlupSbYJjPTZnz5GKYs2G5;application/octet-stream
+5;Sección 5;05. Creación de Rama y Archivo Formulario HTML.mp4;1EWgbX-LtO1HgrHRYT9kEyVuRbpB5aZz8;video/mp4
+5;Sección 5;05. Creación de Rama y Archivo Formulario HTML.srt;1QZvPMe9O6ps-7adekxBUuZXBiW25UeDm;application/octet-stream
+5;Sección 5;06. Creación de Formulario HTML - Práctica.html;1pBQe7SIgqVNjYMM2n2IwfjGh_usHhIIB;text/html
+5;Sección 5;07. Creación Rama Feature Estilos CSS Fusionar Rama.mp4;1-4VaGbUq0m-_Fr1-KU7i24pwijGIehGI;video/mp4
+5;Sección 5;07. Creación Rama Feature Estilos CSS Fusionar Rama.srt;1KQhVbJaxvNXiFf2PkQBZ22Y8bjxIhiB3;application/octet-stream
+5;Sección 5;08. Añadir Colaborador.mp4;1BmymwenBQCyfjlhcu14Q0PuG_YWAtuIy;video/mp4
+5;Sección 5;08. Añadir Colaborador.srt;1VPZaJG2Y4x6a7118mpZSYw7Vul2nYj3C;application/octet-stream
+5;Sección 5;09. Trabajo del Colaborador Script JS y Fusionar Rama.mp4;1YPZ8LGcQ_8ncAeUCRHAJ-LRA15ksD0H3;video/mp4
+5;Sección 5;09. Trabajo del Colaborador Script JS y Fusionar Rama.srt;1arkzZY4M1c1cArxAG0JUxnmZ-3HGKyDV;application/octet-stream
+5;Sección 5;10. Sincronización con GitHub.mp4;1_JLdvmBTT1HUsEmyVQmTaIFBYy2S_b_N;video/mp4
+5;Sección 5;10. Sincronización con GitHub.srt;1LltiumsE9I1LU9cDYrH7frxLBdvlLI16;application/octet-stream
+5;Sección 5;11. Aceptar Pull Request y Fusionar Rama en GitHub.mp4;1L2ZTycsx3FzUkY4Xscxu9O6bbcstJQBC;video/mp4
+5;Sección 5;11. Aceptar Pull Request y Fusionar Rama en GitHub.srt;1n62S_dowteR7zDcDylkWKVameAlhE2sR;application/octet-stream
+5;Sección 5;12. Descarga los Archivos Fuente de Esta Sección.html;1eQnC1DKKP-vt4puUk1CkCjkqCXwwLVTn;text/html
+5;Sección 5;12.1 formulario_contacto.rar;1eezLrt99_CnLwnkfBv2ulIuqQGZWnmnD;application/x-rar
+6;Sección 6;01. Introducción.mp4;1A-If-Nixm45olEjspB_-M1AnSZuIV6If;video/mp4
+6;Sección 6;01. Introducción.srt;1SMJnFh3haIUigODsKe5ucPmyrqGqiJNN;application/octet-stream
+6;Sección 6;02. Crear un Repositorio Git.mp4;1kExcT-aTkxFTc3kNBuvJp8wRztt-JyUU;video/mp4
+6;Sección 6;02. Crear un Repositorio Git.srt;1It9lOLibOdv6Mq2L2XSvFHEbRPBcz949;application/octet-stream
+6;Sección 6;03. Interfaz Git en Visual Studio.mp4;1UfEOljdh3CLl0hxeUHUJl7yWP6eOMeGC;video/mp4
+6;Sección 6;03. Interfaz Git en Visual Studio.srt;1sHdxeL9t1a1r93BPmV0ZOBLtYI8evEE_;application/octet-stream
+6;Sección 6;04. Clonar un Repositorio.mp4;1AfhLa9LlYmRQF_2PEv8BzSkXEKFt7ZOq;video/mp4
+6;Sección 6;04. Clonar un Repositorio.srt;1xvD5uFpa-8vUWIGRG7BRuz8VMRVC0Zko;application/octet-stream
+6;Sección 6;05. Commit y Push a GitHub.mp4;1-DV27b4Przp3bQFsv2HInw4TuQxhzCdW;video/mp4
+6;Sección 6;05. Commit y Push a GitHub.srt;1_uAOl-lfYscdUb0l5l41R6ML73Qq0AHB;application/octet-stream
+6;Sección 6;06. Fetch y Pull.mp4;1rqbAxkz8XZZ_LkTgrJYUtdX_2M1HgwST;video/mp4
+6;Sección 6;06. Fetch y Pull.srt;133YXqcstpaEzn3jpiGKFpZL0FRO-AwZi;application/octet-stream
+6;Sección 6;07. Stash.mp4;1fNc1IG0HNVW9qY-h3xcGSarh0V45-wVI;video/mp4
+6;Sección 6;07. Stash.srt;1HCq6zT2qzZmfcfHB1yNY8I0ggDb3FbDG;application/octet-stream
+6;Sección 6;08. Crear y Trabajar con Ramas.mp4;1oRE3w0H_JLP5P7Ce-b43VqCU9qZigO32;video/mp4
+6;Sección 6;08. Crear y Trabajar con Ramas.srt;14tWmUCJJunTGhvfozuQZqJM-3Im7CX1X;application/octet-stream
+6;Sección 6;09. Resolver Conflictos de Fusión (Merge).mp4;1yb_KfkPZOPCS13WYFyBIOP3QHEDJRvB3;video/mp4
+6;Sección 6;09. Resolver Conflictos de Fusión (Merge).srt;17hVVtlPYAXvh6daWHu0LaWZHGABRFL_q;application/octet-stream
+6;Sección 6;10. Eliminar Rama.mp4;13--JqscD8pQ8Rb83KE34OhqI6vrX0Tlo;video/mp4
+6;Sección 6;10. Eliminar Rama.srt;1EjOoTWWPZ-Q2OJGM9Wj_Atyc_yNmOnc-;application/octet-stream
+6;Sección 6;11. Pull Request.mp4;1nFiqNEEw1jAjzLcvad2-e5NPFWGrYOcQ;video/mp4
+6;Sección 6;11. Pull Request.srt;1CgA6PYAnUpO6CZSmoB5lm1zdoH20ShWK;application/octet-stream
+6;Sección 6;12. Ver Historico de Commits.mp4;1YDivaCWEbUQE5694rsSWmLuyXCoSdrOW;video/mp4
+6;Sección 6;12. Ver Historico de Commits.srt;1ifYZS9p405KoT0YbaAsl8rhIJ5xnSVEm;application/octet-stream
+6;Sección 6;13. Ver Historico.mp4;19qK69UycMpmWNTSCDMx5pRwUgEBq9jw6;video/mp4
+6;Sección 6;13. Ver Historico.srt;1iVYPzxhYphHEGO6icJlaPyaNWwDv3Q6G;application/octet-stream
+6;Sección 6;14. Descarga los Archivos Fuente de Esta Sección.html;1Bdx2S1K5YCO3PNIcEbXxlYvY41M1of9u;text/html
+6;Sección 6;14.1 Apps_Net.rar;1wud5nRvKoVXKSXIOJ-4s-UuyU0Ybq09I;application/x-rar
+7;Sección 7;01. Introducción.mp4;1KCGz7oRQakHfQt9M_uAH5E0eOMNqt42g;video/mp4
+7;Sección 7;01. Introducción.srt;1OGvW5yBVj8VZPaLc3uVX_KTEhU7vtaJI;application/octet-stream
+7;Sección 7;02. Creación de Proyecto y Git Init.mp4;1lm1MYyvSIeOtsY-kAEMStkoeWFA9VS8K;video/mp4
+7;Sección 7;02. Creación de Proyecto y Git Init.srt;1XbjhO2Fa2Y05YQSTvn7CVX94gQKri-1B;application/octet-stream
+7;Sección 7;03. Control de Versiones Git y VS Code.mp4;1-R70UY2mH2MuLW1MzIGdwBV-fHNLCm5B;video/mp4
+7;Sección 7;03. Control de Versiones Git y VS Code.srt;1E0c6HVfqdReYmXFjuLZa1J_cIdHIQ48v;application/octet-stream
+7;Sección 7;04. Git Ignore.mp4;1nqc1tYHN0Fx2cPpeIJNDEZrJ3IlrjtII;video/mp4
+7;Sección 7;04. Git Ignore.srt;1CfZ-9P-pqZM8TSCt1WgpJrIOvbeKT6vJ;application/octet-stream
+7;Sección 7;05. Ramas de Git.mp4;1jb9er1FKslta-tFAH0GewTN7ti9BxLOZ;video/mp4
+7;Sección 7;06. Resolver Conflictos de Fusión.mp4;18QlxL__esG8J65IYIvrZaPfUIqdRnZ63;video/mp4
+7;Sección 7;07. Git Lens.mp4;1mT8yVYvvicFy8B5juQqCSdiSl99DecdU;video/mp4
+7;Sección 7;07. Git Lens.srt;1mhreOFEukkOjcKhzOFJRMAj9ElO2he4q;application/octet-stream
+7;Sección 7;08. README y Archivos Markdown.mp4;1hkfHsoOfUgy-LWCQsgqaUingEqpuxfnR;video/mp4
+7;Sección 7;08. README y Archivos Markdown.srt;1HEpAY0d5Q1msi_P5aSsQVLoskeOVRJCc;application/octet-stream
+7;Sección 7;09. Descarga los Archivos Fuente de Esta Sección.html;1NXLQu9AnXRJk6EeJX6KJFGkDl60jLv8g;text/html
+7;Sección 7;09.1 practica_vscode_git.rar;1L03WfJ7zRSCOpQYW-4SutJcFYcZtflsk;application/x-rar
+8;Sección 8;01. Clase Extra.html;1K_ifhgITxFf4NjpfG32mjoZDNVG0bw7u;text/html

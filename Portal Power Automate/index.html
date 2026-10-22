@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal educativo GESSOF Academy - Aprende Power Automate desde cero. Automatización de flujos de nube, escritorio y DevOps.">
+    <title>GESSOF Academy - Power Automate de Cero a Experto</title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/dark-mode.css">
+    <script defer src="../assets/js/course-section-progress.js" data-course-progress="powerautomate"></script>
+</head>
+<body>
+
+    <!-- Fondo con patrón -->
+    <div class="bg-pattern"></div>
+
+    <!-- HEADER / NAVEGACION PRINCIPAL -->
+    <nav class="main-nav-tabs">
+        <div class="nav-container">
+            <!-- Logo - Icono Power Automate -->
+            <div style="display:flex; align-items:center;">
+                <div style="width:36px; height:36px; background:linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius:10px; display:flex; align-items:center; justify-content:center;" title="GESSOF Academy - Power Automate">
+                    <i class="fas fa-network-wired" style="color:white; font-size:1.2rem;"></i>
+                </div>
+            </div>
+
+            <!-- Tabs de navegación -->
+            <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                <button class="main-nav-tab active" onclick="switchMainTab(event, 'section-inicio')">
+                    <i class="fas fa-home"></i> Inicio
+                </button>
+                <button class="main-nav-tab" onclick="switchMainTab(event, 'section-herramientas')">
+                    <i class="fas fa-tools"></i> Herramientas
+                </button>
+                <button class="main-nav-tab" onclick="switchMainTab(event, 'section-curso')">
+                    <i class="fas fa-play-circle"></i> Curso
+                </button>
+                <button class="main-nav-tab" onclick="switchMainTab(event, 'section-glosario')">
+                    <i class="fas fa-book"></i> Glosario
+                </button>
+            </div>
+
+            <!-- Controles de usuario -->
+            <div style="display:flex; align-items:center; gap:12px;">
+                <!-- Barra de progreso -->
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <div style="width:100px; height:6px; background:var(--border); border-radius:10px; overflow:hidden;">
+                        <div id="progressFill" style="height:100%; background:linear-gradient(90deg, var(--primary), var(--accent-green)); width:0%; transition:width 0.5s ease; border-radius:10px;"></div>
+                    </div>
+                    <span id="progressText" style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">0%</span>
+                </div>
+
+                <!-- Usuario -->
+                <button onclick="changeUser()" style="display:flex; align-items:center; gap:6px; background:var(--bg-main); border:1px solid var(--border); border-radius:var(--radius-lg); padding:6px 12px; cursor:pointer; font-family:inherit; font-size:0.85rem; color:var(--text-secondary); transition:all 0.2s;">
+                    <i class="fas fa-user-circle" style="color:var(--primary);"></i>
+                    <span id="userNameDisplay">Invitado</span>
+                </button>
+
+                <!-- Toggle de tema -->
+                <button onclick="toggleTheme()" style="width:36px; height:36px; background:var(--bg-main); border:1px solid var(--border); border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s;" title="Cambiar tema">
+                    <i class="fas fa-moon" style="color:var(--text-muted);"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- SECCION: INICIO -->
+        <section id="section-inicio" class="main-content-section active">
+            <!-- Hero Block -->
+            <div class="hero">
+                <div class="hero-badge"><i class="fas fa-robot"></i> Power Automate Cloud & Desktop</div>
+                <h1>Automatización de Procesos con Power Automate</h1>
+                <p>Aprende a automatizar tareas rutinarias, diseñar flujos de nube integrados, implementar soluciones de RPA de escritorio y automatizar ciclos de vida con Azure DevOps.</p>
+
+                <div style="height: 1rem;"></div>
+
+                <div class="hero-stats">
+                    <div>
+                        <div class="stat-value">7</div>
+                        <div class="stat-label">Secciones del Curso</div>
+                    </div>
+                    <div>
+                        <div class="stat-value">~6.5h</div>
+                        <div class="stat-label">Horas de Video</div>
+                    </div>
+                    <div>
+                        <div class="stat-value">Low-Code</div>
+                        <div class="stat-label">Metodología</div>
+                    </div>
+                    <div>
+                        <div class="stat-value">Glosario</div>
+                        <div class="stat-label">Términos Clave</div>
+                    </div>
+                </div>
+
+                <!-- Efecto decorativo de fondo -->
+                <div style="position:absolute; right:-30px; top:-30px; font-size:12rem; opacity:0.04; user-select:none; pointer-events:none;">
+                    <i class="fas fa-network-wired"></i>
+                </div>
+            </div>
+
+            <!-- Contenido detallado -->
+            <div class="inicio-rules-content" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:2rem; margin-top:2rem;">
+                
+                <!-- Tarjeta Lo que aprenderás (Requisito estricto) -->
+                <div class="rules-card" style="background:var(--bg-card); padding:2rem; border-radius:var(--radius-xl); border:1px solid var(--border); box-shadow:var(--shadow-md);">
+                    <h3 style="color:var(--primary); font-size:1.25rem; font-weight:800; margin-bottom:1.5rem; display:flex; align-items:center; gap:0.75rem;">
+                        <i class="fas fa-graduation-cap"></i> Lo que aprenderás
+                    </h3>
+                    <ul style="list-style:none; padding:0; display:grid; gap:1.25rem; color:var(--text-secondary);">
+                        <li style="display:flex; gap:10px; align-items:flex-start;">
+                            <i class="fas fa-check-circle" style="color:var(--accent-green); font-size:1.1rem; margin-top:3px; flex-shrink:0;"></i>
+                            <div>
+                                <strong style="color:var(--text-primary); display:block; font-size:0.95rem; margin-bottom:2px;">Introducción a Power Automate Cloud</strong>
+                                <span style="font-size:0.88rem; line-height:1.4; display:block;">Conoce los fundamentos de la plataforma y cómo puede ayudarte a mejorar tus procesos diarios.</span>
+                            </div>
+                        </li>
+                        <li style="display:flex; gap:10px; align-items:flex-start;">
+                            <i class="fas fa-check-circle" style="color:var(--accent-green); font-size:1.1rem; margin-top:3px; flex-shrink:0;"></i>
+                            <div>
+                                <strong style="color:var(--text-primary); display:block; font-size:0.95rem; margin-bottom:2px;">Creación de Flujos</strong>
+                                <span style="font-size:0.88rem; line-height:1.4; display:block;">Aprende a diseñar flujos de trabajo efectivos para automatizar tareas repetitivas y mejorar la productividad de tu equipo.</span>
+                            </div>
+                        </li>
+                        <li style="display:flex; gap:10px; align-items:flex-start;">
+                            <i class="fas fa-check-circle" style="color:var(--accent-green); font-size:1.1rem; margin-top:3px; flex-shrink:0;"></i>
+                            <div>
+                                <strong style="color:var(--text-primary); display:block; font-size:0.95rem; margin-bottom:2px;">Gestión y Despliegue de Soluciones</strong>
+                                <span style="font-size:0.88rem; line-height:1.4; display:block;">Descubre cómo mover tus flujos entre entornos y gestionar tus soluciones de manera eficiente.</span>
+                            </div>
+                        </li>
+                        <li style="display:flex; gap:10px; align-items:flex-start;">
+                            <i class="fas fa-check-circle" style="color:var(--accent-green); font-size:1.1rem; margin-top:3px; flex-shrink:0;"></i>
+                            <div>
+                                <strong style="color:var(--text-primary); display:block; font-size:0.95rem; margin-bottom:2px;">Azure DevOps</strong>
+                                <span style="font-size:0.88rem; line-height:1.4; display:block;">Aprende a automatizar el ciclo de vida de tus flujos usando Azure DevOps, integrando CI/CD para mantener tus soluciones actualizadas.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tarjeta de Objetivos y Audiencia -->
+                <div class="rules-card" style="background:var(--bg-card); padding:2rem; border-radius:var(--radius-xl); border:1px solid var(--border); box-shadow:var(--shadow-md); display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                        <h3 style="color:var(--primary); font-size:1.25rem; font-weight:800; margin-bottom:1.5rem; display:flex; align-items:center; gap:0.75rem;">
+                            <i class="fas fa-bullseye"></i> Objetivos del Curso
+                        </h3>
+                        <p style="color:var(--text-secondary); font-size:0.95rem; margin-bottom:1.5rem; line-height:1.6;">
+                            Este curso práctico te llevará desde los conceptos más básicos de Power Platform hasta la automatización avanzada y profesional. Aprenderás a integrar más de 500 conectores y a implementar gobernanza en entornos empresariales de TI.
+                        </p>
+                        <h4 style="color:var(--text-primary); font-size:1rem; font-weight:700; margin-bottom:0.75rem;">¿A quién está dirigido?</h4>
+                        <ul style="list-style:none; padding:0; display:grid; gap:0.5rem; font-size:0.9rem; color:var(--text-secondary);">
+                            <li><i class="fas fa-angle-right" style="color:var(--primary); margin-right:6px;"></i> Citizen Developers / Creadores sin código previo</li>
+                            <li><i class="fas fa-angle-right" style="color:var(--primary); margin-right:6px;"></i> Analistas de datos y líderes de proyecto</li>
+                            <li><i class="fas fa-angle-right" style="color:var(--primary); margin-right:6px;"></i> Administradores de TI y desarrolladores profesionales</li>
+                        </ul>
+                    </div>
+                    <p style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border); font-size:0.85rem; color:var(--text-muted); text-align:center;">
+                        GESSOF Academy &copy; 2026 - Conectando flujos, transformando organizaciones.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCION: HERRAMIENTAS (Listado de herramientas oficiales requeridas) -->
+        <section id="section-herramientas" class="main-content-section">
+            <div class="hero">
+                <div class="hero-badge"><i class="fas fa-tools"></i> Recursos Útiles</div>
+                <h1>Herramientas de Automatización</h1>
+                <p>Listado completo y enlaces de descarga a las herramientas oficiales utilizadas a lo largo de este curso práctico.</p>
+            </div>
+
+            <!-- Grilla de herramientas oficiales -->
+            <div class="grid-modules">
+                <!-- Herramienta 1 -->
+                <div class="module">
+                    <div class="module-icon" style="background:linear-gradient(135deg,#0078d4,#005a9e);"><i class="fas fa-globe"></i></div>
+                    <h3 style="font-weight:700; margin-bottom:0.5rem;">Power Automate Web Portal</h3>
+                    <p style="color:var(--text-secondary); font-size:0.875rem; margin-bottom:1.25rem;">Plataforma principal (Maker Portal) basada en la nube para diseñar, probar y monitorizar tus flujos de nube.</p>
+                    <a href="https://make.powerautomate.com" target="_blank" style="color:var(--primary); font-size:0.875rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">Ir al Portal Oficial <i class="fas fa-external-link-alt" style="font-size:0.75rem;"></i></a>
+                </div>
+                <!-- Herramienta 2 -->
+                <div class="module">
+                    <div class="module-icon" style="background:linear-gradient(135deg,#10b981,#059669);"><i class="fas fa-user-shield"></i></div>
+                    <h3 style="font-weight:700; margin-bottom:0.5rem;">M365 Developer Program</h3>
+                    <p style="color:var(--text-secondary); font-size:0.875rem; margin-bottom:1.25rem;">Registro en el programa oficial de Microsoft para obtener un tenant de pruebas gratuito con licencias de desarrollo.</p>
+                    <a href="https://developer.microsoft.com/es-es/microsoft-365/dev-program" target="_blank" style="color:var(--primary); font-size:0.875rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">Registrarse en M365 <i class="fas fa-external-link-alt" style="font-size:0.75rem;"></i></a>
+                </div>
+                <!-- Herramienta 3 -->
+                <div class="module">
+                    <div class="module-icon" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);"><i class="fas fa-desktop"></i></div>
+                    <h3 style="font-weight:700; margin-bottom:0.5rem;">Power Automate para Escritorio</h3>
+                    <p style="color:var(--text-secondary); font-size:0.875rem; margin-bottom:1.25rem;">Instalador oficial de Power Automate Desktop para crear flujos automatizados locales basados en RPA.</p>
+                    <a href="https://learn.microsoft.com/es-es/power-automate/desktop-flows/install" target="_blank" style="color:var(--primary); font-size:0.875rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">Descargar Instalador <i class="fas fa-external-link-alt" style="font-size:0.75rem;"></i></a>
+                </div>
+                <!-- Herramienta 4 -->
+                <div class="module">
+                    <div class="module-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706);"><i class="fab fa-git-alt"></i></div>
+                    <h3 style="font-weight:700; margin-bottom:0.5rem;">Azure DevOps Portal</h3>
+                    <p style="color:var(--text-secondary); font-size:0.875rem; margin-bottom:1.25rem;">Entorno de ALM y repositorios Git para la automatización e integración continua del ciclo de vida de tus flujos.</p>
+                    <a href="https://azure.microsoft.com/es-es/products/devops/" target="_blank" style="color:var(--primary); font-size:0.875rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">Acceder a Azure DevOps <i class="fas fa-external-link-alt" style="font-size:0.75rem;"></i></a>
+                </div>
+                <!-- Herramienta 5 -->
+                <div class="module">
+                    <div class="module-icon" style="background:linear-gradient(135deg,#ef4444,#dc2626);"><i class="fas fa-server"></i></div>
+                    <h3 style="font-weight:700; margin-bottom:0.5rem;">Local Data Gateway</h3>
+                    <p style="color:var(--text-secondary); font-size:0.875rem; margin-bottom:1.25rem;">Puerta de enlace local para conectar flujos en la nube con bases de datos y carpetas locales de forma segura.</p>
+                    <a href="https://learn.microsoft.com/es-es/data-integration/gateway/service-gateway-install" target="_blank" style="color:var(--primary); font-size:0.875rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">Descargar Gateway <i class="fas fa-external-link-alt" style="font-size:0.75rem;"></i></a>
+                </div>
+                <!-- Herramienta 6 -->
+                <div class="module">
+                    <div class="module-icon" style="background:linear-gradient(135deg,#6366f1,#4f46e5);"><i class="fas fa-terminal"></i></div>
+                    <h3 style="font-weight:700; margin-bottom:0.5rem;">Power Platform CLI (pac)</h3>
+                    <p style="color:var(--text-secondary); font-size:0.875rem; margin-bottom:1.25rem;">Interfaz de línea de comandos oficial para gestionar empaquetado, entornos y soluciones de Power Platform.</p>
+                    <a href="https://learn.microsoft.com/es-es/power-platform/developer/cli/introduction" target="_blank" style="color:var(--primary); font-size:0.875rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">Ver Documentación de CLI <i class="fas fa-external-link-alt" style="font-size:0.75rem;"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCION: CURSO -->
+        <section id="section-curso" class="main-content-section">
+            <div class="hero" style="position:relative;">
+                <div class="hero-badge"><i class="fas fa-play-circle"></i> Curso Completo</div>
+                <h1>Contenido del Curso</h1>
+                <p>7 secciones organizadas con videos de Drive y materiales didácticos descargables. Marca tus lecciones vistas para registrar tu progreso.</p>
+                
+                <!-- Checkbox Global del Curso (Sincronizado) -->
+                <div class="course-watched-container" style="display:flex; align-items:center; gap:10px; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:12px 20px; width:fit-content; margin-top:1.5rem; box-shadow:var(--shadow-sm); z-index:5; position:relative;">
+                    <input type="checkbox" id="course-watched-checkbox" style="width:18px; height:18px; cursor:pointer; accent-color:var(--accent-green);" onclick="ProgressManager.toggleCourseWatched(this.checked)">
+                    <label for="course-watched-checkbox" style="font-size:0.88rem; color:var(--text-primary); cursor:pointer; font-weight:700; user-select:none; display:flex; align-items:center; gap:6px;">
+                        <i class="fas fa-tasks" style="color:var(--primary);"></i> Marcar Todo el Curso como Completado
+                    </label>
+                </div>
+            </div>
+
+            <!-- Contenedor dinámico de clases (generado por ui-builder.js) -->
+            <div id="section-clases"></div>
+        </section>
+
+        <!-- SECCION: GLOSARIO -->
+        <section id="section-glosario" class="main-content-section">
+            <div class="hero">
+                <div class="hero-badge"><i class="fas fa-book"></i> Glosario Oficial</div>
+                <h1>Términos de Power Automate</h1>
+                <p>Conceptos de flujos, variables, expresiones lógicas, conectores y automatizaciones ALM. Búsqueda y filtrado interactivo.</p>
+            </div>
+
+            <!-- Buscador en tiempo real -->
+            <div style="position:relative; max-width:600px; margin-bottom:2.5rem;">
+                <i class="fas fa-search" style="position:absolute; left:1.25rem; top:50%; transform:translateY(-50%); color:var(--text-muted);"></i>
+                <input type="text" id="glossarySearch" class="search-input" placeholder="Buscar concepto o función (ej: trigger, child flow, JSON, split)..." style="width:100%; padding:14px 14px 14px 2.75rem; border-radius:var(--radius-lg); border:1px solid var(--border); background:var(--bg-card); color:var(--text-primary); font-family:inherit; font-size:0.95rem; outline:none; transition:all 0.2s;" oninput="UIBuilder.filterGlossary(this.value)">
+            </div>
+
+            <!-- Contenedor del glosario (generado dinámicamente) -->
+            <div id="glossaryContainer">
+                <div style="text-align:center; padding:4rem 2rem; color:var(--text-muted);">
+                    <i class="fas fa-spinner fa-spin" style="font-size:3rem; margin-bottom:1rem; color:var(--primary); opacity:0.6;"></i>
+                    <p>Cargando términos del glosario...</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div style="margin-bottom:1rem;">
+            <i class="fas fa-network-wired" style="font-size:2rem; color:var(--primary); opacity:0.7;"></i>
+        </div>
+        <p style="font-weight:700; color:var(--text-primary); margin-bottom:0.25rem;">GESSOF Academy</p>
+        <p>Portal Educativo • Power Automate de Cero a Experto • 7 secciones • ~6.5 horas de video</p>
+        <p style="margin-top:0.5rem; font-size:0.8rem; color:var(--text-muted);">Material audiovisual y de descarga alojado en Google Drive. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- MODAL DE REPRODUCCION DE VIDEO -->
+    <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"><i class="fas fa-play-circle" style="color:var(--primary); margin-right:8px;"></i> Video del Curso</h2>
+                <span class="close" onclick="VideoPlayer.closeVideo()" title="Cerrar">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Reproductor iframe -->
+                <div style="position:relative; aspect-ratio:16/9; background:#000; border-radius:var(--radius-md); overflow:hidden; margin-bottom:1.5rem; border:1px solid var(--border);">
+                    <iframe id="videoFrame" src="" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                        style="width:100%; height:100%;"></iframe>
+                </div>
+                <!-- Resumen de la clase y materiales complementarios -->
+                <div id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="./js/config.js?v=1"></script>
+    <script src="./js/data-loader.js?v=1"></script>
+    <script src="./js/progress.js?v=1"></script>
+    <script src="./js/player.js?v=1"></script>
+    <script src="./js/ui-builder.js?v=1"></script>
+    <script src="./js/app.js?v=1"></script>
+
+</body>
+</html>

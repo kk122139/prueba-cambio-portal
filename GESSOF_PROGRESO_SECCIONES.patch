@@ -1,0 +1,585 @@
+--- a/Portal Angular/index.html
++++ b/Portal Angular/index.html
+@@ -18,6 +18,7 @@
+     <link rel="stylesheet" href="./css/main.css">
+     <link rel="stylesheet" href="./css/components.css">
+     <link rel="stylesheet" href="./css/dark-mode.css">
++    <script defer src="../assets/js/course-section-progress.js" data-course-progress="angular"></script>
+ </head>
+ <body>
+ 
+--- a/Portal Power Automate/index.html
++++ b/Portal Power Automate/index.html
+@@ -18,6 +18,7 @@
+     <link rel="stylesheet" href="./css/main.css">
+     <link rel="stylesheet" href="./css/components.css">
+     <link rel="stylesheet" href="./css/dark-mode.css">
++    <script defer src="../assets/js/course-section-progress.js" data-course-progress="powerautomate"></script>
+ </head>
+ <body>
+ 
+--- a/portales/apigee/assets/js/components/sections.js
++++ b/portales/apigee/assets/js/components/sections.js
+@@ -271,7 +271,7 @@
+   },
+ 
+   scrollCarousel(seccion, direction) {
+-    const carousel = document.getElementById(`carousel - ${seccion} `);
++    const carousel = document.getElementById(`carousel-${seccion}`);
+     if (!carousel) return;
+ 
+     const scrollAmount = 320; // Ancho de card + gap
+@@ -300,7 +300,7 @@
+     }
+ 
+     // Actualizar clase de la tarjeta
+-    const card = document.querySelector(`[data - video= "${videoId}"]`);
++    const card = document.querySelector(`[data-video="${videoId}"]`);
+     if (card) {
+       card.classList.toggle('watched', !estaVisto);
+     }
+--- a/portales/apigee/index.html
++++ b/portales/apigee/index.html
+@@ -24,6 +24,7 @@
+     <link rel="stylesheet" href="css/components.css">
+     <link rel="stylesheet" href="css/sections.css">
+     <link rel="stylesheet" href="css/etapas.css">
++    <script defer src="../../assets/js/course-section-progress.js" data-course-progress="apigee"></script>
+ </head>
+ 
+ <body>
+--- a/portales/Github/index.html
++++ b/portales/Github/index.html
+@@ -18,6 +18,7 @@
+     <link rel="stylesheet" href="./css/main.css">
+     <link rel="stylesheet" href="./css/components.css?v=4">
+     <link rel="stylesheet" href="./css/dark-mode.css?v=4">
++    <script defer src="../../assets/js/course-section-progress.js" data-course-progress="github"></script>
+ </head>
+ <body>
+ 
+--- a/portales/java-basico/index.html
++++ b/portales/java-basico/index.html
+@@ -22,6 +22,7 @@
+     <link rel="stylesheet" href="css/main.css">
+     <link rel="stylesheet" href="css/dark-mode.css">
+     <link rel="stylesheet" href="css/components.css">
++    <script defer src="../../assets/js/course-section-progress.js" data-course-progress="java_basico"></script>
+ </head>
+ 
+ <body>
+--- a/portales/java-springboot/index.html
++++ b/portales/java-springboot/index.html
+@@ -22,6 +22,7 @@
+     <link rel="stylesheet" href="css/main.css">
+     <link rel="stylesheet" href="css/dark-mode.css">
+     <link rel="stylesheet" href="css/components.css">
++    <script defer src="../../assets/js/course-section-progress.js" data-course-progress="springboot"></script>
+ </head>
+ 
+ <body>
+--- a/portales/N8N/dist/index.html
++++ b/portales/N8N/dist/index.html
+@@ -51,6 +51,16 @@
+ </script>
+   <script type="module" crossorigin src="./assets/index-BIDlBmus.js"></script>
+   <link rel="stylesheet" crossorigin href="./assets/index-DbcIs-jY.css">
++    <!-- Progreso por sección; funciona en la fuente y en el directorio dist. -->
++    <script>
++      (() => {
++        const prefix = /\/dist\/(?:index\.html)?$/.test(location.pathname) ? '../../../' : '../../';
++        const script = document.createElement('script');
++        script.src = prefix + 'assets/js/course-section-progress.js';
++        script.dataset.courseProgress = 'n8n';
++        document.head.appendChild(script);
++      })();
++    </script>
+ </head>
+   <body>
+     <div id="root"></div>
+--- a/portales/N8N/index.html
++++ b/portales/N8N/index.html
+@@ -56,6 +56,16 @@
+ }
+ </script>
+ <link rel="stylesheet" href="./index.css">
++    <!-- Progreso por sección; funciona en la fuente y en el directorio dist. -->
++    <script>
++      (() => {
++        const prefix = /\/dist\/(?:index\.html)?$/.test(location.pathname) ? '../../../' : '../../';
++        const script = document.createElement('script');
++        script.src = prefix + 'assets/js/course-section-progress.js';
++        script.dataset.courseProgress = 'n8n';
++        document.head.appendChild(script);
++      })();
++    </script>
+ </head>
+   <body>
+     <div id="root"></div>
+--- a/portales/power-bi-portal-gessof/powerbi_academy_con_sync200000000.html
++++ b/portales/power-bi-portal-gessof/powerbi_academy_con_sync200000000.html
+@@ -1726,6 +1726,7 @@
+         body.dark #section-inicio [style*="color:#92400e"] { color: #fbbf24 !important; }
+         body.dark #section-inicio [style*="color:#a16207"] { color: #d97706 !important; }
+     </style>
++    <script defer src="../../assets/js/course-section-progress.js" data-course-progress="powerbi"></script>
+ </head>
+ 
+ <body>
+--- a/PowerApps/index.html
++++ b/PowerApps/index.html
+@@ -592,6 +592,7 @@
+   .pa-tool-grid { grid-template-columns: 1fr; }
+ }
+ </style>
++    <script defer src="../assets/js/course-section-progress.js" data-course-progress="powerapps"></script>
+ </head>
+ <body>
+ 
+--- /dev/null
++++ b/assets/js/course-section-progress.js
+@@ -0,0 +1,151 @@
++/**
++ * Progreso por sección para los nueve cursos del portal.
++ * Capa de presentación: solo lee el progreso existente; nunca escribe ni sincroniza datos.
++ * Los adaptadores describen las tarjetas y cabeceras reales de cada curso.
++ */
++(() => {
++    'use strict';
++    const script = document.currentScript;
++    const course = script.dataset.courseProgress;
++    const standard = {
++        sections: '.course-section', heading: 'h2',
++        cards: '.video-card[data-video-id]:not(.material-card):not(.video-card--pending)',
++        id: card => card.dataset.videoId
++    };
++    const adapters = {
++        java_basico: { sections: '.seccion-curso', heading: 'h2', cards: '.video-card[data-video]', id: card => card.dataset.video, storage: 'java_basico_videos_vistos' },
++        apigee: { sections: '.seccion-curso', heading: 'h2', cards: '.video-card[data-video]', id: card => card.dataset.video, storage: 'apigee_videos_vistos' },
++        springboot: { ...standard, storage: 'javaspring_progress_v1' },
++        angular: { ...standard, storage: 'angular_progress_v1' },
++        github: { ...standard, storage: 'github_progress_v1' },
++        powerautomate: { ...standard, storage: 'powerautomate_progress_v1' },
++        powerbi: { sections: '.course-section', heading: 'h2', cards: '.video-card[data-id]:not([data-optional="true"])', id: card => card.dataset.id, storage: 'powerbi_progress_v3' },
++        powerapps: { sections: '.pa-section', heading: 'h2', cards: '.pa-video-card[id^="vc-"]', id: card => card.id.slice(3), storage: 'powerapps_progress_v1', legacyStorage: 'gessof-watched' },
++        n8n: { cards: 'button[title="Marcar como vista"], button[title="Desmarcar como vista"]' }
++    };
++    const adapter = adapters[course];
++    if (!adapter) return;
++
++    const stylesheet = document.createElement('link');
++    stylesheet.rel = 'stylesheet';
++    stylesheet.href = new URL('../css/course-section-progress.css', script.src).href;
++    document.head.appendChild(stylesheet);
++
++    function readWatched() {
++        if (!adapter.storage) return null;
++        try {
++            const raw = localStorage.getItem(adapter.storage) ??
++                (adapter.legacyStorage ? localStorage.getItem(adapter.legacyStorage) : null);
++            if (raw === null) return null;
++            const data = JSON.parse(raw);
++            return Array.isArray(data) ? new Set(data) : null;
++        } catch {
++            // Si el almacenamiento no está disponible, usar el estado visual del curso.
++            return null;
++        }
++    }
++
++    function getSections() {
++        if (course !== 'n8n') {
++            return Array.from(document.querySelectorAll(adapter.sections), section => ({
++                section, heading: section.querySelector(adapter.heading)
++            }));
++        }
++        // N8N renderiza sus secciones con React. Se decoran sin mover sus nodos.
++        return Array.from(document.querySelectorAll('#root h3'))
++            .filter(heading => /^Sección\s+\d+:/.test(heading.textContent.trim()))
++            .map(heading => ({ heading, section: heading.parentElement.parentElement.parentElement }));
++    }
++
++    function createIndicator(heading) {
++        const indicator = document.createElement('span');
++        indicator.className = 'gessof-section-progress';
++        indicator.innerHTML = `
++            <span class="gessof-section-progress-label">Progreso:</span>
++            <span class="gessof-section-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
++                <span class="gessof-section-progress-fill"></span>
++            </span>
++            <span class="gessof-section-progress-percent" aria-hidden="true">0%</span>`;
++        heading.classList.add('gessof-progress-heading');
++        heading.parentElement.classList.add('gessof-progress-heading-row');
++        heading.insertAdjacentElement('afterend', indicator);
++        return indicator;
++    }
++
++    function refresh() {
++        const watched = readWatched();
++        for (const { section, heading } of getSections()) {
++            if (!heading) continue;
++            const cards = Array.from(section.querySelectorAll(adapter.cards));
++            // Las secciones de documentos no tienen videos cuyo avance pueda registrarse.
++            if (cards.length === 0) continue;
++            const videos = new Map();
++            for (const [index, card] of cards.entries()) {
++                const id = adapter.id ? adapter.id(card) : String(index);
++                if (!id) continue;
++                const completed = course === 'n8n'
++                    ? card.title === 'Desmarcar como vista'
++                    : watched ? watched.has(id) : card.classList.contains('watched');
++                videos.set(id, completed);
++            }
++            const total = videos.size;
++            const completed = Array.from(videos.values()).filter(Boolean).length;
++            const percent = total ? Math.round(completed * 100 / total) : 0;
++            const label = heading.textContent.trim();
++            let indicator = heading.nextElementSibling;
++            if (!indicator?.classList.contains('gessof-section-progress')) {
++                indicator = createIndicator(heading);
++            }
++            const value = `${completed}/${total}/${label}`;
++            if (indicator.dataset.value === value) continue;
++            indicator.dataset.value = value;
++            indicator.dataset.completed = String(completed);
++            indicator.dataset.total = String(total);
++            indicator.classList.toggle('is-complete', total > 0 && completed === total);
++            indicator.title = `${completed} de ${total} videos vistos`;
++            indicator.querySelector('.gessof-section-progress-percent').textContent = `${percent}%`;
++            indicator.querySelector('.gessof-section-progress-fill').style.width = `${percent}%`;
++            const track = indicator.querySelector('[role="progressbar"]');
++            track.setAttribute('aria-label', `Progreso de ${label}`);
++            track.setAttribute('aria-valuenow', String(percent));
++            track.setAttribute('aria-valuetext', indicator.title);
++
++            if (course === 'n8n') {
++                indicator.classList.add('gessof-section-progress-n8n');
++                // La barra anterior queda en su sitio para React, pero se presenta en el encabezado.
++                const previous = section.querySelector(':scope > .mt-1.h-1');
++                if (previous) previous.classList.add('gessof-section-progress-replaced');
++            }
++        }
++    }
++
++    let scheduled = false;
++    function scheduleRefresh() {
++        if (scheduled) return;
++        scheduled = true;
++        requestAnimationFrame(() => {
++            scheduled = false;
++            refresh();
++        });
++    }
++
++    function start() {
++        refresh();
++        // Incluye renderizados asíncronos, cambios de pestaña, modales y acciones de completar sección.
++        const observer = new MutationObserver(records => {
++            if (records.some(record => !record.target.closest?.('.gessof-section-progress'))) {
++                scheduleRefresh();
++            }
++        });
++        observer.observe(document.body, { subtree: true, childList: true, attributes: true,
++            attributeFilter: ['class', 'title', 'data-video-id', 'data-video', 'data-id'] });
++        // Captura antes de stopPropagation; el cálculo se ejecuta después del guardado del curso.
++        document.addEventListener('click', scheduleRefresh, true);
++        document.addEventListener('change', scheduleRefresh, true);
++        window.addEventListener('storage', scheduleRefresh);
++        window.addEventListener('pageshow', scheduleRefresh);
++    }
++
++    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
++    else start();
++})();
+--- /dev/null
++++ b/assets/css/course-section-progress.css
+@@ -0,0 +1,76 @@
++/* Indicador compartido. Respeta las variables de color y la tipografía de cada curso. */
++.gessof-progress-heading-row {
++    min-width: 0;
++    flex-wrap: wrap;
++}
++
++.gessof-progress-heading {
++    display: inline !important;
++    vertical-align: middle;
++}
++
++.gessof-section-progress {
++    display: inline-flex;
++    align-items: center;
++    gap: 0.6rem;
++    margin-inline-start: 1.25rem;
++    max-width: 100%;
++    vertical-align: middle;
++    color: var(--text-secondary, #475569);
++    font-family: inherit;
++    font-size: 0.85rem;
++    font-weight: 600;
++    line-height: 1.5;
++    white-space: nowrap;
++}
++
++.gessof-section-progress-track {
++    display: inline-block;
++    flex: 1 1 140px;
++    width: 140px;
++    min-width: 50px;
++    height: 9px;
++    overflow: hidden;
++    border-radius: 999px;
++    background: var(--border, #e2e8f0);
++}
++
++.gessof-section-progress-fill {
++    display: block;
++    width: 0;
++    height: 100%;
++    border-radius: inherit;
++    background: var(--primary, #0099d8);
++    transition: width 250ms ease, background-color 250ms ease;
++}
++
++.gessof-section-progress-percent {
++    min-width: 3ch;
++    text-align: right;
++    font-variant-numeric: tabular-nums;
++    color: var(--primary, #0099d8);
++}
++
++.gessof-section-progress.is-complete .gessof-section-progress-fill {
++    background: var(--accent-green, #10b981);
++}
++
++.gessof-section-progress.is-complete .gessof-section-progress-percent {
++    color: var(--accent-green, #10b981);
++}
++
++.gessof-section-progress-n8n { --primary: #EA4B71; }
++body.dark .gessof-section-progress-n8n { color: #cbd5e1; --border: #334155; }
++.gessof-section-progress-replaced { display: none; }
++
++@media (max-width: 600px) {
++    .gessof-section-progress {
++        display: flex;
++        width: 260px;
++        margin: 0.6rem 0 0;
++    }
++}
++
++@media (prefers-reduced-motion: reduce) {
++    .gessof-section-progress-fill { transition: none; }
++}
+--- /dev/null
++++ b/tests/progreso-secciones.test.cjs
+@@ -0,0 +1,155 @@
++// Pruebas locales con Chrome/Chromium: ningún recurso externo ni Supabase es accesible.
++// Ejecutar: node --test tests/progreso-secciones.test.cjs
++const { test, before, after } = require('node:test');
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const path = require('node:path');
++const http = require('node:http');
++const { chromium } = require('playwright');
++
++const root = path.resolve(__dirname, '..');
++let server, browser, origin;
++
++before(async () => {
++    server = http.createServer((req, res) => {
++        const relative = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).replace(/^\/+/, '') || 'index.html';
++        const filename = path.resolve(root, relative);
++        if (!filename.startsWith(root + path.sep) || relative.startsWith('.')) {
++            res.writeHead(403).end();
++            return;
++        }
++        // Reemplazar el único punto de acceso a Supabase, incluso para el código original.
++        if (relative.endsWith('js/supabase-config.js')) {
++            res.writeHead(200, { 'Content-Type': 'application/javascript' });
++            res.end('export async function getSupabase() { window.__dbCalls = (window.__dbCalls || 0) + 1; throw new Error("Supabase deshabilitado en pruebas"); }');
++            return;
++        }
++        const source = filename;
++        try {
++            const content = fs.readFileSync(source);
++            const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' };
++            res.writeHead(200, { 'Content-Type': (mime[path.extname(source)] || 'application/octet-stream') + '; charset=utf-8' });
++            res.end(content);
++        } catch {
++            res.writeHead(404).end();
++        }
++    });
++    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
++    origin = `http://127.0.0.1:${server.address().port}`;
++    const chrome = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
++    browser = await chromium.launch({ headless: true, ...(fs.existsSync(chrome) ? { executablePath: chrome } : {}) });
++});
++
++after(async () => {
++    if (browser) await browser.close();
++    if (server) await new Promise(resolve => server.close(resolve));
++});
++
++async function pagina(t, url = '/portales/java-basico/index.html') {
++    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
++    t.after(() => context.close());
++    await context.route('**/*', route => {
++        if (new URL(route.request().url()).origin === origin) return route.continue();
++        return route.fulfill({ status: 200, contentType: 'application/javascript', body: route.request().url().includes('tailwindcss.com') ? 'window.tailwind = { config: {} };' : '' });
++    });
++    const page = await context.newPage();
++    page.setDefaultTimeout(7000);
++    const errors = [];
++    page.on('pageerror', error => errors.push(error.message));
++    page.on('dialog', dialog => dialog.dismiss());
++    await page.goto(origin + url);
++    return { page, errors };
++}
++
++const courses = [
++    { name: 'Java Básico', path: '/portales/java-basico/index.html', section: '.seccion-curso', card: '.video-card[data-video]' },
++    { name: 'Spring Boot', path: '/portales/java-springboot/index.html', section: '.course-section', card: '.video-card[data-video-id]:not(.video-card--pending)' },
++    { name: 'Apigee', path: '/portales/apigee/index.html', section: '.seccion-curso', card: '.video-card[data-video]' },
++    { name: 'Angular', path: '/Portal Angular/index.html', section: '.course-section', card: '.video-card[data-video-id]:not(.material-card)' },
++    { name: 'GitHub', path: '/portales/Github/index.html', section: '.course-section', card: '.video-card[data-video-id]:not(.material-card)' },
++    { name: 'Power BI', path: '/portales/power-bi-portal-gessof/powerbi_academy_con_sync200000000.html', section: '.course-section', card: '.video-card[data-id]:not([data-optional="true"])' },
++    { name: 'Power Apps', path: '/PowerApps/index.html', section: '.pa-section', card: '.pa-video-card' },
++    { name: 'Power Automate', path: '/Portal Power Automate/index.html', section: '.course-section', card: '.video-card[data-video-id]:not(.material-card)' },
++    { name: 'N8N', path: '/portales/N8N/dist/index.html' }
++];
++
++async function openCourse(page, course) {
++    if (course.name === 'Power BI') await page.locator('.main-nav-tab[onclick*="section-cursos"]').click();
++    else await page.getByRole('button', { name: 'Curso', exact: true }).click();
++    if (course.name === 'Apigee') await page.locator('.etapa-card--videos').click();
++    await page.locator('.gessof-section-progress:visible').first().waitFor();
++}
++
++function firstSection(page, course) {
++    if (course.name === 'N8N') return page.getByRole('heading', { name: /^Sección 1:/ }).locator('..').locator('..').locator('..');
++    return page.locator(course.section + ':visible').filter({ has: page.locator('.gessof-section-progress') }).first();
++}
++
++for (const course of courses) {
++    test(`${course.name}: barra por sección, marcar/desmarcar y recargar`, async t => {
++        const { page, errors } = await pagina(t, course.path);
++        await openCourse(page, course);
++        let section = firstSection(page, course);
++        let indicator = section.locator('.gessof-section-progress');
++        const total = Number(await indicator.getAttribute('data-total'));
++        const control = () => course.name === 'N8N'
++            ? section.locator('button[title$="como vista"]').first()
++            : course.name === 'Power Apps'
++                ? section.locator('.pa-video-thumb').first()
++                : section.locator(course.card).first().locator('.video-checkbox');
++        assert.ok(total > 0);
++        assert.equal(Number(await indicator.getAttribute('data-completed')), 0);
++        assert.equal(total, await (course.name === 'N8N' ? section.locator('button[title$="como vista"]') : section.locator(course.card)).count());
++        const countBefore = await page.locator('.gessof-section-progress').count();
++        // N8N obtiene las dimensiones de sus botones desde el CDN de Tailwind, bloqueado aquí.
++        const toggle = () => course.name === 'N8N' ? control().dispatchEvent('click') : control().click();
++        await toggle();
++        await page.waitForFunction(() => document.querySelector('.gessof-section-progress[data-completed="1"]'));
++        assert.equal(await indicator.locator('[role="progressbar"]').getAttribute('aria-valuenow'), String(Math.round(100 / total)));
++        // La segunda sección debe permanecer sin avance.
++        assert.equal(await page.locator('.gessof-section-progress').nth(1).getAttribute('data-completed'), '0');
++        await page.reload();
++        await openCourse(page, course);
++        section = firstSection(page, course);
++        indicator = section.locator('.gessof-section-progress');
++        await page.waitForFunction(() => document.querySelector('.gessof-section-progress[data-completed="1"]'));
++        assert.equal(await indicator.getAttribute('data-completed'), '1');
++        await toggle();
++        await page.waitForFunction(() => !document.querySelector('.gessof-section-progress[data-completed="1"]'));
++        assert.equal(await indicator.locator('[role="progressbar"]').getAttribute('aria-valuenow'), '0');
++        assert.equal(await page.locator('.gessof-section-progress').count(), countBefore);
++        assert.deepEqual(errors, []);
++        t.diagnostic(`${countBefore} secciones con seguimiento; primera sección: ${total} videos.`);
++
++        // Evidencia visual local y comprobación de que la barra se adapta al encabezado.
++        const screenshotDir = path.join(root, '_revision_local/2026-10-22-progreso-secciones/capturas');
++        fs.mkdirSync(screenshotDir, { recursive: true });
++        if (course.name === 'Java Básico') {
++            await control().click();
++            await page.waitForFunction(() => document.querySelector('.gessof-section-progress[data-completed="1"]'));
++            await page.waitForTimeout(300);
++            await page.screenshot({ path: path.join(screenshotDir, 'java-basico.png') });
++            await section.locator('.seccion-header').screenshot({ path: path.join(screenshotDir, 'ejemplo-progreso.png') });
++        }
++        await page.setViewportSize({ width: 390, height: 844 });
++        await section.scrollIntoViewIfNeeded();
++        const bounds = await indicator.boundingBox();
++        assert.ok(bounds.width <= 390, 'La barra debe caber en una pantalla móvil');
++        assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= 391, 'La barra no debe quedar fuera de la pantalla');
++        await indicator.screenshot({ path: path.join(screenshotDir, `${course.name.replace(/ /g, '-')}-movil.png`) });
++    });
++}
++
++test('Completar una sección actualiza a 100%, y al desmarcar vuelve a cero sin duplicar barras', async t => {
++    const { page } = await pagina(t, '/PowerApps/index.html');
++    await openCourse(page, courses[6]);
++    const section = firstSection(page, courses[6]);
++    await section.locator('.pa-mark-section').click();
++    await page.waitForSelector('.gessof-section-progress.is-complete');
++    assert.equal(await section.locator('[role="progressbar"]').getAttribute('aria-valuenow'), '100');
++    await section.locator('.pa-mark-section').click();
++    await page.waitForFunction(() => !document.querySelector('.gessof-section-progress.is-complete'));
++    assert.equal(await section.locator('[role="progressbar"]').getAttribute('aria-valuenow'), '0');
++    assert.equal(await section.locator('.gessof-section-progress').count(), 1);
++});
++
+--- /dev/null
++++ b/GESSOF_PROGRESO_SECCIONES.md
+@@ -0,0 +1,53 @@
++# Progreso por sección en todos los cursos
++
++22 de octubre de 2026.
++
++Cada encabezado de sección con videos muestra ahora **Progreso: [barra] porcentaje** después del título. La barra usa el color del curso y cambia a verde al completar la sección. En móvil baja a la siguiente línea si hace falta espacio. Incluye una descripción accesible con el número de videos vistos y el total.
++
++## Cobertura comprobada
++
++| Curso | Secciones con seguimiento |
++| --- | ---: |
++| Java Básico | 12 |
++| Java Spring Boot, incluidos los bloques de microservicios | 15 |
++| Apigee X, dentro de «Videos del Curso» | 6 |
++| Angular | 24 |
++| Git y GitHub | 7 |
++| Power BI | 3 |
++| N8N | 3 |
++| Power Apps | 10 |
++| Power Automate | 7 |
++
++Son 87 indicadores. Se excluyen materiales, secciones que solo contienen documentos, videos pendientes de publicación y videos opcionales que el curso no permite marcar. Cada indicador cuenta únicamente los videos de su sección y evita duplicar un mismo identificador.
++
++## Implementación
++
++- `assets/js/course-section-progress.js`: componente compartido con adaptadores para las estructuras reales de los cursos. Solo lee el almacenamiento y el estado visual existentes; no guarda avances ni llama a servicios.
++- `assets/css/course-section-progress.css`: presentación, colores, adaptación móvil y respeto por la preferencia de movimiento reducido.
++- Los HTML que carga el portal principal incorporan el componente. En N8N se incluye tanto en `index.html` fuente como en `dist/index.html`; el cargador resuelve ambas ubicaciones y no modifica el bundle React.
++- En N8N el indicador anterior al pie queda oculto visualmente; sus nodos permanecen en el árbol de React. El nuevo indicador se presenta junto al título, sin mover nodos administrados por React.
++- El componente observa cambios de tarjetas, pestañas y renderizados, y agrupa la actualización en un frame. No utiliza sondeo periódico ni reemplaza los sistemas de progreso de los cursos.
++- En Apigee se corrigieron los mismos dos selectores defectuosos que ya se habían reparado en Java Básico: carrusel y tarjeta marcada. Esto evita la excepción al usar sus casillas.
++
++No se modificaron producción, Supabase, reglas de evaluación ni claves de almacenamiento. Siguen pendientes los problemas de sincronización remota descritos en `GESSOF_REVISION_JAVA_BASICO.md`.
++
++## Pruebas
++
++```powershell
++$env:NODE_PATH = 'C:\Users\thesk\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules'
++node --test tests/java-basico.test.cjs tests/progreso-secciones.test.cjs
++```
++
++Las 23 pruebas comprueban las correcciones anteriores y el nuevo indicador en los nueve cursos: marcar, desmarcar, recargar, aislamiento entre secciones, completar una sección, ausencia de barras duplicadas y límites del indicador en pantallas de 390 px. Se ejecutan con contextos de navegador temporales y solicitudes externas bloqueadas, sin sesiones personales ni conexión real a servicios. En N8N los clics se envían como eventos DOM porque las dimensiones de sus botones dependen del CDN de Tailwind, bloqueado durante la prueba; no se afirma haber validado ese CDN ni la reproducción real de videos.
++
++Para ver el curso manualmente, servir **la raíz completa del repositorio** para que estén disponibles los archivos compartidos:
++
++```powershell
++python -m http.server 8090 --bind 127.0.0.1
++```
++
++Abrir `http://127.0.0.1:8090/portales/java-basico/index.html`, entrar a Curso y marcar un video de la primera sección: la barra de esa sección pasa a 25%; la barra general del curso pasa a 3%. Al desmarcar vuelve a 0%. El comando anterior que servía solo la carpeta de Java Básico ya no incluye los recursos compartidos de esta mejora.
++
++Para comprobar los demás cursos sin conectar servicios, utilizar las pruebas automatizadas. Sus integraciones existentes pueden hacer solicitudes remotas al abrirlos manualmente; esta entrega no altera ese comportamiento.
++
++Los originales previos a esta tanda, registros y capturas están en `_revision_local/2026-10-22-progreso-secciones/`. El parche `GESSOF_PROGRESO_SECCIONES.patch` contiene únicamente esta tanda. Los cambios ya están aplicados localmente.

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 5: Manipulación de Datos y JSON en n8n</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap');
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px 0;
+        }
+
+        .slide {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            margin: 40px auto;
+            padding: 50px 60px;
+            max-width: 900px;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid #e0e0e0;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            color: #1a237e; /* Azul oscuro */
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        h2 {
+            font-size: 1.8em;
+            color: #555;
+            font-weight: 300;
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.4em;
+            color: #00695c; /* Verde azulado */
+            border-bottom: 2px solid #b2dfdb;
+            padding-bottom: 8px;
+            margin-top: 20px;
+        }
+
+        ul, ol {
+            font-size: 1.2em;
+            line-height: 1.8;
+            padding-left: 30px;
+        }
+
+        li {
+            margin-bottom: 15px;
+        }
+
+        strong {
+            font-weight: 700;
+            color: #004d40; /* Verde oscuro */
+        }
+        
+        .slide-title h1 {
+            text-align: center;
+            font-size: 3.5em;
+        }
+
+        .slide-title h2 {
+            text-align: center;
+        }
+
+        .two-columns {
+            display: flex;
+            gap: 40px;
+            width: 100%;
+        }
+
+        .column {
+            flex: 1;
+        }
+        
+        ol li {
+            margin-bottom: 20px;
+        }
+        
+        ol ul {
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #1a237e;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: background-color 0.3s, transform 0.3s;
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            background-color: #00695c;
+            transform: translateY(-2px);
+        }
+
+        @media print {
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DIAPOSITIVA 1: Título -->
+    <div class="slide slide-title">
+        <h1>Clase 5: El Poder de los Datos</h1>
+        <h2>JSON y Manipulación Avanzada en n8n</h2>
+    </div>
+
+    <!-- DIAPOSITIVA 2: Roadmap -->
+    <div class="slide">
+        <h1>¿Qué Aprenderemos Hoy?</h1>
+        <ul>
+            <li>Introducción a <strong>JSON</strong>: El lenguaje universal de los datos en la web.</li>
+            <li>Análisis de los <strong>tipos de datos</strong>: Texto, números, booleanos, listas y objetos.</li>
+            <li>Nodos esenciales para la <strong>manipulación de datos</strong>: Edit Fields, Filter, Switch y más.</li>
+            <li><strong>Ejemplo práctico:</strong> Transformar y filtrar datos para crear flujos de trabajo inteligentes y dinámicos.</li>
+        </ul>
+    </div>
+
+    <!-- DIAPOSITIVA 3: Introducción a JSON -->
+    <div class="slide">
+        <h1>El Lenguaje de los Datos: JSON</h1>
+        <div class="two-columns">
+            <div class="column">
+                <h3>¿Qué es JSON?</h3>
+                <ul>
+                    <li>Significa <strong>J</strong>ava<strong>S</strong>cript <strong>O</strong>bject <strong>N</strong>otation.</li>
+                    <li>Es un formato de texto ligero para el <strong>intercambio de datos</strong>.</li>
+                    <li>Es el estándar que utilizan casi todas las aplicaciones para "hablar" entre ellas.</li>
+                    <li>Funciona con una estructura simple de <strong>claves y valores</strong>.</li>
+                </ul>
+            </div>
+            <div class="column">
+                <h3>¿Por qué es clave en n8n?</h3>
+                <ul>
+                    <li><strong>Toda la información</strong> que viaja entre nodos en n8n está en formato JSON.</li>
+                    <li>Entender su estructura es <strong>fundamental</strong> para crear automatizaciones avanzadas.</li>
+                    <li>Nos permite acceder, modificar y reestructurar cualquier dato con precisión.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 4: Anatomía de un JSON -->
+    <div class="slide">
+        <h1>La Anatomía de un Objeto JSON</h1>
+        <p>Veamos un ejemplo práctico. Así se vería la información de un usuario:</p>
+        <pre><code>
+{
+  "nombre": "Agustin",
+  "edad": 26,
+  "legustapasear": true,
+  "gustos": [
+    "IA",
+    "musica"
+  ],
+  "direccion": {
+    "ciudad": "Madrid",
+    "pais": "España"
+  }
+}
+        </code></pre>
+        <ul>
+            <li><strong>Clave-Valor:</strong> El pilar fundamental. Ej: <code>"edad": 26</code>.</li>
+            <li><strong>Tipos de Datos:</strong> String (texto entre comillas), Number (números) y Boolean (true/false).</li>
+            <li><strong>Array (<code>[]</code>):</strong> Una lista ordenada de valores. Ideal para cuando una clave tiene múltiples valores, como "gustos".</li>
+            <li><strong>Objeto Anidado (<code>{}</code>):</strong> Un objeto dentro de otro para agrupar información relacionada, como "direccion".</li>
+        </ul>
+    </div>
+
+    <!-- DIAPOSITIVA 5: Nodos de Manipulación -->
+    <div class="slide">
+        <h1>Tu Caja de Herramientas para Datos</h1>
+        <p>n8n ofrece nodos específicos para transformar la información a tu antojo.</p>
+        <div class="two-columns">
+            <div class="column">
+                <h3>Nodos Fundamentales</h3>
+                <ul>
+                    <li><strong>Edit Fields (Set):</strong> El más versátil. Permite <strong>añadir, modificar o eliminar</strong> cualquier campo de tus datos.</li>
+                    <li><strong>Filter:</strong> Deja pasar únicamente los ítems que cumplen una <strong>condición específica</strong> (ej. precio > 100).</li>
+                    <li><strong>Remove Duplicates:</strong> Limpia tus datos eliminando ítems repetidos.</li>
+                </ul>
+            </div>
+            <div class="column">
+                <h3>Nodos para Estructurar</h3>
+                <ul>
+                    <li><strong>Split Out:</strong> Separa los elementos de una lista (array) en <strong>ítems individuales</strong> para procesarlos uno por uno.</li>
+                    <li><strong>Aggregate:</strong> La operación inversa. <strong>Agrupa múltiples ítems</strong> de nuevo en una sola lista.</li>
+                    <li><strong>Summarize:</strong> Realiza cálculos sobre un conjunto de ítems (sumar, contar, promediar).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- DIAPOSITIVA 6: El Nodo IF y Switch -->
+    <div class="slide">
+        <h1>Tomando Decisiones: Nodos IF y Switch</h1>
+        <h3>Estos nodos son el cerebro de tus flujos, permitiéndote crear diferentes caminos.</h3>
+        <ul>
+            <li><strong>Nodo IF:</strong> La bifurcación clásica. Evalúa una condición y dirige los datos por un camino si es <strong>Verdadero (True)</strong> o por otro si es <strong>Falso (False)</strong>.</li>
+            <li><strong>Nodo Switch:</strong> Un "IF" con superpoderes. Permite crear <strong>múltiples caminos de salida</strong>. En lugar de solo dos opciones, puedes definir varias reglas, y los datos seguirán la primera que se cumpla.
+                <ul>
+                    <li><strong>Ejemplo práctico:</strong> Clasificar coches por color. Si el color es "rojo", va a la salida 1. Si es "blanco", a la salida 2. Si es "verde", a la salida 3.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <!-- DIAPOSITIVA 7: Conclusión -->
+    <div class="slide">
+        <h1>Conclusión y Próximos Pasos</h1>
+        <h3>¡Ahora tienes el control total sobre tus datos!</h3>
+        <ol>
+            <li><strong>Entender JSON es Poder:</strong> Has aprendido la estructura fundamental que te permitirá crear automatizaciones sin límites.</li>
+            <li><strong>La Práctica Hace al Maestro:</strong> Experimenta con los nodos de transformación. Toma un JSON de cualquier fuente y prueba a modificarlo, filtrarlo y reestructurarlo.</li>
+            <li><strong>Piensa en tus Propios Flujos:</strong> ¿Qué datos recibes a diario que podrías filtrar o enriquecer? ¿Cómo podrías usar un nodo Switch para automatizar una decisión?</li>
+        </ol>
+        <p>En la próxima clase, aplicaremos todo esto para construir un scraper web completo y dinámico.</p>
+    </div>
+
+    <button id="printButton" class="print-btn">Imprimir a PDF</button>
+    <script>
+        document.getElementById('printButton').addEventListener('click', function() {
+            window.print();
+        });
+    </script>
+
+</body>
+</html>
