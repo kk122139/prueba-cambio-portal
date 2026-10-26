@@ -1,0 +1,102 @@
+/* Reproductor compartido: usa la paleta del portal, en ambos temas. */
+/* La animación de las secciones usa transform y encierra los elementos fixed. */
+#section-course-viewer.active { animation: none; }
+
+#globalVideoModal {
+    --bg-main: var(--bg-primary);
+    --border: var(--border-subtle);
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, .85);
+    backdrop-filter: blur(5px);
+    color: var(--text-primary);
+    color-scheme: dark;
+}
+
+body.light-mode #globalVideoModal { color-scheme: light; }
+
+#globalVideoModal .portal-video-dialog {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1000px;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-lg);
+}
+
+#globalVideoModal .portal-video-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-shrink: 0;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+#globalModalTitle {
+    flex: 1;
+    min-width: 0;
+    max-height: 25vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: .25rem 0;
+    color: var(--text-primary);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+#globalVideoModal .portal-video-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #dc2626;
+    color: #fff;
+    font: inherit;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#globalVideoModal .portal-video-close:hover { background: #b91c1c; }
+#globalVideoModal .portal-video-close span { color: inherit; }
+#globalVideoModal .portal-video-close:focus-visible { outline: 3px solid var(--accent-primary); outline-offset: 3px; }
+#globalVideoModal .portal-video-body { flex: 1; min-height: 0; overflow-y: auto; }
+#globalVideoModal .portal-video-player { position: relative; aspect-ratio: 16 / 9; background: #000; }
+#globalVideoFrame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#globalModalSummary { padding: clamp(1rem, 3vw, 2rem); border-top: 1px solid var(--border-subtle); background: var(--bg-elevated); color: var(--text-primary); overflow-wrap: anywhere; }
+#globalModalSummary .summary-section { margin-bottom: 1.5rem; }
+#globalModalSummary h3 { margin: 0 0 1rem; font-size: 1.35rem; color: var(--text-primary); }
+#globalModalSummary h4 { margin: 0 0 .75rem; font-size: 1.15rem; }
+#globalModalSummary p, #globalModalSummary li { line-height: 1.75; }
+#globalModalSummary .key-points, #globalModalSummary .important-note { padding: 1rem; margin: 1rem 0; border-radius: var(--radius-md); border-left: 4px solid var(--accent-green); background: rgba(16, 185, 129, .1); }
+#globalModalSummary .important-note { border-left-color: var(--accent-orange); background: rgba(245, 158, 11, .1); }
+#globalModalSummary .key-points ul, #globalModalSummary .important-note ul { padding-left: 1.5rem; margin: .5rem 0 0; }
+#globalModalSummary pre, #globalModalSummary .code-block { max-width: 100%; overflow-x: auto; padding: 1rem; border-radius: var(--radius-md); background: #111827; color: #e2e8f0; }
+#globalModalSummary img { max-width: 100%; height: auto; }
+
+@media (max-width: 600px) {
+    #globalVideoModal { padding: 8px; }
+    #globalVideoModal .portal-video-dialog { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
+    #globalVideoModal .portal-video-header { padding: .75rem 1rem; gap: .75rem; }
+    #globalModalTitle { font-size: 1rem; }
+}

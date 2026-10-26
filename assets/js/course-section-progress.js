@@ -72,6 +72,30 @@
         return indicator;
     }
 
+    // Catálogo de solo lectura para retomar clases desde el portal principal.
+    function getLessons() {
+        const watched = readWatched();
+        const lessons = new Map();
+        let n8nIndex = 0;
+        for (const { section, heading } of getSections()) {
+            for (const control of section.querySelectorAll(adapter.cards)) {
+                const element = course === 'n8n' ? control.parentElement.parentElement : control;
+                const id = adapter.id ? adapter.id(control) : `n8n-${String(++n8nIndex).padStart(2, '0')}`;
+                if (!id || lessons.has(id)) continue;
+                const title = element.querySelector('.video-title, .titulo, h4, h3')?.textContent.trim() || `Video ${lessons.size + 1}`;
+                const completed = course === 'n8n' ? control.title === 'Desmarcar como vista'
+                    : watched ? watched.has(id) : control.classList.contains('watched');
+                lessons.set(id, { id, title, completed, element, sectionTitle: heading?.textContent.trim() || '',
+                    openElement: course === 'powerapps' ? element.querySelector('.btn-ver')
+                        : course === 'n8n' ? element.querySelector('a') : element,
+                    external: course === 'n8n' });
+            }
+        }
+        return Array.from(lessons.values());
+    }
+
+    window.GessofCourseProgress = Object.freeze({ getLessons });
+
     function refresh() {
         const watched = readWatched();
         for (const { section, heading } of getSections()) {

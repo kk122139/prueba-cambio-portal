@@ -57,6 +57,10 @@
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/dark-mode.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/portal-video-modal.css">
+    <script defer src="assets/js/portal-course-theme.js"></script>
+    <link rel="stylesheet" href="assets/css/portal-learning.css">
+    <script defer src="assets/js/portal-learning.js"></script>
 </head>
 
 <body>
@@ -233,6 +237,7 @@
 
         <!-- Main Content -->
         <main class="main-content">
+            <p id="learningStatus" class="learning-status" role="status" aria-live="polite"></p>
             <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
                  DASHBOARD SECTION
             â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
@@ -260,6 +265,8 @@
                         </div>
                     </div>
                 </div>
+
+                <div data-learning-resume class="learning-panel learning-resume" aria-label="Continuar capacitación"></div>
 
                 <!-- Stat Counters Row -->
                 <div class="row g-3 mb-4" id="dashboardStatsRow">
@@ -636,6 +643,11 @@
                 <div class="mb-4">
                     <h2 style="font-weight: 700; margin-bottom: 0.25rem;">Centro de Capacitación</h2>
                     <p style="color: var(--text-muted); margin: 0;">Recursos de aprendizaje para el equipo</p>
+                </div>
+
+                <div class="learning-layout">
+                    <div data-learning-resume class="learning-panel learning-resume" aria-label="Continuar capacitación"></div>
+                    <div id="learningPath" class="learning-panel" aria-label="Ruta de aprendizaje"></div>
                 </div>
 
                 <div class="row g-4" id="courseCardsRow">
@@ -1017,32 +1029,25 @@
                 <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
                      GLOBAL VIDEO MODAL (Dentro del viewer para que funcione en fullscreen)
                 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
-                <div id="globalVideoModal"
-                    style="display:none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); align-items: center; justify-content: center; backdrop-filter: blur(5px); padding: 2vh 0;">
-                    <div
-                        style="background: var(--bg-card); width: 90%; max-width: 1000px; max-height: 95vh; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-xl); display: flex; flex-direction: column;">
-                        <div
-                            style="padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); background: var(--bg-main); flex-shrink: 0;">
-                            <h4 id="globalModalTitle" style="margin: 0; font-weight: 700; font-size: 1rem;">Reproductor
-                                de Video</h4>
-                            <button onclick="closeGlobalModal()" title="Cerrar"
-                                style="background: #ef4444; border: none; width: 34px; height: 34px; border-radius: 50%; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; transition: background 0.2s;"
-                                onmouseover="this.style.background='#dc2626'"
-                                onmouseout="this.style.background='#ef4444'">
-                                <i class="fas fa-times"></i>
+                <div id="globalVideoModal" style="display:none;">
+                    <div class="portal-video-dialog" role="dialog" aria-modal="true"
+                        aria-labelledby="globalModalTitle" tabindex="-1">
+                        <div class="portal-video-header">
+                            <h2 id="globalModalTitle">Reproductor de Video</h2>
+                            <button class="portal-video-close" type="button" onclick="closeGlobalModal()"
+                                title="Cerrar video" aria-label="Cerrar video">
+                                <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
-                        <div style="flex: 1; overflow-y: auto;">
-                            <div
-                                style="padding: 0; background: #000; position: relative; padding-bottom: 56.25%; height: 0; flex-shrink: 0;">
+                        <div class="portal-video-body">
+                            <div class="portal-video-player">
                                 <iframe id="globalVideoFrame" src=""
-                                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
+                                    title="Video del curso"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                     allowfullscreen></iframe>
                             </div>
                             <!-- Espacio para el resumen (cargado dinámicamente) -->
-                            <div id="globalModalSummary" class="modal-summary-content"
-                                style="background: var(--bg-elevated); border-top: 1px solid var(--border); padding: 1rem;">
+                            <div id="globalModalSummary" class="modal-summary-content">
                                 <!-- El resumen se inyectará aquí -->
                             </div>
                         </div>
@@ -1818,10 +1823,7 @@
 
             // Theme toggle
             document.getElementById('themeToggle').addEventListener('click', () => {
-                document.body.classList.toggle('light-mode');
-                const icon = document.querySelector('#themeToggle i');
-                icon.className = document.body.classList.contains('light-mode') ? 'fas fa-sun' : 'fas fa-moon';
-                localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+                changeTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light');
             });
 
             // Notification dropdown
@@ -1852,10 +1854,7 @@
 
             // Load saved theme
             const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'light') {
-                document.body.classList.add('light-mode');
-                document.querySelector('#themeToggle i').className = 'fas fa-sun';
-            }
+            changeTheme(savedTheme === 'light' ? 'light' : 'dark');
 
             // Restaurar configuración de ajustes persistida
             const savedName = localStorage.getItem('gessof_setting_name');
@@ -2993,11 +2992,11 @@
         }
 
         function changeTheme(theme) {
-            if (theme === 'light') {
-                document.body.classList.add('light-mode');
-            } else {
-                document.body.classList.remove('light-mode');
-            }
+            if (theme !== 'light' && theme !== 'dark') return;
+            document.body.classList.toggle('light-mode', theme === 'light');
+            document.querySelector('#themeToggle i').className = theme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+            const settingTheme = document.getElementById('settingTheme');
+            if (settingTheme) settingTheme.value = theme;
             localStorage.setItem('theme', theme);
         }
 
@@ -3042,14 +3041,7 @@
 
                 // Guardar tema seleccionado
                 if (theme) {
-                    localStorage.setItem('theme', theme);
-                    if (theme === 'light') {
-                        document.body.classList.add('light-mode');
-                        document.querySelector('#themeToggle i').className = 'fas fa-sun';
-                    } else {
-                        document.body.classList.remove('light-mode');
-                        document.querySelector('#themeToggle i').className = 'fas fa-moon';
-                    }
+                    changeTheme(theme);
                 }
 
                 // Armar el payload de DB para perfiles
@@ -3496,6 +3488,7 @@
             {
                 name: 'Java Básico',
                 courseId: 'java_basico',
+                url: 'portales/java-basico/index.html',
                 storageKey: 'java_basico_videos_vistos',
                 totalVideos: 39,          // â† ajusta si cambia el total
                 barId: 'prog-java-basico-bar',
@@ -3505,6 +3498,7 @@
             {
                 name: 'Java Spring Boot',
                 courseId: 'springboot',
+                url: 'portales/java-springboot/index.html',
                 storageKey: 'javaspring_progress_v1',
                 totalVideos: 139,        // Total real (126 CSV + 13 Microservicios)
                 barId: 'prog-spring-bar',
@@ -3514,6 +3508,7 @@
             {
                 name: 'Apigee X',
                 courseId: 'apigee',
+                url: 'portales/apigee/index.html',
                 storageKey: 'apigee_videos_vistos',
                 totalVideos: 51,          // â† ajusta si cambia el total
                 barId: 'prog-apigee-bar',
@@ -3523,6 +3518,7 @@
             {
                 name: 'Portal Angular',
                 courseId: 'angular',
+                url: 'Portal Angular/index.html',
                 storageKey: 'angular_progress_v1',
                 totalVideos: 279,         // Total real de videos del CSV (279 .mp4)
                 totalStorageKey: 'angular_total_videos',  // Leer total dinámico si existe
@@ -3533,6 +3529,7 @@
             {
                 name: 'Git & GitHub',
                 courseId: 'github',
+                url: 'portales/Github/index.html',
                 storageKey: 'github_progress_v1',
                 totalVideos: 72,
                 barId: 'prog-github-bar',
@@ -3542,6 +3539,7 @@
             {
                 name: 'Power BI',
                 courseId: 'powerbi',
+                url: 'portales/power-bi-portal-gessof/powerbi_academy_con_sync200000000.html',
                 storageKey: 'powerbi_progress_v3',
                 totalVideos: 63,
                 totalStorageKey: 'powerbi_total_videos',
@@ -3552,6 +3550,7 @@
             {
                 name: 'N8N',
                 courseId: 'n8n',
+                url: 'portales/N8N/dist/index.html',
                 storageKey: 'n8n_progress_v1',
                 totalVideos: 9,
                 barId: 'prog-n8n-bar',
@@ -3561,6 +3560,7 @@
             {
                 name: 'Power Apps',
                 courseId: 'powerapps',
+                url: 'PowerApps/index.html',
                 storageKey: 'powerapps_progress_v1',
                 totalVideos: 106,
                 totalStorageKey: 'powerapps_total_videos',
@@ -3571,6 +3571,7 @@
             {
                 name: 'Power Automate',
                 courseId: 'powerautomate',
+                url: 'Portal Power Automate/index.html',
                 storageKey: 'powerautomate_progress_v1',
                 totalVideos: 86,
                 totalStorageKey: 'powerautomate_total_videos',
@@ -3637,6 +3638,7 @@
                     }
                 }
             });
+            window.GessofLearning?.refresh();
         }
 
         // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -3903,6 +3905,7 @@
         }
 
         function updateUserUI() {
+            window.GessofLearning?.refresh();
             if (!currentUser) return;
             const sidebarName = document.getElementById('sidebarUserName');
             const sidebarRole = document.querySelector('.user-role');
@@ -3924,10 +3927,11 @@
             if (settingsSkills) settingsSkills.value = (currentUser.skills || []).join(', ');
         }
 
-        // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+        // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
         // COURSE VIEWER
         // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
         function viewCourse(url, title) {
+            window.GessofLearning?.onCourseOpen(url);
             // Hide any active section, but specifically training needs to be hidden if we came from there
             document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
 
