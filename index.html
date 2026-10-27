@@ -60,6 +60,7 @@
     <link rel="stylesheet" href="assets/css/portal-video-modal.css">
     <script defer src="assets/js/portal-course-theme.js"></script>
     <link rel="stylesheet" href="assets/css/portal-learning.css">
+    <link rel="stylesheet" href="assets/css/portal-team.css">
     <script defer src="assets/js/portal-learning.js"></script>
 </head>
 
@@ -483,14 +484,18 @@
                  TEAM SECTION
             â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â••â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
             <section class="content-section" id="section-team">
-                <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="team-header mb-4">
                     <div>
                         <h2 style="font-weight: 700; margin-bottom: 0.25rem;">Nuestro Equipo</h2>
-                        <p style="color: var(--text-muted); margin: 0;">Conoce a los profesionales de GESSOF</p>
+                        <p style="color: var(--text-muted); margin: 0;">Conoce a los profesionales de GESSOF · <span id="teamCount">0 integrantes</span></p>
                     </div>
+                    <label class="team-search">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <input type="search" id="teamSearch" placeholder="Buscar por nombre, cargo o skill" aria-label="Buscar en el equipo" oninput="renderTeamGrid()">
+                    </label>
                 </div>
 
-                <div class="row g-4" id="teamGrid">
+                <div class="team-grid" id="teamGrid">
                     <!-- JS populated -->
                 </div>
             </section>
@@ -2200,83 +2205,107 @@
             `).join('');
         }
 
+        const TEAM_COURSE_NAMES = {
+            java_basico: 'Java Básico', springboot: 'Java Spring Boot', apigee: 'Apigee X', angular: 'Portal Angular', github: 'Git & GitHub',
+            powerbi: 'Power BI', n8n: 'N8N', powerapps: 'Power Apps', powerautomate: 'Power Automate'
+        };
+        const TEAM_SYSTEM_ROLES = { admin: 'Administrador', dev: 'Desarrollador', viewer: 'Capacitación' };
+        const TEAM_MAX_SKILLS = 5;
+
+        function teamInitials(name) {
+            const parts = String(name || '?').trim().split(/\s+/).filter(Boolean);
+            return ((parts[0]?.[0] || '?') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+        }
+
+        // Tono estable por persona para el banner de su card (FNV-1a: ids parecidos dan tonos distintos).
+        function teamHue(text) {
+            let hash = 2166136261;
+            for (const char of String(text || '')) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+            hash = Math.imul(hash ^ (hash >>> 15), 0x2c1b3c6d);
+            hash ^= hash >>> 12;
+            return (hash >>> 0) % 360;
+        }
+
+        // Muestra u oculta las skills que exceden TEAM_MAX_SKILLS en una card.
+        function toggleTeamSkills(button) {
+            const expanded = button.closest('.team-skills').classList.toggle('is-expanded');
+            button.setAttribute('aria-expanded', String(expanded));
+            button.textContent = expanded ? 'Ver menos' : `+${button.dataset.extra}`;
+        }
+
+        function renderTeamProgress(member) {
+            const entries = globalProgress
+                .filter(gp => gp.user_id === member.id && TEAM_COURSE_NAMES[gp.course_id])
+                .map(gp => {
+                    const total = gp.total_videos || 1;
+                    const watched = Array.isArray(gp.watched_videos) ? gp.watched_videos.length : 0;
+                    const pct = Math.min(100, Math.round((watched / total) * 100)) || 0;
+                    return { name: TEAM_COURSE_NAMES[gp.course_id], pct };
+                });
+            if (!entries.length) {
+                return `<div class="restricted-admin-only team-progress">
+                        <div class="team-progress-title">Capacitación</div>
+                        <div class="team-progress-empty">Sin avance registrado</div>
+                    </div>`;
+            }
+            const average = Math.round(entries.reduce((sum, entry) => sum + entry.pct, 0) / entries.length);
+            return `<div class="restricted-admin-only team-progress">
+                    <div class="team-progress-title">Capacitación <span>${average}% · ${entries.length} ${entries.length === 1 ? 'curso' : 'cursos'}</span></div>
+                    <div class="team-progress-track"><span style="width: ${average}%;"></span></div>
+                    <details class="team-progress-details">
+                        <summary>Ver detalle por curso</summary>
+                        ${entries.map(entry => `
+                        <div class="team-progress-row">
+                            <span>${escapeHtml(entry.name)}</span><strong>${entry.pct}%</strong>
+                            <div class="team-progress-track"><span style="width: ${entry.pct}%;"></span></div>
+                        </div>`).join('')}
+                    </details>
+                </div>`;
+        }
+
         function renderTeamGrid() {
             const container = document.getElementById('teamGrid');
-            container.innerHTML = team.map(m => {
-                // Calcular progreso del usuario
-                const VALID_COURSE_IDS = ['java_basico', 'apigee', 'springboot', 'angular', 'github', 'powerbi', 'n8n', 'powerapps', 'powerautomate'];
-                const userProgress = globalProgress.filter(gp =>
-                    gp.user_id === m.id && VALID_COURSE_IDS.includes(gp.course_id)
-                );
-                // Si el usuario actual es admin, mostramos el progreso. 
-                // Asumiremos admin temporalmente si su rol es 'admin' o si todos pueden ver.
-                // Restringimos con CSS display none si no es admin.
-                let progressHtml = '';
+            const query = (document.getElementById('teamSearch')?.value || '').trim().toLowerCase();
+            const members = team.filter(m => !query || [m.name, m.role, ...(m.skills || [])].some(value => String(value || '').toLowerCase().includes(query)));
+            const count = document.getElementById('teamCount');
+            if (count) count.textContent = `${team.length} ${team.length === 1 ? 'integrante' : 'integrantes'}`;
 
-                if (userProgress.length > 0) {
-                    progressHtml = `
-                    <div class="restricted-admin-only user-progress-section" style="margin-top: 1rem; border-top: 1px solid var(--border-subtle); padding-top: 0.8rem; text-align: left;">
-                        <h6 style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px;">Progreso de Capacitación</h6>
-                        ${userProgress.map(p => {
-                        // Mapeo simple de nombres de curso a más legibles si es necesario
-                        let courseName = p.course_id;
-                        let total = p.total_videos || 1;
-                        let watched = p.watched_videos ? p.watched_videos.length : 0;
-                        let pct = Math.min(100, Math.round((watched / total) * 100));
-                        if (isNaN(pct)) pct = 0;
+            if (!members.length) {
+                container.innerHTML = `<div class="team-empty"><i class="fas fa-user-friends"></i><p>${query ? 'Nadie coincide con la búsqueda.' : 'Aún no hay integrantes registrados.'}</p></div>`;
+                checkPermissions();
+                return;
+            }
 
-                        if (courseName === 'java_basico') courseName = 'Java Básico';
-                        if (courseName === 'apigee' || courseName.includes('apigee')) courseName = 'Apigee X';
-                        if (courseName === 'springboot' || courseName.includes('spring')) courseName = 'Java Spring Boot';
-                        if (courseName === 'angular' || courseName.includes('angular')) courseName = 'Portal Angular';
-                        if (courseName === 'github') courseName = 'Git & GitHub';
-                        if (courseName === 'powerbi') courseName = 'Power BI';
-                        if (courseName === 'n8n') courseName = 'N8N';
-                        if (courseName === 'powerapps') courseName = 'Power Apps';
-                        if (courseName === 'powerautomate') courseName = 'Power Automate';
-
-                        return `
-                            <div style="margin-bottom: 0.5rem;">
-                                <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 2px;">
-                                    <span style="color: var(--text-secondary);">${courseName}</span>
-                                    <span style="color: var(--text-primary); font-weight: 500;">${pct}%</span>
-                                </div>
-                                <div class="progress" style="height: 4px; background: var(--bg-elevated); border-radius: 4px;">
-                                    <div class="progress-bar" style="width: ${pct}%; background: var(--accent-primary); border-radius: 4px;"></div>
-                                </div>
-                            </div>`;
-                    }).join('')}
-                    </div>`;
-                } else {
-                    progressHtml = `
-                    <div class="restricted-admin-only user-progress-section" style="margin-top: 1rem; border-top: 1px solid var(--border-subtle); padding-top: 0.8rem; text-align: left;">
-                        <h6 style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px;">Progreso de Capacitación</h6>
-                        <div style="font-size: 0.75rem; color: var(--text-muted); font-style: italic;">Sin avance registrado</div>
-                    </div>`;
-                }
-
+            container.innerHTML = members.map(m => {
+                const id = escapeHtml(String(m.id));
+                const skills = m.skills || [];
+                const extraSkills = skills.length - TEAM_MAX_SKILLS;
+                const systemRole = TEAM_SYSTEM_ROLES[m.systemRole] ? m.systemRole : 'dev';
                 return `
-                <div class="col-md-6 col-lg-4">
-                    <div class="card team-card">
-                        <img src="${m.avatar}" alt="${m.name}" class="team-avatar">
-                        <div class="team-name">${escapeHtml(m.name)}</div>
-                        <div class="team-role">${escapeHtml(m.role)}</div>
-                        <div class="team-skills">
-                            ${m.skills.map(s => `<span class="skill-tag">${escapeHtml(s)}</span>`).join('')}
-                        </div>
-                        ${progressHtml}
-                        <div class="restricted-admin-only" style="display: flex; gap: 8px; margin-top: 12px; justify-content: center;">
-                            <button class="btn-outline-custom" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" onclick="editMember('${m.id}')" title="Editar Miembro">
-                                <i class="fas fa-edit"></i>
-                            </button>
-                            ${(currentUser && String(currentUser.id) !== String(m.id)) ? `
-                            <button class="btn-outline-custom" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; color: #ef4444; border-color: #ef444430;" onclick="deleteMember('${m.id}')" title="Eliminar Miembro">
-                                <i class="fas fa-trash"></i>
-                            </button>` : ''}
-                        </div>
+                <article class="team-card" style="--team-hue: ${teamHue(m.id || m.name)};">
+                    <div class="team-card-banner"></div>
+                    <div class="restricted-admin-only team-card-actions">
+                        <button type="button" class="team-icon-btn" onclick="editMember('${id}')" title="Editar miembro" aria-label="Editar a ${escapeHtml(m.name)}">
+                            <i class="fas fa-pen"></i>
+                        </button>
+                        ${(currentUser && String(currentUser.id) !== String(m.id)) ? `
+                        <button type="button" class="team-icon-btn team-icon-btn--danger" onclick="deleteMember('${id}')" title="Eliminar miembro" aria-label="Eliminar a ${escapeHtml(m.name)}">
+                            <i class="fas fa-trash"></i>
+                        </button>` : ''}
                     </div>
-                </div>
-                `;
+                    <div class="team-avatar-wrap">
+                        <span class="team-avatar-initials" aria-hidden="true">${escapeHtml(teamInitials(m.name))}</span>
+                        ${m.avatar ? `<img src="${escapeHtml(m.avatar)}" alt="${escapeHtml(m.name)}" class="team-avatar" loading="lazy" onerror="this.remove()">` : ''}
+                    </div>
+                    <h3 class="team-name">${escapeHtml(m.name)}</h3>
+                    <p class="team-role">${escapeHtml(m.role) || 'Sin cargo asignado'}</p>
+                    <span class="team-badge team-badge--${systemRole}">${TEAM_SYSTEM_ROLES[systemRole]}</span>
+                    ${skills.length ? `<div class="team-skills">
+                        ${skills.map((s, index) => `<span class="skill-tag${index >= TEAM_MAX_SKILLS ? ' skill-tag--extra' : ''}">${escapeHtml(s)}</span>`).join('')}
+                        ${extraSkills > 0 ? `<button type="button" class="skill-tag skill-tag--more" data-extra="${extraSkills}" aria-expanded="false" onclick="toggleTeamSkills(this)">+${extraSkills}</button>` : ''}
+                    </div>` : ''}
+                    ${renderTeamProgress(m)}
+                </article>`;
             }).join('');
 
             // Apply permissions after rendering
