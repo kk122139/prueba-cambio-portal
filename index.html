@@ -1451,6 +1451,7 @@
                         <label class="form-label">Permisos de Sistema *</label>
                         <select class="form-input" id="newMemberSystemRole">
                             <option value="dev">Desarrollador (Acceso Limitado)</option>
+                            <option value="viewer">Capacitación (Solo cursos y tareas)</option>
                             <option value="admin">Administrador (Acceso Total)</option>
                         </select>
                     </div>
@@ -2684,7 +2685,8 @@
                             ...team[index],
                             name: name,
                             role: role,
-                            systemRole: document.getElementById('newMemberSystemRole').value || 'dev',
+                            // Si el selector queda vacío (rol no listado), se conserva el rol actual en vez de cambiarlo a 'dev'.
+                            systemRole: document.getElementById('newMemberSystemRole').value || team[index].systemRole || 'dev',
                             skills: document.getElementById('newMemberSkills').value.split(',').map(s => s.trim()).filter(s => s),
                             email: document.getElementById('newMemberEmail').value,
                             avatar: avatarUrl || team[index].avatar
