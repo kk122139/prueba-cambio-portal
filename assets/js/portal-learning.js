@@ -6,6 +6,12 @@
         { title: 'Angular, GitHub y Power BI', ordered: false, courses: ['angular', 'github', 'powerbi'] },
         { title: 'Automatización y Power Platform', ordered: true, courses: ['n8n', 'powerapps', 'powerautomate'] }
     ];
+    // Mismos logos que las tarjetas del catálogo; el color se usa en el anillo de progreso.
+    const looks = {
+        java_basico: ['java.svg', '#f89820'], springboot: ['springboot.svg', '#6db33f'], apigee: ['apigee.svg', '#4285f4'],
+        angular: ['angular.svg', '#dd0031'], github: ['git.svg', '#f05032'], powerbi: ['powerbi.svg', '#f2c811'],
+        n8n: ['n8n.svg', '#ea4b71'], powerapps: ['powerapps.png', '#a855f7'], powerautomate: ['powerautomate.svg', '#2196f3']
+    };
     const frame = document.getElementById('courseFrame');
     const route = document.getElementById('learningPath');
     const status = document.getElementById('learningStatus');
@@ -130,36 +136,65 @@
             panel.append(actions);
         }
 
-        const expanded = route.querySelector('details')?.open ?? false;
-        route.replaceChildren(element('p', 'learning-eyebrow', 'Tu plan de capacitación'), element('h2', '', 'Ruta de aprendizaje GESSOF'));
+        // Por defecto el roadmap queda visible; se respeta si el usuario lo ocultó.
+        const expanded = route.querySelector('details')?.open ?? true;
         const values = data.map(([, value]) => value);
         const done = values.filter(value => value.done).length;
         const percent = Math.round(values.reduce((sum, value) => sum + value.percent, 0) / values.length);
-        route.append(element('p', 'learning-description', 'Tres etapas para organizar tus cursos. Puedes abrir cualquier curso en el momento que lo necesites.'),
-            progress(percent, 'Avance conjunto de los nueve cursos'), element('p', 'learning-section', `${done} de 9 cursos completados · Avance conjunto: ${percent}%`));
+        const intro = element('div', 'learning-route-intro');
+        intro.append(element('p', 'learning-eyebrow', 'Tu plan de capacitación'), element('h2', '', 'Ruta de aprendizaje GESSOF'),
+            element('p', 'learning-description', 'Tres etapas para organizar tus cursos. Puedes abrir cualquier curso en el momento que lo necesites.'));
+        const summary = element('div', 'learning-route-summary');
+        summary.append(element('strong', 'learning-route-percent', `${percent}%`), element('p', 'learning-section', `Avance conjunto · ${done} de 9 cursos completados`),
+            progress(percent, 'Avance conjunto de los nueve cursos'));
+        const header = element('div', 'learning-route-header');
+        header.append(intro, summary);
+        route.replaceChildren(header);
+
         const details = element('details', 'learning-stages');
         details.open = expanded;
-        details.append(element('summary', '', 'Ver etapas y cursos'));
+        details.append(element('summary', '', 'Etapas y cursos'));
+        const roadmap = element('div', 'learning-roadmap');
         stages.forEach((stage, index) => {
             const section = element('section', 'learning-stage');
-            section.append(element('h3', '', `${index + 1}. ${stage.title}`), element('p', 'learning-section', stage.ordered ? 'Sigue este orden recomendado' : 'Completa estos cursos en cualquier orden'));
+            section.dataset.ordered = String(stage.ordered);
+            const heading = element('div', 'learning-stage-heading');
+            heading.append(element('span', 'learning-stage-badge', `Etapa ${index + 1}`), element('h3', '', stage.title),
+                element('p', 'learning-section', stage.ordered ? 'Sigue este orden recomendado' : 'Completa estos cursos en cualquier orden'));
+            section.append(heading);
             const list = element(stage.ordered ? 'ol' : 'ul', 'learning-course-list');
-            stage.courses.forEach(id => {
+            stage.courses.forEach((id, position) => {
                 const course = courseById(id), value = stats(course);
+                const [logo, color] = looks[id] || [null, 'var(--accent-primary)'];
                 const item = element('li');
                 const open = button('', () => resume(id), 'learning-course');
                 open.dataset.courseId = id;
-                open.append(element('span', '', course.name), element('span', 'learning-course-state', value.done ? 'Completado' : value.completed > 0 ? `${value.percent}% · En curso` : 'Sin iniciar'));
+                open.classList.toggle('is-done', value.done);
+                open.style.setProperty('--course-color', color);
+                open.style.setProperty('--course-progress', `${value.percent}%`);
+                const node = element('span', 'learning-node');
+                node.setAttribute('aria-hidden', 'true');
+                if (logo) {
+                    const image = element('img', 'learning-node-logo');
+                    image.src = `assets/images/logos/${logo}`;
+                    image.alt = '';
+                    node.append(image);
+                } else node.append(element('i', 'fas fa-graduation-cap'));
+                if (value.done) node.append(element('i', 'fas fa-check learning-node-done'));
+                if (stage.ordered) node.append(element('span', 'learning-node-step', String(position + 1)));
+                open.append(node, element('span', 'learning-course-name', course.name),
+                    element('span', 'learning-course-state', value.done ? 'Completado' : value.completed > 0 ? `${value.percent}% · En curso` : 'Sin iniciar'));
                 if (recommendation?.courseId === id) {
                     open.classList.add('is-recommended');
-                    open.append(element('span', 'learning-recommended', 'Siguiente recomendado'));
+                    open.append(element('span', 'learning-recommended', 'Siguiente'));
                 }
                 item.append(open);
                 list.append(item);
             });
             section.append(list);
-            details.append(section);
+            roadmap.append(section);
         });
+        details.append(roadmap);
         route.append(details);
         if (recommendation) route.append(button('Continuar mi ruta', () => resume(recommendation.courseId), 'learning-button learning-primary'));
     }

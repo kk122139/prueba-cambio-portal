@@ -69,7 +69,12 @@ async function resume(page, id) {
 test('La ruta conserva el orden indicado, el bloque intermedio libre y el catálogo completo', async t => {
     const { page, errors } = await portal(t);
     await page.evaluate(() => showSection('training'));
+    // El roadmap se muestra abierto por defecto; el resumen permite ocultarlo y volver a abrirlo.
+    assert.equal(await page.locator('#learningPath details').evaluate(node => node.open), true);
     await page.locator('#learningPath summary').click();
+    assert.equal(await page.locator('#learningPath details').evaluate(node => node.open), false);
+    await page.locator('#learningPath summary').click();
+    assert.ok(await page.locator('.learning-stage').first().isVisible());
     const stages = await page.locator('.learning-stage').evaluateAll(nodes => nodes.map(node => ({
         list: node.querySelector('ol,ul').tagName,
         ids: [...node.querySelectorAll('[data-course-id]')].map(button => button.dataset.courseId)

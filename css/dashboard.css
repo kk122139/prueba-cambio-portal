@@ -1240,47 +1240,7 @@ body {
     height: 250px;
 }
 
-/* Team Cards */
-.team-card {
-    text-align: center;
-    padding: 1.5rem;
-}
-
-.team-avatar {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid var(--accent-primary);
-    margin-bottom: 1rem;
-}
-
-.team-name {
-    font-weight: 600;
-    font-size: 1rem;
-    margin-bottom: 0.25rem;
-}
-
-.team-role {
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-    margin-bottom: 0.75rem;
-}
-
-.team-skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    justify-content: center;
-}
-
-.skill-tag {
-    background: var(--bg-elevated);
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 0.7rem;
-    color: var(--text-secondary);
-}
+/* Team Cards: ver assets/css/portal-team.css */
 
 /* Responsive */
 @media (max-width: 992px) {
