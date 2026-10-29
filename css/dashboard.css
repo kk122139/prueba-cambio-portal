@@ -325,8 +325,12 @@ body {
 }
 
 .sidebar.collapsed .nav-section-title {
-    text-align: center;
-    padding: 1rem 0 0.5rem;
+    /* Mantiene la separación entre grupos sin recortar sus títulos. */
+    font-size: 0;
+    letter-spacing: 0;
+    height: 1.5rem;
+    padding: 0;
+    overflow: hidden;
 }
 
 .nav-item {
@@ -1301,6 +1305,8 @@ body {
 
 .modal-header {
     padding: 1.5rem;
+    background: var(--bg-primary);
+    color: var(--text-primary);
     border-bottom: 1px solid var(--border-subtle);
     display: flex;
     justify-content: space-between;

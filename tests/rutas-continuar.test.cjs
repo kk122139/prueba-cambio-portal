@@ -156,7 +156,7 @@ for (const id of ['java_basico', 'springboot', 'apigee', 'angular', 'github', 'p
         await page.evaluate(() => { closeGlobalModal(); closeCourseViewer(); });
         await page.locator('#section-training [data-learning-resume] .learning-primary').click();
         frame = await (await page.waitForSelector('#courseFrame')).contentFrame();
-        await frame.waitForFunction(id => GessofCourseProgress.getLessons().find(item => item.id === id)?.element.getAttribute('tabindex') === '-1', second.id);
+        await frame.waitForFunction(id => window.GessofCourseProgress?.getLessons().find(item => item.id === id)?.element.getAttribute('tabindex') === '-1', second.id);
         assert.equal(await frame.evaluate(() => GessofCourseProgress.getLessons().filter(item => item.completed).length), 1);
         if (id !== 'n8n') {
             assert.equal(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).lastLessonId, guestKey), second.id);
@@ -179,7 +179,7 @@ test('Retoma la última clase abierta aunque haya huecos anteriores y conserva e
     await page.evaluate(() => document.getElementById('loginOverlay').style.display = 'none');
     await page.locator('#section-dashboard [data-learning-resume] .learning-primary').click();
     frame = await (await page.waitForSelector('#courseFrame')).contentFrame();
-    await frame.waitForFunction(id => GessofCourseProgress.getLessons().find(item => item.id === id)?.element === document.activeElement, selected);
+    await frame.waitForFunction(id => window.GessofCourseProgress?.getLessons().find(item => item.id === id)?.element === document.activeElement, selected);
     assert.equal(await frame.evaluate(() => GessofCourseProgress.getLessons().filter(item => item.completed).length), 0);
 });
 
