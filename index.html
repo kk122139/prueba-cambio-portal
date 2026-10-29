@@ -62,6 +62,10 @@
     <link rel="stylesheet" href="assets/css/portal-learning.css">
     <link rel="stylesheet" href="assets/css/portal-team.css">
     <script defer src="assets/js/portal-learning.js"></script>
+    <link rel="stylesheet" href="assets/css/portal-tasks.css">
+    <script defer src="assets/js/portal-tasks.js"></script>
+    <link rel="stylesheet" href="assets/css/admin-tools.css">
+    <script defer src="assets/js/admin-tools.js"></script>
 </head>
 
 <body>
@@ -134,41 +138,41 @@
 
         <nav class="sidebar-nav">
             <div class="nav-section-title restricted-viewer">Principal</div>
-            <a class="nav-item active restricted-viewer" data-section="dashboard">
+            <a class="nav-item active restricted-viewer" data-section="dashboard" aria-label="Dashboard" title="Dashboard">
                 <i class="fas fa-th-large"></i>
                 <span>Dashboard</span>
             </a>
-            <a class="nav-item restricted-viewer" data-section="projects">
+            <a class="nav-item restricted-viewer" data-section="projects" aria-label="Proyectos" title="Proyectos">
                 <i class="fas fa-folder-open"></i>
                 <span>Proyectos</span>
                 <span class="nav-badge" id="sidebarProjectCount">0</span>
             </a>
-            <a class="nav-item restricted-viewer" data-section="team">
+            <a class="nav-item restricted-viewer" data-section="team" aria-label="Equipo" title="Equipo">
                 <i class="fas fa-users"></i>
                 <span>Equipo</span>
             </a>
-            <a class="nav-item" data-section="tasks">
+            <a class="nav-item" data-section="tasks" aria-label="Tareas" title="Tareas">
                 <i class="fas fa-check-circle"></i>
                 <span>Tareas</span>
                 <span class="nav-badge" id="sidebarTaskCount">0</span>
             </a>
 
             <div class="nav-section-title">Herramientas</div>
-            <a class="nav-item" data-section="training">
+            <a class="nav-item" data-section="training" aria-label="Capacitación" title="Capacitación">
                 <i class="fas fa-graduation-cap"></i>
                 <span>Capacitación</span>
             </a>
-            <a class="nav-item restricted-viewer" data-section="reports">
+            <a class="nav-item restricted-viewer" data-section="reports" aria-label="Informes" title="Informes">
                 <i class="fas fa-chart-bar"></i>
                 <span>Informes</span>
             </a>
-            <a class="nav-item restricted-viewer" data-section="integrations">
+            <a class="nav-item restricted-viewer" data-section="integrations" aria-label="Integraciones" title="Integraciones">
                 <i class="fas fa-plug"></i>
                 <span>Integraciones</span>
             </a>
 
             <div class="nav-section-title restricted-viewer">Configuración</div>
-            <a class="nav-item restricted-viewer" data-section="settings">
+            <a class="nav-item restricted-viewer" data-section="settings" aria-label="Ajustes" title="Ajustes">
                 <i class="fas fa-cog"></i>
                 <span>Ajustes</span>
             </a>
@@ -514,7 +518,7 @@
                     </button>
                 </div>
 
-                <div class="row g-4">
+                <div class="row g-4" id="tasksBoard">
                     <div class="col-lg-4">
                         <div class="card h-100">
                             <div class="card-header border-0 pb-0">
@@ -595,7 +599,7 @@
                                 <div class="form-group">
                                     <label class="form-label">Período</label>
                                     <input type="text" class="form-input" id="reportPeriod"
-                                        placeholder="Ej: 10 al 14 de Marzo 2025">
+                                        placeholder="Ej.: 26 al 30 de octubre de 2026">
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Proyectos a incluir</label>
@@ -608,6 +612,8 @@
                                     <textarea class="form-input" id="reportActivities" rows="4"
                                         placeholder="Describe las actividades realizadas..."></textarea>
                                 </div>
+                                <div class="form-group"><label class="form-label" for="reportBlockers">Bloqueos y riesgos</label><textarea class="form-input" id="reportBlockers" rows="3" placeholder="Indica impedimentos o decisiones pendientes"></textarea></div>
+                                <div class="form-group"><label class="form-label" for="reportNext">Próximos pasos</label><textarea class="form-input" id="reportNext" rows="3" placeholder="Define las siguientes acciones"></textarea></div>
                                 <div class="d-flex gap-2 mt-4" id="reportActionsContainer"
                                     style="display: flex !important;">
                                     <button id="btnGenerateReport" class="btn-primary-custom"
@@ -1232,11 +1238,12 @@
                                 </div>
                                 <div class="form-group restricted-admin-only">
                                     <label class="form-label">Subir Foto de Perfil (Avatar)</label>
-                                    <input type="file" class="form-input" accept="image/*" id="settingAvatar">
+                                    <div data-avatar-editor="settings"></div>
+                                    <input type="file" class="form-input" accept="image/png,image/jpeg,image/webp,image/gif" id="settingAvatar" aria-label="Elegir nueva foto de perfil">
                                     <small style="color: var(--text-muted); font-size: 0.75rem;">Dejar sin archivo para
                                         mantener la foto actual.</small>
                                 </div>
-                                <!-- Seguridad: Cambiar ContraseÃ±a -->
+                                <!-- Seguridad: Cambiar Contraseña -->
                                 <div class="form-group">
                                     <label class="form-label">Seguridad</label>
                                     <button type="button" class="btn-outline-custom w-100" id="btnOpenChangePassword"
@@ -1455,12 +1462,13 @@
                             <option value="admin">Administrador (Acceso Total)</option>
                         </select>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group restricted-admin-only">
                         <label class="form-label">Foto de Perfil</label>
+                        <div data-avatar-editor="member"></div>
                         <div class="row">
                             <div class="col-md-6">
                                 <label style="font-size: 0.75rem; color: var(--text-muted);">Sube un archivo:</label>
-                                <input type="file" class="form-input" id="newMemberPhoto" accept="image/*">
+                                <input type="file" class="form-input" id="newMemberPhoto" accept="image/png,image/jpeg,image/webp,image/gif">
                             </div>
                             <div class="col-md-6">
                                 <label style="font-size: 0.75rem; color: var(--text-muted);">...o pega una URL:</label>
@@ -2326,10 +2334,10 @@
 
             if (!confirm('¿Estás seguro de eliminar esta tarea?')) return;
 
-            const targetId = Number(id);
-            const index = tasks.findIndex(t => t.id === targetId || t.id === id);
+            const index = tasks.findIndex(t => String(t.id) === String(id));
 
             if (index !== -1) {
+                const targetId = tasks[index].id;
                 const projectId = tasks[index].project;
                 tasks.splice(index, 1);
 
@@ -2346,52 +2354,8 @@
         }
 
         function renderAllTasks() {
-            const role = currentUser && currentUser.systemRole;
-            const isRestricted = role === 'dev' || role === 'viewer';
-            ['high', 'medium', 'low'].forEach(priority => {
-                const container = document.getElementById('tasks' + priority.charAt(0).toUpperCase() + priority.slice(1));
-                const filtered = tasks.filter(t => {
-                    if (isRestricted && t.assignedTo !== currentUser.name) return false;
-                    return t.priority === priority;
-                });
-                container.innerHTML = filtered.length ? filtered.map(t => {
-                    const assignedMember = t.assignedTo ? team.find(m => m.name === t.assignedTo) : null;
-                    const avatarHtml = assignedMember
-                        ? `<img src="${assignedMember.avatar}" title="Asignado a: ${escapeHtml(t.assignedTo)}" style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--bg-card);">`
-                        : '';
-
-                    // Status Badge Logic
-                    const statusColors = { pending: 'var(--warning)', in_progress: 'var(--info)', completed: 'var(--success)', blocked: 'var(--error)' };
-                    const statusLabels = { pending: 'Pendiente', in_progress: 'En Curso', completed: 'Listo', blocked: 'Bloqueado' };
-                    // Fallback for old data
-                    const currentStatus = t.status || (t.completed ? 'completed' : 'pending');
-                    const statusColor = statusColors[currentStatus];
-                    const statusLabel = statusLabels[currentStatus];
-
-                    return `
-                    <div class="task-item ${currentStatus === 'completed' ? 'completed' : ''}" onclick="cycleTaskStatus(${t.id})">
-                        <div class="task-check" style="border-color: ${statusColor}; background: ${currentStatus === 'completed' ? statusColor : 'transparent'};" title="Cambiar Estado: ${statusLabel}">
-                            ${currentStatus === 'completed' ? '<i class="fas fa-check" style="font-size: 0.7rem; color: white;"></i>' : ''}
-                        </div>
-                        <div class="task-text" style="flex: 1;">
-                            ${escapeHtml(t.title)}
-                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; display: flex; align-items: center; justify-content: space-between;">
-                                <div style="display: flex; align-items: center; gap: 8px;">
-                                    <span>${t.due ? formatDate(t.due) : ''}</span>
-                                    <span class="status-badge" style="background: ${statusColor}20; color: ${statusColor}; padding: 2px 6px; font-size: 0.7rem;">${statusLabel}</span>
-                                </div>
-                                <div style="display: flex; align-items: center; gap: 8px;">
-                                    ${avatarHtml}
-                                    ${!isRestricted ? `
-                                    <button class="btn-icon-small" onclick="deleteTask(${t.id}, event)" title="Eliminar Tarea" style="color: #ef4444; background: none; border: none; cursor: pointer; padding: 2px;">
-                                        <i class="fas fa-trash" style="font-size: 0.8rem;"></i>
-                                    </button>` : ''}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `}).join('') : '<p style="color: var(--text-muted); text-align: center; padding: 2rem;">Sin tareas</p>';
-            });
+            window.GessofTasks.render({ tasks, team, projects, currentUser, formatDate,
+                onCycle: cycleTaskStatus, onDelete: deleteTask });
         }
 
         // Cycle through statuses on click
@@ -2664,10 +2628,12 @@
             btn.disabled = true;
 
             try {
-                let avatarUrl = photoUrlInput || null;
+                const avatarState = window.GessofAdmin.avatarState('member');
+                let avatarUrl = photoUrlInput.trim() || null;
+                if (avatarUrl && !window.GessofAdmin.validPhotoUrl(avatarUrl)) throw new Error('La URL de la foto debe comenzar por https:// o http://.');
 
                 // Si hay archivo, intentar subirlo (si storage está listo)
-                if (photoInput.files && photoInput.files[0] && window.sbUploadAvatar) {
+                if (currentUser.systemRole === 'admin' && photoInput.files && photoInput.files[0] && window.sbUploadAvatar) {
                     try {
                         avatarUrl = await window.sbUploadAvatar(photoInput.files[0], editingMemberId || Date.now());
                     } catch (e) {
@@ -2689,13 +2655,18 @@
                             systemRole: document.getElementById('newMemberSystemRole').value || team[index].systemRole || 'dev',
                             skills: document.getElementById('newMemberSkills').value.split(',').map(s => s.trim()).filter(s => s),
                             email: document.getElementById('newMemberEmail').value,
-                            avatar: avatarUrl || team[index].avatar
+                            avatar: currentUser.systemRole === 'admin' ? (avatarState.removed ? null : (avatarUrl || team[index].avatar)) : team[index].avatar
                         };
 
                         if (window.sbSaveTeamMember) {
                             await window.sbSaveTeamMember(updatedMember);
                         }
                         team[index] = updatedMember;
+                        if (String(currentUser.id) === String(updatedMember.id)) {
+                            currentUser.avatar = updatedMember.avatar;
+                            window.GessofAdmin.resetAvatar('settings', currentUser.avatar, currentUser.name);
+                            updateUserUI();
+                        }
 
                         // Propagar cambio de nombre a proyectos y tareas
                         await cascadeNameChange(oldName, name);
@@ -2713,7 +2684,7 @@
                         systemRole: document.getElementById('newMemberSystemRole').value || 'dev',
                         skills: document.getElementById('newMemberSkills').value.split(',').map(s => s.trim()).filter(s => s),
                         email: document.getElementById('newMemberEmail').value,
-                        avatar: avatarUrl || `https://i.pravatar.cc/150?u=${encodeURIComponent(name)}`
+                        avatar: avatarUrl
                     };
 
                     if (window.sbCreateTeamMember) {
@@ -2739,7 +2710,7 @@
                 console.error("Save member error", err);
                 showToast('Error al guardar el miembro', 'error');
             } finally {
-                btn.textContent = originalText;
+                btn.textContent = document.getElementById('newMemberModal').classList.contains('active') ? originalText : 'Agregar Miembro';
                 btn.disabled = false;
             }
         }
@@ -2834,6 +2805,7 @@
             const saveBtn = document.querySelector('#newMemberModal .btn-primary-custom');
             if (saveBtn) saveBtn.textContent = 'Guardar Cambios';
 
+            window.GessofAdmin.resetAvatar('member', member.avatar, member.name);
             // Open modal
             openModal('newMemberModal');
         }
@@ -2888,97 +2860,11 @@
         }
 
         function generateReport() {
-            const author = escapeHtml(document.getElementById('reportAuthor').value);
-            const period = escapeHtml(document.getElementById('reportPeriod').value);
-            const activities = escapeHtml(document.getElementById('reportActivities').value);
-            const selectedProjects = Array.from(document.querySelectorAll('#reportProjectsSelect input:checked'));
-
-            if (!period || selectedProjects.length === 0) {
-                showToast('Completa el período y selecciona proyectos', 'warning');
-                return;
-            }
-
-            let projectsHTML = selectedProjects.map(cb => {
-                const p = projects.find(x => x.id == cb.value); // Use loose equality for ID mismatch fix
-                if (!p) return ''; // Guard against missing projects
-                return `
-                    <div style="margin-bottom: 1rem; padding: 1rem; background: var(--bg-card); border-radius: var(--radius-md);">
-                        <strong>${p.name}</strong> - ${p.client}
-                        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">
-                            Estado: ${getStatusLabel(p.status)} | Avance: ${p.progress}%
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            document.getElementById('reportPreview').innerHTML = `
-                <div id="actualReportContent" style="padding: 1.5rem;">
-                    <div style="text-align: center; margin-bottom: 2rem;">
-                        <h2 style="color: var(--accent-primary); margin-bottom: 0.5rem;">INFORME SEMANAL</h2>
-                        <h3 style="font-weight: 400;">GESSOF Ltda.</h3>
-                    </div>
-                    <div style="margin-bottom: 1.5rem;">
-                        <p><strong>Colaborador:</strong> ${author}</p>
-                        <p><strong>Período:</strong> ${period}</p>
-                    </div>
-                    <div style="margin-bottom: 1.5rem;">
-                        <h4 style="margin-bottom: 1rem;">Proyectos Incluidos</h4>
-                        ${projectsHTML}
-                    </div>
-                    <div>
-                        <h4 style="margin-bottom: 1rem;">Actividades Realizadas</h4>
-                        <p style="white-space: pre-wrap;">${activities || 'No especificado'}</p>
-                    </div>
-                </div>
-            `;
-            showToast('Informe generado', 'success');
+            window.GessofAdmin.generateReport({ projects, tasks });
         }
 
         function printReport() {
-            const reportContent = document.getElementById('actualReportContent');
-
-            if (!reportContent) {
-                showToast('Primero genera un informe', 'warning');
-                return;
-            }
-
-            // Crear un contenedor temporal para el PDF
-            const printWindow = window.open('', '_blank');
-            printWindow.document.write(`
-                <!DOCTYPE html>
-                <html>
-                <head>
-                    <meta charset="UTF-8">
-                    <title>Informe GESSOF</title>
-                    <style>
-                        body {
-                            font-family: Arial, sans-serif;
-                            padding: 40px;
-                            color: #333;
-                        }
-                        h2, h3, h4 {
-                            color: #0066cc;
-                        }
-                        .project-card {
-                            margin-bottom: 1rem;
-                            padding: 1rem;
-                            background: #f5f5f5;
-                            border-radius: 8px;
-                        }
-                    </style>
-                </head>
-                <body>
-                    ${reportContent.outerHTML}
-                </body>
-                </html>
-            `);
-
-            printWindow.document.close();
-
-            // Esperar a que cargue y luego imprimir
-            setTimeout(() => {
-                printWindow.print();
-            }, 250);
+            window.GessofAdmin.printReport();
         }
 
         // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -3001,6 +2887,13 @@
 
         function closeModal(id) {
             document.getElementById(id).classList.remove('active');
+            if (id === 'newMemberModal') {
+                editingMemberId = null;
+                document.getElementById('newMemberForm')?.reset();
+                document.querySelector('#newMemberModal h3').textContent = 'Agregar Miembro';
+                document.querySelector('#newMemberModal .btn-primary-custom').textContent = 'Agregar Miembro';
+                window.GessofAdmin.resetAvatar('member', null, 'Nuevo miembro');
+            }
         }
 
         // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -3079,7 +2972,9 @@
                 const dbUpdates = { id: currentUser.id };
                 if (name) dbUpdates.name = name;
 
-                if (avatarFile && window.sbUploadAvatar) {
+                const avatarState = window.GessofAdmin.avatarState('settings');
+                if (currentUser.systemRole === 'admin' && avatarState.removed) dbUpdates.avatar = null;
+                if (currentUser.systemRole === 'admin' && avatarFile && window.sbUploadAvatar) {
                     try {
                         const newAvatarUrl = await window.sbUploadAvatar(avatarFile, currentUser.id);
                         dbUpdates.avatar = newAvatarUrl;
@@ -3098,12 +2993,13 @@
                 // Actualizar currentUser global con la respuesta de DB si existe
                 if (result && typeof result === 'object') {
                     currentUser.name = result.name || currentUser.name;
-                    currentUser.avatar = result.avatar || currentUser.avatar;
+                    if (Object.prototype.hasOwnProperty.call(result, 'avatar')) currentUser.avatar = result.avatar;
                     currentUser.skills = result.skills || currentUser.skills;
                     currentUser.role = result.role || currentUser.role;
                     currentUser.systemRole = result.system_role || currentUser.systemRole;
                 }
 
+                window.GessofAdmin.resetAvatar('settings', currentUser.avatar, currentUser.name);
                 // Refrescar UI Global
                 updateUserUI();
 
@@ -3777,7 +3673,7 @@
                         name: (profile && profile.name) || (user.user_metadata && user.user_metadata.full_name) || email.split('@')[0],
                         role: (profile && profile.role) || 'Usuario',
                         systemRole: (profile && profile.system_role) || 'dev',
-                        avatar: (profile && profile.avatar) || user.user_metadata?.avatar_url || `https://i.pravatar.cc/150?u=${encodeURIComponent(email)}`,
+                        avatar: profile ? profile.avatar : (user.user_metadata?.avatar_url || null),
                         email: email,
                         skills: (profile && profile.skills) || []
                     };
@@ -3836,7 +3732,7 @@
                     name: profile ? profile.name : email.split('@')[0],
                     role: profile ? profile.role : 'Usuario',
                     systemRole: profile ? profile.system_role : 'dev',
-                    avatar: profile ? profile.avatar : `https://i.pravatar.cc/150?u=${encodeURIComponent(email)}`,
+                    avatar: profile ? profile.avatar : null,
                     email: email,
                     skills: profile && profile.skills ? profile.skills : []
                 };
@@ -3948,10 +3844,11 @@
             const settingsSkills = document.getElementById('settingSkills');
             // const settingsAvatar = document.getElementById('settingAvatar'); // Remove text value binding since it's a file input now
 
+            window.GessofAdmin?.syncSettingsAvatar(currentUser);
             if (sidebarName) sidebarName.textContent = currentUser.name;
             if (sidebarRole) sidebarRole.textContent = currentUser.role;
-            if (sidebarAvatar) sidebarAvatar.src = currentUser.avatar;
-            if (topAvatar) topAvatar.src = currentUser.avatar;
+            if (sidebarAvatar) window.GessofAdmin?.setAvatarImage(sidebarAvatar, currentUser.avatar, currentUser.name);
+            if (topAvatar) window.GessofAdmin?.setAvatarImage(topAvatar, currentUser.avatar, currentUser.name);
             if (welcomeName) welcomeName.textContent = currentUser.name.split(' ')[0];
             if (settingsName) settingsName.value = currentUser.name;
             if (settingsEmail) settingsEmail.value = currentUser.email || '';
@@ -4074,9 +3971,9 @@
         }
 
         /**
-         * Alterna la visibilidad del campo de contraseÃ±a (ojo).
-         * @param {string} inputId - ID del input de contraseÃ±a
-         * @param {string} iconId  - ID del Ã­cono del ojo
+         * Alterna la visibilidad del campo de contraseña (ojo).
+         * @param {string} inputId - ID del input de contraseña
+         * @param {string} iconId  - ID del ícono del ojo
          */
         function cpToggleVisibility(inputId, iconId) {
             const input = document.getElementById(inputId);
@@ -4091,7 +3988,7 @@
         }
 
         /**
-         * Calcula la fortaleza de una contraseÃ±a (0-4).
+         * Calcula la fortaleza de una contraseña (0-4).
          * @param {string} pwd
          * @returns {number} Puntaje de 0 a 4
          */
@@ -4106,10 +4003,10 @@
         }
 
         /**
-         * Valida en tiempo real ambos campos y actualiza el botÃ³n de submit.
-         * TEST 2: contraseÃ±as vacÃ­as â†’ botÃ³n deshabilitado
-         * TEST 3: contraseÃ±as no coinciden â†’ mensaje de error
-         * TEST 4: contraseÃ±a < 6 chars â†’ mensaje de error
+         * Valida en tiempo real ambos campos y actualiza el botón de submit.
+         * TEST 2: contraseñas vacías → botón deshabilitado
+         * TEST 3: contraseñas no coinciden → mensaje de error
+         * TEST 4: contraseña < 6 chars → mensaje de error
          */
         function cpValidate() {
             const pwd = document.getElementById('cpNewPassword').value;
@@ -4126,8 +4023,8 @@
                 strengthBar.style.display = 'block';
                 const score = cpStrengthScore(pwd);
                 const levels = [
-                    { label: 'Muy dÃ©bil', color: '#ef4444', pct: '20%' },
-                    { label: 'DÃ©bil',     color: '#f97316', pct: '40%' },
+                    { label: 'Muy débil', color: '#ef4444', pct: '20%' },
+                    { label: 'Débil',     color: '#f97316', pct: '40%' },
                     { label: 'Moderada',  color: '#eab308', pct: '60%' },
                     { label: 'Fuerte',    color: '#22c55e', pct: '80%' },
                     { label: 'Muy fuerte',color: '#10b981', pct: '100%' }
@@ -4147,13 +4044,13 @@
             if (pwd.length === 0 && confirm.length === 0) return;
 
             if (pwd.length > 0 && pwd.length < 6) {
-                errText.textContent = 'La contraseÃ±a debe tener al menos 6 caracteres.';
+                errText.textContent = 'La contraseña debe tener al menos 6 caracteres.';
                 errEl.style.display = 'block';
                 return;
             }
 
             if (confirm.length > 0 && pwd !== confirm) {
-                errText.textContent = 'Las contraseÃ±as no coinciden.';
+                errText.textContent = 'Las contraseñas no coinciden.';
                 errEl.style.display = 'block';
                 return;
             }
@@ -4166,9 +4063,9 @@
         }
 
         /**
-         * EnvÃ­a el cambio de contraseÃ±a a Supabase Auth.
+         * Envía el cambio de contraseña a Supabase Auth.
          * Reutiliza window.sbUpdateProfileAndAuth expuesto desde supabase-client.js
-         * TEST 5: llama sbUpdateProfileAndAuth(null, nuevaContraseÃ±a) con Ã©xito
+         * TEST 5: llama sbUpdateProfileAndAuth(null, nuevaContraseña) con éxito
          */
         async function submitChangePassword() {
             const pwd = document.getElementById('cpNewPassword').value;
@@ -4176,9 +4073,9 @@
             const errEl = document.getElementById('cpError');
             const errText = document.getElementById('cpErrorText');
 
-            // Doble validaciÃ³n por seguridad
+            // Doble validación por seguridad
             if (!pwd || pwd.length < 6) {
-                errText.textContent = 'ContraseÃ±a invÃ¡lida.';
+                errText.textContent = 'Contraseña inválida.';
                 errEl.style.display = 'block';
                 return;
             }
@@ -4188,18 +4085,18 @@
 
             try {
                 // Llama a la funciÃ³n ya expuesta en supabase-client.js
-                // null = sin cambios de perfil, solo cambio de contraseÃ±a
+                // null = sin cambios de perfil, solo cambio de contraseña
                 await window.sbUpdateProfileAndAuth(null, pwd);
 
                 closeChangePasswordModal();
-                showToast('âœ… ContraseÃ±a actualizada correctamente. Por seguridad, vuelve a iniciar sesiÃ³n.', 'success');
+                showToast('✓ Contraseña actualizada correctamente. Por seguridad, vuelve a iniciar sesión.', 'success');
 
             } catch (err) {
                 console.error('[ChangePassword] Error:', err);
-                errText.textContent = err.message || 'Error al actualizar la contraseÃ±a. Intenta nuevamente.';
+                errText.textContent = err.message || 'Error al actualizar la contraseña. Intenta nuevamente.';
                 errEl.style.display = 'block';
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-check me-2"></i>Actualizar ContraseÃ±a';
+                btn.innerHTML = '<i class="fas fa-check me-2"></i>Actualizar Contraseña';
             }
         }
 
@@ -4267,7 +4164,7 @@
     <div class="modal-custom" id="changePasswordModal">
         <div class="modal-box" style="max-width: 480px;">
             <div class="modal-header">
-                <h3><i class="fas fa-lock me-2"></i>Cambiar ContraseÃ±a</h3>
+                <h3><i class="fas fa-lock me-2"></i>Cambiar Contraseña</h3>
                 <button class="modal-close" onclick="closeChangePasswordModal()">
                     <i class="fas fa-times"></i>
                 </button>
@@ -4275,13 +4172,13 @@
             <div class="modal-body">
                 <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.25rem;">
                     <i class="fas fa-shield-alt me-1"></i>
-                    La nueva contraseÃ±a se actualizarÃ¡ de forma segura a travÃ©s de Supabase Auth.
+                    La nueva contraseña se actualizará de forma segura a través de Supabase Auth.
                 </p>
                 <div class="form-group">
-                    <label class="form-label">Nueva ContraseÃ±a</label>
+                    <label class="form-label">Nueva Contraseña</label>
                     <div style="position: relative;">
                         <input type="password" class="form-input" id="cpNewPassword"
-                            placeholder="MÃ­nimo 6 caracteres"
+                            placeholder="Mínimo 6 caracteres"
                             autocomplete="new-password"
                             style="padding-right:2.8rem;"
                             oninput="cpValidate()">
@@ -4292,10 +4189,10 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Confirmar ContraseÃ±a</label>
+                    <label class="form-label">Confirmar Contraseña</label>
                     <div style="position: relative;">
                         <input type="password" class="form-input" id="cpConfirmPassword"
-                            placeholder="Repite la nueva contraseÃ±a"
+                            placeholder="Repite la nueva contraseña"
                             autocomplete="new-password"
                             style="padding-right:2.8rem;"
                             oninput="cpValidate()">
@@ -4305,17 +4202,17 @@
                         </button>
                     </div>
                 </div>
-                <!-- Indicador de seguridad de contraseÃ±a -->
+                <!-- Indicador de seguridad de contraseña -->
                 <div id="cpStrengthBar" style="display:none; margin-bottom:1rem;">
                     <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-secondary); margin-bottom:4px;">
-                        <span>Fortaleza de contraseÃ±a</span>
+                        <span>Fortaleza de contraseña</span>
                         <span id="cpStrengthLabel">-</span>
                     </div>
                     <div style="background:rgba(255,255,255,0.08); border-radius:99px; height:6px; overflow:hidden;">
                         <div id="cpStrengthFill" style="height:100%; width:0%; border-radius:99px; transition:width 0.4s, background 0.4s;"></div>
                     </div>
                 </div>
-                <!-- Mensaje de error / validaciÃ³n -->
+                <!-- Mensaje de error / validación -->
                 <div id="cpError" style="display:none; color:#f87171; font-size:13px; padding:8px 12px;
                     background:rgba(248,113,113,0.1); border-radius:8px; margin-bottom:0.5rem;">
                     <i class="fas fa-exclamation-circle me-1"></i>
@@ -4329,7 +4226,7 @@
                 <button type="button" class="btn-primary-custom" id="btnConfirmChangePassword"
                     onclick="submitChangePassword()" disabled
                     style="min-width:160px;">
-                    <i class="fas fa-check me-2"></i>Actualizar ContraseÃ±a
+                    <i class="fas fa-check me-2"></i>Actualizar Contraseña
                 </button>
             </div>
         </div>

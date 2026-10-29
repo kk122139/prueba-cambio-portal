@@ -437,6 +437,7 @@ const UIBuilder = {
      */
     showLoading(container) {
         if (!container) return;
+        const header = container.querySelector(':scope > .section-header');
         container.innerHTML = `
             <div style="text-align: center; padding: 4rem 2rem;">
                 <div style="width: 60px; height: 60px; border: 4px solid var(--border); border-top-color: var(--primary); border-radius: 50%; margin: 0 auto 1.5rem; animation: spin 1s linear infinite;"></div>
@@ -446,6 +447,7 @@ const UIBuilder = {
                 @keyframes spin { to { transform: rotate(360deg); } }
             </style>
         `;
+        if (header) container.prepend(header);
     },
 
     /**

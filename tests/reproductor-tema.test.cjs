@@ -89,6 +89,10 @@ async function assertTheme(page, frame, dark) {
     await page.waitForTimeout(100);
     assert.equal(await frame.evaluate(() => document.body.classList.contains('dark')), dark);
     assert.equal(await page.evaluate(() => localStorage.getItem('theme')), dark ? 'dark' : 'light');
+    const icon = frame.locator(toggleSelector).first().locator('i');
+    assert.equal(await icon.evaluate((node, dark) => node.classList.contains('fa-moon') === dark && node.classList.contains('fa-sun') !== dark, dark), true, 'El icono del curso debe representar el mismo tema actual que el portal');
+    assert.equal(await frame.locator(toggleSelector).first().getAttribute('aria-label'), dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    assert.equal(await page.locator('#themeToggle i').evaluate((node, dark) => node.classList.contains('fa-moon') === dark, dark), true);
 }
 
 for (const [title, url, themeKey] of courses) {
@@ -100,9 +104,15 @@ for (const [title, url, themeKey] of courses) {
         await page.locator('#themeToggle').click();
         await assertTheme(page, frame, true);
         assert.notEqual(await frame.evaluate(() => getComputedStyle(document.body).backgroundColor), initialBackground);
+        if (title === 'Power Automate') {
+            await frame.getByRole('button', { name: 'Curso', exact: true }).click();
+            await frame.locator('.gessof-completion:visible').waitFor();
+            await page.screenshot({ path: path.join(screenshots, 'powerautomate-ubicacion-dark.png') });
+        }
         // Evento DOM para N8N: su tamaño depende del CDN de Tailwind, bloqueado en estas pruebas.
         await frame.locator(toggleSelector).first().dispatchEvent('click');
         await assertTheme(page, frame, false);
+        if (title === 'Power Automate') await page.screenshot({ path: path.join(screenshots, 'powerautomate-ubicacion-light.png') });
         await frame.locator(toggleSelector).first().dispatchEvent('click');
         await assertTheme(page, frame, true);
         await page.reload();

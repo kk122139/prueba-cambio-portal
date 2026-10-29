@@ -26,15 +26,16 @@
             applying = true;
             try { button.click(); } finally { applying = false; }
         }
-        // Algunos cursos cambian el tema pero dejan el icono de luna fijo.
-        if (!button.title.startsWith('Modo ')) {
-            const icon = button.querySelector('i');
-            if (icon) {
-                icon.classList.toggle('fa-sun', dark);
-                icon.classList.toggle('fa-moon', !dark);
-            }
-            button.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+        // Igual que el portal: luna representa el tema oscuro actual y sol el claro.
+        // Los controles nativos de varios cursos mostraban el tema de destino, al revés.
+        const icon = button.querySelector('i');
+        if (icon) {
+            icon.classList.toggle('fa-sun', !dark);
+            icon.classList.toggle('fa-moon', dark);
+            icon.style.color = 'var(--primary, #0099d8)';
         }
+        button.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+        button.title = dark ? 'Modo claro' : 'Modo oscuro';
     }
 
     function onCourseClick(event) {

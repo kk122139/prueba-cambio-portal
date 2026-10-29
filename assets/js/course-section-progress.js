@@ -96,6 +96,11 @@
 
     window.GessofCourseProgress = Object.freeze({ getLessons });
 
+    const completionScript = document.createElement('script');
+    completionScript.src = new URL('course-completion.js', script.src).href;
+    completionScript.dataset.course = course;
+    document.head.appendChild(completionScript);
+
     function refresh() {
         const watched = readWatched();
         for (const { section, heading } of getSections()) {
