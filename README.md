@@ -1,6 +1,6 @@
-# Portal Gessof (Portal Corporativo 2025)
+# Portal Gessof (Portal Corporativo)
 
-![GESSOF Logo](assets/images/GESSOF_logo_transparente.png)
+![GESSOF Logo](assets/images/GESSOF_logo_principal.png)
 
 Una plataforma centralizada diseñada para la **gestión de proyectos, tareas** y, fundamentalmente, como un robusto **Centro de Capacitación Técnica**.
 

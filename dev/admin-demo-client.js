@@ -16,6 +16,7 @@ export async function saveProject(item) { return upsert(projects, item); }
 export async function deleteProject(id) { projects = projects.filter(row => String(row.id) !== String(id)); return true; }
 export async function getTasks() { return copy(tasks); }
 export async function saveTask(item) { return upsert(tasks, item); }
+export async function updateTask(id, item) { const task = tasks.find(row => String(row.id) === String(id)); if (!task) throw new Error('La tarea no existe'); Object.assign(task, copy(item), { id: task.id }); return copy(task); }
 export async function updateTaskStatus(id, status, completed) { const task = tasks.find(row => String(row.id) === String(id)); if (task) Object.assign(task, { status, completed }); return true; }
 export async function deleteTask(id) { tasks = tasks.filter(row => String(row.id) !== String(id)); return true; }
 export async function getTeamMembers() { return copy(people); }

@@ -8,8 +8,8 @@
     <meta name="referrer" content="no-referrer">
     <title>Portal Gessof</title>
     <!-- Favicon SVG inline ”” evita 404 en consola -->
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F3E2;</text></svg>">
+    <link rel="icon" type="image/png" href="assets/images/favicon-gessof.png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -19,7 +19,7 @@
         import {
             loginWithSupabase, logoutFromSupabase, getCurrentSession,
             getProjects, saveProject, deleteProject,
-            getTasks, saveTask, updateTaskStatus, deleteTask,
+            getTasks, saveTask, updateTask, updateTaskStatus, deleteTask,
             getTeamMembers, saveTeamMember, deleteTeamMember, createTeamMember,
             updateProfileAndAuth, uploadAvatar, getAllProgressForAdmin, saveCourseProgress
         } from './js/supabase-client.js';
@@ -32,6 +32,7 @@
         window.sbDeleteProject = deleteProject;
         window.sbGetTasks = getTasks;
         window.sbSaveTask = saveTask;
+        window.sbUpdateTask = updateTask;
         window.sbUpdateTaskStatus = updateTaskStatus;
         window.sbDeleteTask = deleteTask;
         window.sbGetTeamMembers = getTeamMembers;
@@ -63,6 +64,7 @@
     <link rel="stylesheet" href="assets/css/portal-team.css">
     <script defer src="assets/js/portal-learning.js"></script>
     <link rel="stylesheet" href="assets/css/portal-tasks.css">
+    <link rel="stylesheet" href="assets/css/portal-dashboard.css">
     <script defer src="assets/js/portal-tasks.js"></script>
     <link rel="stylesheet" href="assets/css/admin-tools.css">
     <script defer src="assets/js/admin-tools.js"></script>
@@ -76,12 +78,12 @@
         <div class="login-container">
             <div class="login-card">
                 <div class="login-logo">
-                    <img src="assets/images/GESSOF_logo_transparente.png" alt="GESSOF"
-                        style="max-width:220px; height:auto;">
+                    <img src="assets/images/GESSOF_logo_principal.png" alt="GESSOF"
+                        width="640" height="564" style="max-width:220px; height:auto;">
 
 
                 </div>
-                <p class="login-subtitle">Portal Corporativo 2025</p>
+                <p class="login-subtitle">Portal Corporativo</p>
 
                 <form id="loginForm" autocomplete="off">
                     <div style="margin-bottom: 1rem;">
@@ -131,8 +133,10 @@
     <aside class="sidebar" id="sidebar">
 
         <div class="sidebar-brand">
-            <img src="assets/images/GESSOF_logo_transparente.png" alt="GESSOF Adapter"
-                style="height: 48px; width: auto; object-fit: contain;">
+            <img class="brand-logo-full" src="assets/images/GESSOF_logo_horizontal.png" alt="GESSOF"
+                width="796" height="264" style="height: 44px; width: auto; object-fit: contain;">
+            <img class="brand-logo-mark" src="assets/images/GESSOF_isotipo.png" alt="GESSOF"
+                width="256" height="256">
         </div>
 
 
@@ -247,137 +251,115 @@
                  DASHBOARD SECTION
             â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
             <section class="content-section active" id="section-dashboard">
-                <!-- Welcome Banner -->
-                <div class="card mb-4" style="background: var(--accent-gradient); border: none;">
-                    <div class="card-body py-4">
-                        <div class="row align-items-center">
-                            <div class="col-md-8">
-                                <h2 style="color: white; font-weight: 700; margin-bottom: 0.5rem;">
-                                    Buenos días, <span id="welcomeName">Usuario</span> 👋
-                                </h2>
-                                <p style="color: rgba(255,255,255,0.8); margin: 0;" id="welcomeSubtitle">
-                                    Tienes <strong id="welcomePendingCount">0 tareas pendientes</strong> y <strong
-                                        id="welcomeActiveProjects">0 proyectos activos</strong>.
-                                </p>
-                            </div>
-                            <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                                <button class="btn-outline-custom restricted-create"
-                                    style="background: white; color: var(--accent-primary);"
-                                    onclick="openNewProjectModal()">
-                                    <i class="fas fa-plus me-2"></i>Nuevo Proyecto
-                                </button>
-                            </div>
-                        </div>
+                <!-- Bienvenida -->
+                <div class="dash-hero">
+                    <div class="dash-hero-text">
+                        <h2 class="dash-hero-title">
+                            <span id="welcomeGreeting">Hola</span>, <span id="welcomeName">Usuario</span>
+                        </h2>
+                        <p class="dash-hero-subtitle" id="welcomeSubtitle">
+                            Tienes <strong id="welcomePendingCount">0 tareas pendientes</strong> y <strong
+                                id="welcomeActiveProjects">0 proyectos activos</strong>.
+                        </p>
+                    </div>
+                    <div class="dash-hero-actions">
+                        <button type="button" class="dash-hero-btn is-secondary restricted-create" onclick="openModal('newTaskModal')">
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>Nueva tarea
+                        </button>
+                        <button type="button" class="dash-hero-btn restricted-create" onclick="openNewProjectModal()">
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>Nuevo proyecto
+                        </button>
                     </div>
                 </div>
 
                 <div data-learning-resume class="learning-panel learning-resume" aria-label="Continuar capacitación"></div>
 
-                <!-- Stat Counters Row -->
-                <div class="row g-3 mb-4" id="dashboardStatsRow">
-                    <div class="col-6 col-md-3">
-                        <div class="card">
-                            <div class="card-body stat-card">
-                                <div class="stat-icon primary">
-                                    <i class="fas fa-folder-open"></i>
-                                </div>
-                                <div class="stat-value" id="statProyectosActivos" data-count="0">0</div>
-                                <div class="stat-label">Proyectos Activos</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <div class="card">
-                            <div class="card-body stat-card">
-                                <div class="stat-icon success">
-                                    <i class="fas fa-check-circle"></i>
-                                </div>
-                                <div class="stat-value" id="statTareasCompletadas" data-count="0">0</div>
-                                <div class="stat-label">Tareas Completadas</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <div class="card">
-                            <div class="card-body stat-card">
-                                <div class="stat-icon info">
-                                    <i class="fas fa-users"></i>
-                                </div>
-                                <div class="stat-value" id="statMiembrosEquipo" data-count="0">0</div>
-                                <div class="stat-label">Miembros del Equipo</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <div class="card">
-                            <div class="card-body stat-card">
-                                <div class="stat-icon danger">
-                                    <i class="fas fa-exclamation-circle"></i>
-                                </div>
-                                <div class="stat-value" id="statTareasPendientes" data-count="0">0</div>
-                                <div class="stat-label">Tareas Pendientes</div>
-                            </div>
-                        </div>
-                    </div>
+                <!-- Indicadores -->
+                <div class="dash-stats" id="dashboardStatsRow">
+                    <button type="button" class="dash-stat" data-tone="primary" onclick="showSection('projects')">
+                        <span class="dash-stat-head">
+                            <span class="dash-stat-label">Proyectos activos</span>
+                            <span class="dash-stat-icon"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></span>
+                        </span>
+                        <span class="stat-value" id="statProyectosActivos" data-count="0">0</span>
+                        <span class="dash-stat-hint" id="statProyectosHint">&nbsp;</span>
+                    </button>
+                    <button type="button" class="dash-stat" data-tone="success" onclick="showSection('tasks')">
+                        <span class="dash-stat-head">
+                            <span class="dash-stat-label">Tareas completadas</span>
+                            <span class="dash-stat-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+                        </span>
+                        <span class="stat-value" id="statTareasCompletadas" data-count="0">0</span>
+                        <span class="dash-stat-hint" id="statCompletadasHint">&nbsp;</span>
+                    </button>
+                    <button type="button" class="dash-stat" data-tone="info" onclick="showSection('team')">
+                        <span class="dash-stat-head">
+                            <span class="dash-stat-label">Miembros del equipo</span>
+                            <span class="dash-stat-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+                        </span>
+                        <span class="stat-value" id="statMiembrosEquipo" data-count="0">0</span>
+                        <span class="dash-stat-hint" id="statEquipoHint">&nbsp;</span>
+                    </button>
+                    <button type="button" class="dash-stat" data-tone="danger" onclick="showSection('tasks')">
+                        <span class="dash-stat-head">
+                            <span class="dash-stat-label">Tareas pendientes</span>
+                            <span class="dash-stat-icon"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></span>
+                        </span>
+                        <span class="stat-value" id="statTareasPendientes" data-count="0">0</span>
+                        <span class="dash-stat-hint" id="statPendientesHint">&nbsp;</span>
+                    </button>
                 </div>
 
-                <!-- Quick Actions Moved Here -->
-                <div class="row mb-4">
-                    <div class="col-12">
-                        <div class="card">
-                            <div class="card-header">
-                                <h3 class="card-title">
-                                    <i class="fas fa-bolt"></i>
-                                    Acciones Rápidas
-                                </h3>
-                            </div>
-                            <div class="card-body">
-                                <div class="row g-3">
-                                    <div class="col-md-3 col-6">
-                                        <div class="quick-action restricted-create" onclick="openNewProjectModal()">
-                                            <i class="fas fa-plus-circle"></i>
-                                            <span>Nuevo Proyecto</span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3 col-6">
-                                        <div class="quick-action restricted-create" onclick="openModal('newTaskModal')">
-                                            <i class="fas fa-tasks"></i>
-                                            <span>Nueva Tarea</span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3 col-6">
-                                        <div class="quick-action" onclick="showSection('reports')">
-                                            <i class="fas fa-file-export"></i>
-                                            <span>Generar Informe</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                <!-- Acciones rápidas -->
+                <section class="dash-block" aria-labelledby="dashActionsTitle">
+                    <h3 class="dash-block-title" id="dashActionsTitle">Acciones rápidas</h3>
+                    <div class="dash-actions">
+                        <button type="button" class="dash-action restricted-create" onclick="openNewProjectModal()">
+                            <span class="dash-action-icon"><i class="fa-solid fa-folder-plus" aria-hidden="true"></i></span>
+                            <span class="dash-action-text">
+                                <span class="dash-action-title">Nuevo proyecto</span>
+                                <span class="dash-action-desc">Crea un proyecto y asigna su equipo</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-right dash-action-arrow" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="dash-action restricted-create" onclick="openModal('newTaskModal')">
+                            <span class="dash-action-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+                            <span class="dash-action-text">
+                                <span class="dash-action-title">Nueva tarea</span>
+                                <span class="dash-action-desc">Asigna trabajo con prioridad y fecha</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-right dash-action-arrow" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="dash-action" onclick="showSection('reports')">
+                            <span class="dash-action-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
+                            <span class="dash-action-text">
+                                <span class="dash-action-title">Generar informe</span>
+                                <span class="dash-action-desc">Resume el avance de un periodo</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-right dash-action-arrow" aria-hidden="true"></i>
+                        </button>
                     </div>
-                </div>
+                </section>
 
-                <!-- Main Dashboard Grid -->
-                <div class="row g-4">
-                    <!-- Recent Projects - Full Width -->
-                    <div class="col-lg-8">
-                        <div class="card">
-                            <div class="card-header">
-                                <h3 class="card-title">
-                                    <i class="fas fa-folder"></i>
-                                    Proyectos Recientes
-                                </h3>
-                                <a href="#" style="color: var(--accent-primary); font-size: 0.85rem;"
-                                    onclick="showSection('projects')">Ver todos</a>
-                            </div>
-                            <div class="card-body p-0">
-                                <table class="data-table">
+                <!-- Proyectos y tareas -->
+                <div class="dash-grid">
+                    <div class="card dash-panel">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fa-solid fa-folder" aria-hidden="true"></i>
+                                Proyectos recientes
+                            </h3>
+                            <button type="button" class="dash-link" onclick="showSection('projects')">Ver todos</button>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="dash-table-wrap">
+                                <table class="data-table dash-table">
                                     <thead>
                                         <tr>
-                                            <th>Proyecto</th>
-                                            <th>Cliente</th>
-                                            <th>Estado</th>
-                                            <th>Progreso</th>
+                                            <th scope="col">Proyecto</th>
+                                            <th scope="col">Entrega</th>
+                                            <th scope="col">Estado</th>
+                                            <th scope="col">Progreso</th>
                                         </tr>
                                     </thead>
                                     <tbody id="recentProjectsTable">
@@ -388,24 +370,16 @@
                         </div>
                     </div>
 
-                    <!-- Sidebar Column -->
-                    <div class="col-lg-4">
-                        <!-- Quick Actions -->
-
-
-                        <!-- Pending Tasks -->
-                        <div class="card">
-                            <div class="card-header">
-                                <h3 class="card-title">
-                                    <i class="fas fa-list-check"></i>
-                                    Tareas Pendientes
-                                </h3>
-                                <a href="#" style="color: var(--accent-primary); font-size: 0.85rem;"
-                                    onclick="showSection('tasks')">Ver todas</a>
-                            </div>
-                            <div class="card-body" id="pendingTasks">
-                                <!-- JS populated -->
-                            </div>
+                    <div class="card dash-panel">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+                                Tareas pendientes
+                            </h3>
+                            <button type="button" class="dash-link" onclick="showSection('tasks')">Ver todas</button>
+                        </div>
+                        <div class="card-body dash-task-list" id="pendingTasks">
+                            <!-- JS populated -->
                         </div>
                     </div>
                 </div>
@@ -524,9 +498,9 @@
                             <div class="card-header border-0 pb-0">
                                 <div class="d-flex align-items-center">
                                     <div class="priority-icon high">
-                                        <i class="fas fa-bolt"></i>
+                                        <i class="fa-solid fa-angles-up" aria-hidden="true"></i>
                                     </div>
-                                    <h3 class="card-title mb-0" style="color: var(--danger);">
+                                    <h3 class="card-title mb-0">
                                         Alta Prioridad
                                     </h3>
                                 </div>
@@ -541,9 +515,9 @@
                             <div class="card-header border-0 pb-0">
                                 <div class="d-flex align-items-center">
                                     <div class="priority-icon medium">
-                                        <i class="fas fa-bullseye"></i>
+                                        <i class="fa-solid fa-equals" aria-hidden="true"></i>
                                     </div>
-                                    <h3 class="card-title mb-0" style="color: var(--warning);">
+                                    <h3 class="card-title mb-0">
                                         Media Prioridad
                                     </h3>
                                 </div>
@@ -558,9 +532,9 @@
                             <div class="card-header border-0 pb-0">
                                 <div class="d-flex align-items-center">
                                     <div class="priority-icon low">
-                                        <i class="fas fa-clipboard-list"></i>
+                                        <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
                                     </div>
-                                    <h3 class="card-title mb-0" style="color: var(--success);">
+                                    <h3 class="card-title mb-0">
                                         Baja Prioridad
                                     </h3>
                                 </div>
@@ -1358,7 +1332,7 @@
     <div class="modal-custom" id="newTaskModal">
         <div class="modal-box">
             <div class="modal-header">
-                <h3>Nueva Tarea</h3>
+                <h3 id="taskModalTitle">Nueva Tarea</h3>
                 <button class="modal-close" onclick="closeModal('newTaskModal')">
                     <i class="fas fa-times"></i>
                 </button>
@@ -1422,7 +1396,7 @@
             </div>
             <div class="modal-footer">
                 <button class="btn-outline-custom" onclick="closeModal('newTaskModal')">Cancelar</button>
-                <button class="btn-primary-custom" onclick="saveTask()">Guardar Tarea</button>
+                <button class="btn-primary-custom" id="taskModalSubmit" onclick="saveTask()">Guardar Tarea</button>
             </div>
         </div>
     </div>
@@ -2019,6 +1993,25 @@
             const activeEl = document.getElementById('welcomeActiveProjects');
             if (pendingEl) pendingEl.textContent = pendingTasks + (pendingTasks === 1 ? ' tarea pendiente' : ' tareas pendientes');
             if (activeEl) activeEl.textContent = activeProjects + (activeProjects === 1 ? ' proyecto activo' : ' proyectos activos');
+            const greetingEl = document.getElementById('welcomeGreeting');
+            if (greetingEl) {
+                const hour = new Date().getHours();
+                greetingEl.textContent = hour < 12 ? 'Buenos días' : hour < 20 ? 'Buenas tardes' : 'Buenas noches';
+            }
+
+            // Línea de contexto bajo cada indicador
+            const overdueTasks = filteredTasks.filter(t => !t.completed && t.status !== 'completed' && isTaskOverdue(t)).length;
+            const totalTasks = filteredTasks.length;
+            const setHint = (id, text, tone) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.textContent = text;
+                if (tone) el.dataset.tone = tone; else delete el.dataset.tone;
+            };
+            setHint('statProyectosHint', `de ${filteredProjects.length} ${filteredProjects.length === 1 ? 'proyecto' : 'proyectos'} en total`);
+            setHint('statCompletadasHint', totalTasks ? `${Math.round(completedTasks / totalTasks * 100)}% de ${totalTasks} ${totalTasks === 1 ? 'tarea' : 'tareas'}` : 'Aún no hay tareas');
+            setHint('statEquipoHint', 'Integrantes con acceso al portal');
+            setHint('statPendientesHint', overdueTasks ? `${overdueTasks} ${overdueTasks === 1 ? 'vencida' : 'vencidas'}` : 'Ninguna vencida', overdueTasks ? 'danger' : 'success');
 
             // Set data-count on stat cards and animate
             const setCount = (id, val) => {
@@ -2073,67 +2066,97 @@
             const isDev = currentUser && currentUser.systemRole === 'dev';
             const filtered = isDev ? projects.filter(p => p.teamMembers && p.teamMembers.includes(currentUser.name)) : projects;
             const tbody = document.getElementById('recentProjectsTable');
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="4" class="dash-empty">Aún no hay proyectos registrados.</td></tr>`;
+                return;
+            }
+            const knownStatus = ['active', 'pending', 'completed', 'paused'];
             tbody.innerHTML = filtered.slice(0, 4).map(p => {
-                const progress = p.progress || 0;
+                const progress = Math.min(100, Math.max(0, Number(p.progress) || 0));
+                const status = knownStatus.includes(p.status) ? p.status : 'pending';
+                // Supabase entrega `end`; los datos locales antiguos usan `endDate`.
+                const end = p.end || p.endDate;
                 return `
                 <tr>
                     <td>
-                        <div style="font-weight: 600;">${escapeHtml(p.name)}</div>
-                        <div style="font-size: 0.75rem; color: var(--text-muted);">${p.id}</div>
+                        <div class="dash-project-name">${escapeHtml(p.name)}</div>
+                        <div class="dash-project-client">${escapeHtml(p.client || 'Sin cliente')}</div>
                     </td>
-                    <td>${escapeHtml(p.client)}</td>
-                    <td><span class="status-badge ${p.status}">${getStatusLabel(p.status)}</span></td>
+                    <td class="dash-project-date">${end ? escapeHtml(formatDate(toLocalDay(end))) : '—'}</td>
+                    <td><span class="status-badge ${status}">${escapeHtml(getStatusLabel(p.status))}</span></td>
                     <td>
-                        <div style="display: flex; align-items: center; gap: 8px;">
-                            <div style="flex: 1; height: 6px; background: var(--bg-elevated); border-radius: 3px; overflow: hidden;">
-                                <div style="width: ${progress}%; height: 100%; background: var(--accent-primary); border-radius: 3px;"></div>
-                            </div>
-                            <span style="font-size: 0.8rem; color: var(--text-muted);">${progress}%</span>
+                        <div class="dash-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}" aria-label="Progreso de ${escapeHtml(p.name)}">
+                            <div class="dash-progress-track"><div class="dash-progress-fill" style="width: ${progress}%;"></div></div>
+                            <span class="dash-progress-value">${progress}%</span>
                         </div>
                     </td>
                 </tr>
             `}).join('');
         }
 
+        // Una fecha sin hora representa el día local, no medianoche UTC.
+        function toLocalDay(value) {
+            return /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T12:00:00` : value;
+        }
+
+        function isTaskOverdue(task) {
+            if (!task.due || !/^\d{4}-\d{2}-\d{2}/.test(task.due)) return false;
+            const today = new Date();
+            const key = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+            return task.due.slice(0, 10) < key;
+        }
+
         function renderPendingTasks() {
             const role = currentUser && currentUser.systemRole;
-            const isDev = role === 'dev';
             const isRestricted = role === 'dev' || role === 'viewer';
             const filtered = isRestricted ? tasks.filter(t => t.assignedTo === currentUser.name) : tasks;
             const container = document.getElementById('pendingTasks');
-            // Filter pending and in_progress
-            const pending = filtered.filter(t => !t.completed).slice(0, 5);
+            // Pendientes, en curso y bloqueadas; primero las que vencen antes.
+            const allPending = filtered
+                .filter(t => !t.completed && t.status !== 'completed')
+                .sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
+            const pending = allPending.slice(0, 5);
+            const hidden = allPending.length - pending.length;
+            if (!pending.length) {
+                container.innerHTML = `<p class="dash-empty"><i class="fa-regular fa-circle-check" aria-hidden="true"></i>No tienes tareas pendientes.</p>`;
+                return;
+            }
+            const statusLabels = { pending: 'Pendiente', in_progress: 'En curso', blocked: 'Bloqueada' };
+            const priorityLabels = { high: 'Alta', medium: 'Media', low: 'Baja' };
             container.innerHTML = pending.map(t => {
-                // Status Badge Logic
-                const statusColors = { pending: 'var(--warning)', in_progress: 'var(--info)', blocked: 'var(--error)' };
-                const currentStatus = t.status || 'pending';
-                const statusColor = statusColors[currentStatus] || 'var(--warning)';
-
+                const status = statusLabels[t.status] ? t.status : 'pending';
+                const priority = priorityLabels[t.priority] ? t.priority : 'medium';
+                const overdue = isTaskOverdue(t);
                 return `
-                <div class="task-item" onclick="cycleTaskStatus(${t.id})">
-                    <div class="task-check" style="border-color: ${statusColor};">
-                        <!-- Empty for pending/in-progress -->
-                    </div>
-                    <div class="task-text" style="flex: 1;">
-                        <div style="display: flex; justify-content: space-between; align-items: start;">
-                            <span>${escapeHtml(t.title)}</span>
-                             <div style="display: flex; align-items: center; gap: 8px;">
-                                <div class="task-priority ${t.priority}" title="${t.priority}"></div>
-                                ${!isDev ? `
-                                <button class="btn-icon-small" onclick="deleteTask(${t.id}, event)" title="Eliminar Tarea" style="color: #ef4444; background: none; border: none; cursor: pointer; padding: 0;">
-                                    <i class="fas fa-trash" style="font-size: 0.75rem;"></i>
-                                </button>` : ''}
-                            </div>
-                        </div>
-                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
-                            ${t.due ? formatDate(t.due) : ''}
-                            <span class="status-badge" style="background: ${statusColor}20; color: ${statusColor}; padding: 1px 5px; font-size: 0.65rem; margin-left: 6px;">
-                                ${currentStatus === 'in_progress' ? 'En Curso' : (currentStatus === 'blocked' ? 'Bloqueado' : 'Pendiente')}
+                <div class="dash-task" data-priority="${priority}" data-status="${status}">
+                    <button type="button" class="dash-task-check" title="Cambiar estado"
+                        aria-label="Cambiar estado de ${escapeHtml(t.title)}. Estado actual: ${statusLabels[status]}"></button>
+                    <div class="dash-task-body">
+                        <p class="dash-task-title" title="${escapeHtml(t.title || '')}">${escapeHtml(t.title || 'Tarea sin título')}</p>
+                        <div class="dash-task-meta">
+                            <span class="dash-task-priority">${priorityLabels[priority]}</span>
+                            <span class="dash-task-due${overdue ? ' is-overdue' : ''}">
+                                <i class="fa-regular fa-calendar" aria-hidden="true"></i>${t.due ? escapeHtml(formatDate(toLocalDay(t.due))) : 'Sin fecha'}
                             </span>
+                            <span class="dash-task-status">${statusLabels[status]}</span>
                         </div>
                     </div>
+                    ${!isRestricted ? `
+                    <button type="button" class="dash-task-delete" title="Eliminar tarea" aria-label="Eliminar tarea: ${escapeHtml(t.title)}">
+                        <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+                    </button>` : ''}
                 </div>
-            `}).join('');
+            `}).join('') + (hidden > 0
+                ? `<button type="button" class="dash-link dash-more" onclick="showSection('tasks')">Ver ${hidden} ${hidden === 1 ? 'pendiente más' : 'pendientes más'}</button>`
+                : '');
+            // Los IDs pueden ser UUID: se pasan por closure, no interpolados en atributos onclick.
+            container.querySelectorAll('.dash-task').forEach((row, index) => {
+                const id = pending[index].id;
+                row.addEventListener('click', event => {
+                    if (event.target.closest('.dash-task-delete')) deleteTask(id, event);
+                    else cycleTaskStatus(id);
+                });
+            });
         }
 
         function renderNotifications() {
@@ -2355,7 +2378,7 @@
 
         function renderAllTasks() {
             window.GessofTasks.render({ tasks, team, projects, currentUser, formatDate,
-                onCycle: cycleTaskStatus, onDelete: deleteTask });
+                onCycle: cycleTaskStatus, onDelete: deleteTask, onEdit: openEditTaskModal });
         }
 
         // Cycle through statuses on click
@@ -2539,8 +2562,43 @@
         }
 
 
+        // null = el modal crea una tarea; con id, edita esa tarea (cualquier estado, incluida completada).
+        let editingTaskId = null;
+
+        function openEditTaskModal(id) {
+            const role = currentUser && currentUser.systemRole;
+            if (role === 'dev' || role === 'viewer') {
+                showToast('No tienes permiso para editar tareas', 'error');
+                return;
+            }
+            const task = tasks.find(t => String(t.id) === String(id));
+            if (!task) {
+                showToast('La tarea ya no existe', 'error');
+                return;
+            }
+            openModal('newTaskModal');
+            editingTaskId = task.id;
+            document.getElementById('taskModalTitle').textContent = 'Editar tarea';
+            document.getElementById('taskModalSubmit').textContent = 'Guardar cambios';
+            document.getElementById('newTaskTitle').value = task.title || '';
+            document.getElementById('newTaskPriority').value = task.priority || 'medium';
+            document.getElementById('newTaskStatus').value = task.status || (task.completed ? 'completed' : 'pending');
+            document.getElementById('newTaskDue').value = (task.due || '').slice(0, 10);
+            // Conserva valores que ya no están en las listas (proyecto o persona eliminados).
+            const ensureOption = (selectId, value, label) => {
+                const select = document.getElementById(selectId);
+                if (value && ![...select.options].some(option => option.value === String(value))) {
+                    select.add(new Option(label, value));
+                }
+                select.value = value || '';
+            };
+            ensureOption('newTaskProject', task.project, 'Proyecto no disponible');
+            ensureOption('newTaskAssignee', task.assignedTo, task.assignedTo);
+            document.getElementById('newTaskTitle').focus();
+        }
+
         async function saveTask() {
-            const title = document.getElementById('newTaskTitle').value;
+            const title = document.getElementById('newTaskTitle').value.trim();
 
             if (!title) {
                 showToast('El título es requerido', 'error');
@@ -2563,6 +2621,11 @@
                 completed: isCompleted
             };
 
+            if (editingTaskId !== null) {
+                await updateExistingTask(editingTaskId, newTask);
+                return;
+            }
+
             if (window.sbSaveTask) {
                 try {
                     const dbResult = await window.sbSaveTask(newTask);
@@ -2583,6 +2646,40 @@
             showToast('Tarea creada', 'success');
             document.getElementById('newTaskForm').reset();
             loadDataFromSupabase(); // Refrescar UI desde BD
+        }
+
+        async function updateExistingTask(id, changes) {
+            const task = tasks.find(t => String(t.id) === String(id));
+            if (!task) {
+                showToast('La tarea ya no existe', 'error');
+                closeModal('newTaskModal');
+                return;
+            }
+            const previousProject = task.project;
+            // El select entrega texto; se recupera el id original (puede ser numérico) para comparar con ===.
+            const project = projects.find(p => String(p.id) === String(changes.project));
+            changes.project = project ? project.id : (String(previousProject) === changes.project ? previousProject : changes.project);
+            const submit = document.getElementById('taskModalSubmit');
+            submit.disabled = true;
+            try {
+                // Primero la BD: si falla, la tarea local queda como estaba y el modal sigue abierto.
+                if (window.sbUpdateTask) await window.sbUpdateTask(task.id, changes);
+            } catch (e) {
+                console.error('SB update task error', e);
+                showToast('No se pudo guardar la tarea. Intenta de nuevo.', 'error');
+                return;
+            } finally {
+                submit.disabled = false;
+            }
+            Object.assign(task, changes);
+            await updateProjectProgress(task.project);
+            if (previousProject && previousProject !== task.project) await updateProjectProgress(previousProject);
+            saveData();
+            closeModal('newTaskModal');
+            renderAllTasks();
+            renderPendingTasks();
+            updateDashboardStats();
+            showToast('Tarea actualizada', 'success');
         }
 
         async function updateProjectProgress(projectId) {
@@ -2874,19 +2971,30 @@
             document.getElementById(id).classList.add('active');
             // Populate project select in task modal
             if (id === 'newTaskModal') {
+                // Abrir siempre en modo "crear"; openEditTaskModal cambia el modo después.
+                editingTaskId = null;
+                document.getElementById('newTaskForm').reset();
+                document.getElementById('taskModalTitle').textContent = 'Nueva Tarea';
+                document.getElementById('taskModalSubmit').textContent = 'Guardar Tarea';
                 document.getElementById('newTaskProject').innerHTML = projects.map(p =>
-                    `<option value="${p.id}">${p.name}</option>`
+                    `<option value="${escapeHtml(String(p.id))}">${escapeHtml(p.name)}</option>`
                 ).join('');
 
                 // Populate assignee
                 document.getElementById('newTaskAssignee').innerHTML = '<option value="">Sin asignar</option>' + team.map(m =>
-                    `<option value="${m.name}">${m.name}</option>`
+                    `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)}</option>`
                 ).join('');
             }
         }
 
         function closeModal(id) {
             document.getElementById(id).classList.remove('active');
+            if (id === 'newTaskModal') {
+                editingTaskId = null;
+                document.getElementById('newTaskForm')?.reset();
+                document.getElementById('taskModalTitle').textContent = 'Nueva Tarea';
+                document.getElementById('taskModalSubmit').textContent = 'Guardar Tarea';
+            }
             if (id === 'newMemberModal') {
                 editingMemberId = null;
                 document.getElementById('newMemberForm')?.reset();
@@ -3626,6 +3734,7 @@
                 updateSidebarStats();
                 renderProjectsTable();
                 renderRecentProjects();
+                renderPendingTasks();
                 renderTeamGrid();
                 renderAllTasks();
                 renderReportProjectSelect();

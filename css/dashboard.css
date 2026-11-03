@@ -171,9 +171,10 @@ body {
 }
 
 .login-logo img {
+    width: auto;
     max-width: 100%;
     height: auto;
-    max-height: 100px;
+    max-height: 150px;
 }
 
 .login-title {
@@ -306,6 +307,19 @@ body {
     height: 42px !important;
     width: 42px !important;
     object-fit: contain !important;
+}
+
+/* Logo horizontal con la barra abierta; solo el globo cuando está contraída. */
+.sidebar-brand .brand-logo-mark {
+    display: none;
+}
+
+.sidebar.collapsed .sidebar-brand .brand-logo-full {
+    display: none;
+}
+
+.sidebar.collapsed .sidebar-brand .brand-logo-mark {
+    display: block;
 }
 
 .sidebar-nav {

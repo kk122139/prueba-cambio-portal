@@ -167,6 +167,20 @@ export async function saveTask(taskObj) {
     return data[0];
 }
 
+// Edición explícita por id: saveTask hace upsert y con ids no enteros (UUID) insertaría un duplicado.
+export async function updateTask(taskId, taskObj) {
+    if (taskId === undefined || taskId === null || taskId === '') throw new Error('updateTask requiere el id de la tarea');
+    const supabase = await getSupabase();
+    const { data, error } = await supabase.from('tasks').update({
+        title: taskObj.title, project_id: taskObj.project || null, priority: taskObj.priority,
+        assigned_to: taskObj.assignedTo || null, status: taskObj.status, completed: taskObj.completed,
+        due_date: taskObj.due || null
+    }).eq('id', taskId).select();
+    if (error) throw error;
+    if (!data || !data.length) throw new Error('La tarea no existe o no tienes permiso para editarla');
+    return data[0];
+}
+
 export async function updateTaskStatus(taskId, status, isCompleted) {
     const supabase = await getSupabase();
     const { error } = await supabase.from('tasks').update({ status, completed: isCompleted }).eq('id', taskId);

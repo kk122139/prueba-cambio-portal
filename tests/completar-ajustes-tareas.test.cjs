@@ -231,8 +231,13 @@ test('Tareas: tarjetas con texto seguro, fechas locales y controles que conserva
     await page.locator('.portal-task-title').first().focus();
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => tasks[0].status === 'completed');
+    // Al completarse pasa al grupo plegado "Completadas" al final de su columna.
+    const doneGroup = page.locator('#tasksHigh .portal-task-done');
+    assert.equal(await doneGroup.evaluate(node => node.open), false);
+    assert.equal(await doneGroup.locator('.portal-task-card').count(), 1);
+    await doneGroup.locator('summary').click();
     dialogs.accept = true;
-    await page.locator('.portal-task-delete').first().click();
+    await doneGroup.locator('.portal-task-delete').click();
     await page.waitForFunction(() => tasks.length === 3);
     assert.equal(await page.evaluate(() => __deletedTask), 'tarea-uuid-1');
     await page.locator('.portal-task-delete').first().click();
@@ -268,7 +273,8 @@ test('Tareas: contraste de textos y estados en ambos temas, escritorio y móvil'
         await page.evaluate(theme => changeTheme(theme), theme);
         for (const width of [1440, 390]) {
             await page.setViewportSize({ width, height: 1000 });
-            await page.evaluate(() => Promise.all(document.getAnimations().filter(animation => animation.effect.getTiming().iterations !== Infinity).map(animation => animation.finished.catch(() => {}))));
+            // finish() es síncrono: no depende de que headless Chrome siga generando frames.
+            await page.evaluate(() => document.getAnimations().filter(animation => animation.effect.getTiming().iterations !== Infinity).forEach(animation => animation.finish()));
             const values = await page.locator('.portal-task-card').evaluateAll(cards => cards.flatMap(card => [...card.querySelectorAll('.portal-task-title, .portal-task-status, .portal-task-meta-label, .portal-task-assignee')].map(text => ({ foreground: getComputedStyle(text).color, background: getComputedStyle(card).backgroundColor }))));
             for (const value of values) assert.ok(contrast(value.foreground, value.background) >= 4.5, JSON.stringify(value));
             const box = await page.locator('#tasksBoard').boundingBox();
