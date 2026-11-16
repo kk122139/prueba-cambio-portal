@@ -6,7 +6,6 @@
 const CONFIG = {
     // URLs base de Google Drive
     DRIVE_BASE_URL: 'https://drive.google.com/file/d/',
-    DRIVE_EMBED_URL: 'https://drive.google.com/file/d/{ID}/preview',
     DRIVE_DOWNLOAD_URL: 'https://drive.google.com/uc?export=download&id={ID}',
     DRIVE_VIEW_URL: 'https://drive.google.com/file/d/{ID}/view',
 

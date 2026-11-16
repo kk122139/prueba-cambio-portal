@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Aplicación Principal
+ * Academia TI - Aplicación Principal
  * Portal: Angular de Cero a Experto
  * 
  * Orquestador de todos los módulos del portal.
@@ -9,7 +9,7 @@
 const App = {
 
     async init() {
-        console.log('🚀 Iniciando GESSOF Academy - Portal Angular...');
+        console.log('🚀 Iniciando Academia TI - Portal Angular...');
 
         try {
             // Inicializar tema

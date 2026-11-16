@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Progress Manager
+ * Academia TI - Progress Manager
  * Módulo para gestionar el progreso del usuario
  * Portal: Angular de Cero a Experto
  * (Idéntico al portal SpringBoot, solo cambia prefijo de storage keys)

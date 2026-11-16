@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Módulo de Evaluación Práctica
+ * Academia TI - Módulo de Evaluación Práctica
  */
 
 const PracticalEvaluationManager = {
@@ -8,7 +8,7 @@ const PracticalEvaluationManager = {
         completed: false
     },
 
-    STORAGE_KEY: 'gessof_practical_eval_status',
+    STORAGE_KEY: 'academy_practical_eval_status',
 
     init() {
         console.log('🛠️ Inicializando Módulo de Evaluación Práctica...');

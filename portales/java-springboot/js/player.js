@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Video Player
+ * Academia TI - Video Player
  * Módulo para manejar la reproducción de videos y visualización de resúmenes
  * 
  * Este módulo se encarga de:
@@ -93,9 +93,9 @@ const VideoPlayer = {
             videoContainer.style.display = 'block';
             this.videoFrame.src = CONFIG.YOUTUBE.EMBED_URL.replace('{VIDEO_ID}', video.idVideo);
         } else {
-            // Video de Google Drive
+            // Video público de YouTube asociado a la lección del curso
             videoContainer.style.display = 'block';
-            this.videoFrame.src = CONFIG.DRIVE.VIDEO_EMBED_URL.replace('{FILE_ID}', video.idVideo);
+            this.videoFrame.src = YouTubeVideos.embedUrl('springboot', video.idVideo);
         }
     },
 

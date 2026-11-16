@@ -1,15 +1,15 @@
-.gessof-completion { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; padding: 1rem 1.25rem; margin: 1.25rem 0; border: 1px solid var(--border, #cbd5e1); border-radius: var(--radius-md, 12px); background: var(--bg-card, #fff); color: var(--text-primary, #0f172a); }
-.gessof-completion-copy { flex: 1 1 230px; min-width: 0; }
-.gessof-completion-copy strong { display: block; color: inherit; font-size: 1rem; }
-.gessof-completion-copy p { margin: .2rem 0 0; color: var(--text-secondary, #475569); font-size: .85rem; line-height: 1.5; }
-.gessof-completion button { padding: .65rem 1rem; border: 1px solid var(--primary-dark, #0077a8); border-radius: 9px; background: var(--primary-dark, #0077a8); color: #fff; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
-.gessof-completion[data-course="powerbi"] button:not(:disabled) { color: #0f172a; }
-.gessof-completion[data-course="n8n"] { max-width: 1248px; margin: 1.25rem auto; background: #fff; color: #0f172a; }
-body.dark .gessof-completion[data-course="n8n"] { background: #1e293b; color: #f8fafc; --text-secondary: #cbd5e1; --border: #475569; --bg-elevated: #334155; }
-@media (max-width: 1280px) { .gessof-completion[data-course="n8n"] { margin-left: 1rem; margin-right: 1rem; } }
-.gessof-completion button:disabled { background: var(--bg-elevated, #f1f5f9); color: var(--text-secondary, #475569); border-color: var(--border, #cbd5e1); cursor: default; }
-.gessof-completion button:focus-visible { outline: 3px solid var(--primary, #0099d8); outline-offset: 3px; }
-.gessof-completion .gessof-completion-reset { background: transparent; color: var(--text-primary, #0f172a); border-color: var(--border, #cbd5e1); }
-.gessof-completion .gessof-completion-status { flex-basis: 100%; margin: 0; color: var(--text-secondary, #475569); font-size: .85rem; }
-.gessof-completion [hidden], [data-gessof-completion-original] { display: none !important; }
-@media (max-width: 600px) { .gessof-completion { padding: 1rem; } .gessof-completion button { width: 100%; } }
+.academy-completion { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; padding: 1rem 1.25rem; margin: 1.25rem 0; border: 1px solid var(--border, #cbd5e1); border-radius: var(--radius-md, 12px); background: var(--bg-card, #fff); color: var(--text-primary, #0f172a); }
+.academy-completion-copy { flex: 1 1 230px; min-width: 0; }
+.academy-completion-copy strong { display: block; color: inherit; font-size: 1rem; }
+.academy-completion-copy p { margin: .2rem 0 0; color: var(--text-secondary, #475569); font-size: .85rem; line-height: 1.5; }
+.academy-completion button { padding: .65rem 1rem; border: 1px solid var(--primary-dark, #0077a8); border-radius: 9px; background: var(--primary-dark, #0077a8); color: #fff; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.academy-completion[data-course="powerbi"] button:not(:disabled) { color: #0f172a; }
+.academy-completion[data-course="n8n"] { max-width: 1248px; margin: 1.25rem auto; background: #fff; color: #0f172a; }
+body.dark .academy-completion[data-course="n8n"] { background: #1e293b; color: #f8fafc; --text-secondary: #cbd5e1; --border: #475569; --bg-elevated: #334155; }
+@media (max-width: 1280px) { .academy-completion[data-course="n8n"] { margin-left: 1rem; margin-right: 1rem; } }
+.academy-completion button:disabled { background: var(--bg-elevated, #f1f5f9); color: var(--text-secondary, #475569); border-color: var(--border, #cbd5e1); cursor: default; }
+.academy-completion button:focus-visible { outline: 3px solid var(--primary, #0099d8); outline-offset: 3px; }
+.academy-completion .academy-completion-reset { background: transparent; color: var(--text-primary, #0f172a); border-color: var(--border, #cbd5e1); }
+.academy-completion .academy-completion-status { flex-basis: 100%; margin: 0; color: var(--text-secondary, #475569); font-size: .85rem; }
+.academy-completion [hidden], [data-academy-completion-original] { display: none !important; }
+@media (max-width: 600px) { .academy-completion { padding: 1rem; } .academy-completion button { width: 100%; } }

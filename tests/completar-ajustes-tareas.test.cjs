@@ -14,10 +14,6 @@ before(async () => {
         const relative = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).replace(/^\/+/, '') || 'index.html';
         const filename = path.resolve(root, relative);
         if (!filename.startsWith(root + path.sep) || relative.startsWith('.')) return res.writeHead(403).end();
-        if (relative.endsWith('js/supabase-config.js')) {
-            res.writeHead(200, { 'Content-Type': 'application/javascript' });
-            return res.end('export async function getSupabase() { throw new Error("Supabase bloqueado en pruebas"); }');
-        }
         try {
             const data = fs.readFileSync(filename);
             const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
@@ -54,17 +50,17 @@ async function pageFor(t, url = '/index.html') {
 const courses = [
     ['java_basico', '/portales/java-basico/index.html'], ['springboot', '/portales/java-springboot/index.html'],
     ['apigee', '/portales/apigee/index.html'], ['angular', '/Portal Angular/index.html'], ['github', '/portales/Github/index.html'],
-    ['powerbi', '/portales/power-bi-portal-gessof/powerbi_academy_con_sync200000000.html'], ['powerapps', '/PowerApps/index.html'],
+    ['powerbi', '/portales/power-bi/powerbi_academy_con_sync200000000.html'], ['powerapps', '/PowerApps/index.html'],
     ['powerautomate', '/Portal Power Automate/index.html'], ['n8n', '/portales/N8N/dist/index.html']
 ];
 async function openCourse(page, id) {
     if (id === 'powerbi') await page.locator('.main-nav-tab[onclick*="section-cursos"]').click();
     else await page.getByRole('button', { name: 'Curso', exact: true }).click();
     if (id === 'apigee') await page.locator('.etapa-card--videos').click();
-    await page.locator('.gessof-completion:visible').waitFor();
+    await page.locator('.academy-completion:visible').waitFor();
 }
 function unmarkFirst() {
-    const lesson = GessofCourseProgress.getLessons()[0];
+    const lesson = PortalCourseProgress.getLessons()[0];
     const control = lesson.element.querySelector('.video-checkbox, .pa-video-thumb, button[title="Desmarcar como vista"]');
     if (!control) throw new Error('Falta el control individual');
     control.click();
@@ -73,40 +69,40 @@ function unmarkFirst() {
 for (const [id, url] of courses) {
     test(`${id}: completar todo, cancelar, persistir y desmarcar individualmente`, async t => {
         const { page, dialogs, errors } = await pageFor(t, url);
-        await page.waitForFunction(() => !!window.GessofCourseProgress);
-        assert.equal(await page.locator('.gessof-completion:visible').count(), 0, 'El control pertenece a Curso, no a Inicio');
+        await page.waitForFunction(() => !!window.PortalCourseProgress);
+        assert.equal(await page.locator('.academy-completion:visible').count(), 0, 'El control pertenece a Curso, no a Inicio');
         await openCourse(page, id);
         const button = page.locator('[data-complete-course]');
         await button.waitFor({ state: 'visible' });
         assert.equal(await button.isEnabled(), true);
-        assert.match(await page.locator('.gessof-completion').evaluate(node => node.previousElementSibling.textContent), /Contenido del Curso|Programa de Estudios|Videos del Curso/);
-        for (const original of await page.locator('[data-gessof-completion-original]').all()) {
+        assert.match(await page.locator('.academy-completion').evaluate(node => node.previousElementSibling.textContent), /Contenido del Curso|Programa de Estudios|Videos del Curso/);
+        for (const original of await page.locator('[data-academy-completion-original]').all()) {
             assert.equal(await original.isVisible(), false, 'No debe verse el control global anterior');
         }
         assert.equal(await page.getByRole('button', { name: /Marcar todo|Marcar curso completo/i }).count(), 0);
         if (id === 'powerautomate') assert.equal(await page.locator('.course-watched-container').isVisible(), false);
         assert.equal(await button.count(), 1);
         await button.click();
-        await page.waitForFunction(() => GessofCourseProgress.getLessons().length > 0);
-        assert.equal(await page.evaluate(() => GessofCourseProgress.getLessons().filter(lesson => lesson.completed).length), 0);
+        await page.waitForFunction(() => PortalCourseProgress.getLessons().length > 0);
+        assert.equal(await page.evaluate(() => PortalCourseProgress.getLessons().filter(lesson => lesson.completed).length), 0);
         dialogs.accept = true;
         await button.click();
-        await page.waitForFunction(() => GessofCourseProgress.getLessons().every(lesson => lesson.completed));
+        await page.waitForFunction(() => PortalCourseProgress.getLessons().every(lesson => lesson.completed));
         await page.waitForFunction(() => document.querySelector('[data-complete-course]').textContent === 'Curso completado');
         assert.equal(await button.textContent(), 'Curso completado');
         if (id !== 'n8n') await page.waitForFunction(() => document.getElementById('progressText').textContent === '100%');
-        await page.waitForFunction(() => [...document.querySelectorAll('.gessof-section-progress')].every(indicator => indicator.classList.contains('is-complete')));
+        await page.waitForFunction(() => [...document.querySelectorAll('.academy-section-progress')].every(indicator => indicator.classList.contains('is-complete')));
         await page.reload();
         await openCourse(page, id);
         assert.equal(await button.isDisabled(), true);
         await page.evaluate(unmarkFirst);
         await page.waitForFunction(() => !document.querySelector('[data-complete-course]').disabled);
         assert.equal(await button.textContent(), 'Completar todo');
-        assert.equal(await page.evaluate(() => GessofCourseProgress.getLessons()[0].completed), false);
+        assert.equal(await page.evaluate(() => PortalCourseProgress.getLessons()[0].completed), false);
         await page.setViewportSize({ width: 390, height: 844 });
-        const box = await page.locator('.gessof-completion').boundingBox();
+        const box = await page.locator('.academy-completion').boundingBox();
         assert.ok(box.width <= 390 && box.x >= 0 && box.x + box.width <= 391, JSON.stringify(box));
-        await page.locator('.gessof-completion').screenshot({ path: path.join(output, `completar-${id}.png`) });
+        await page.locator('.academy-completion').screenshot({ path: path.join(output, `completar-${id}.png`) });
         assert.deepEqual(errors, []);
     });
 }
@@ -118,7 +114,7 @@ test('Completar rechaza progreso ilegible y fallos de escritura sin marcar tarje
     await page.evaluate(() => localStorage.setItem('java_basico_videos_vistos', '{invalido'));
     await page.locator('[data-complete-course]').click();
     assert.equal(await page.evaluate(() => localStorage.getItem('java_basico_videos_vistos')), '{invalido');
-    assert.match(await page.locator('.gessof-completion-status').textContent(), /No se pudo completar/);
+    assert.match(await page.locator('.academy-completion-status').textContent(), /No se pudo completar/);
     assert.equal(await page.locator('.video-card.watched').count(), 0);
     await page.evaluate(() => {
         localStorage.setItem('java_basico_videos_vistos', '[]');
@@ -135,14 +131,14 @@ test('Angular y Power Automate conservan desmarcar todo y Java conserva favorito
     dialogs.accept = true;
     await openCourse(page, 'angular');
     await page.locator('[data-complete-course]').click();
-    await page.locator('.gessof-completion-reset:visible').click();
-    await page.waitForFunction(() => GessofCourseProgress.getLessons().every(lesson => !lesson.completed));
+    await page.locator('.academy-completion-reset:visible').click();
+    await page.waitForFunction(() => PortalCourseProgress.getLessons().every(lesson => !lesson.completed));
     assert.equal(await page.locator('[data-complete-course]').isEnabled(), true);
     await page.goto(origin + courses[7][1]);
     await openCourse(page, 'powerautomate');
     await page.locator('[data-complete-course]').click();
-    await page.locator('.gessof-completion-reset:visible').click();
-    await page.waitForFunction(() => GessofCourseProgress.getLessons().every(lesson => !lesson.completed));
+    await page.locator('.academy-completion-reset:visible').click();
+    await page.waitForFunction(() => PortalCourseProgress.getLessons().every(lesson => !lesson.completed));
     assert.equal(await page.locator('[data-complete-course]').isEnabled(), true);
     await page.goto(origin + courses[0][1]);
     await openCourse(page, 'java_basico');
@@ -209,9 +205,9 @@ async function prepareTasks(page) {
             { id: 4, title: 'Validar el modo claro y oscuro', priority: 'low', status: 'completed', completed: true, assignedTo: 'Ana', due: '' }
         ];
         window.__taskWrites = [];
-        window.sbUpdateTaskStatus = async (...args) => __taskWrites.push(args);
-        window.sbSaveProject = async () => {};
-        window.sbDeleteTask = async id => { window.__deletedTask = id; };
+        window.storeUpdateTaskStatus = async (...args) => __taskWrites.push(args);
+        window.storeSaveProject = async () => {};
+        window.storeDeleteTask = async id => { window.__deletedTask = id; };
         showSection('tasks');
         renderAllTasks();
     });

@@ -6,42 +6,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Fix: evita que Google Drive bloquee los iframes cuando se sirve desde localhost -->
     <meta name="referrer" content="no-referrer">
-    <title>Portal Gessof</title>
+    <title>Academia TI</title>
     <!-- Favicon SVG inline ”” evita 404 en consola -->
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F3E2;</text></svg>">
 
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Supabase SDK & Config -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Almacén local (localStorage): sin base de datos ni servicios externos -->
     <script type="module">
-        import {
-            loginWithSupabase, logoutFromSupabase, getCurrentSession,
-            getProjects, saveProject, deleteProject,
-            getTasks, saveTask, updateTaskStatus, deleteTask,
-            getTeamMembers, saveTeamMember, deleteTeamMember, createTeamMember,
-            updateProfileAndAuth, uploadAvatar, getAllProgressForAdmin, saveCourseProgress
-        } from './js/supabase-client.js';
+        import * as store from './js/local-store.js';
 
-        window.sbLogin = loginWithSupabase;
-        window.sbLogout = logoutFromSupabase;
-        window.sbSession = getCurrentSession;
-        window.sbGetProjects = getProjects;
-        window.sbSaveProject = saveProject;
-        window.sbDeleteProject = deleteProject;
-        window.sbGetTasks = getTasks;
-        window.sbSaveTask = saveTask;
-        window.sbUpdateTaskStatus = updateTaskStatus;
-        window.sbDeleteTask = deleteTask;
-        window.sbGetTeamMembers = getTeamMembers;
-        window.sbSaveTeamMember = saveTeamMember;
-        window.sbDeleteTeamMember = deleteTeamMember;
-        window.sbCreateTeamMember = createTeamMember;
-        window.sbUpdateProfileAndAuth = updateProfileAndAuth;
-        window.sbUploadAvatar = uploadAvatar;
-        window.sbGetAllProgressForAdmin = getAllProgressForAdmin;
-        window.sbSaveCourseProgress = saveCourseProgress;
+        window.storeLogin = store.login;
+        window.storeLogout = store.logout;
+        window.storeSession = store.getCurrentSession;
+        window.storeGetProjects = store.getProjects;
+        window.storeSaveProject = store.saveProject;
+        window.storeDeleteProject = store.deleteProject;
+        window.storeGetTasks = store.getTasks;
+        window.storeSaveTask = store.saveTask;
+        window.storeUpdateTaskStatus = store.updateTaskStatus;
+        window.storeDeleteTask = store.deleteTask;
+        window.storeGetTeamMembers = store.getTeamMembers;
+        window.storeSaveTeamMember = store.saveTeamMember;
+        window.storeDeleteTeamMember = store.deleteTeamMember;
+        window.storeCreateTeamMember = store.createTeamMember;
+        window.storeUpdateProfileAndAuth = store.updateProfileAndAuth;
+        window.storeUploadAvatar = store.uploadAvatar;
+        window.storeGetAllProgressForAdmin = store.getAllProgressForAdmin;
+        window.storeSaveCourseProgress = store.saveCourseProgress;
+        const firstRunHint = document.getElementById('loginFirstRunHint');
+        if (firstRunHint && store.isFirstRun()) firstRunHint.style.display = 'block';
     </script>
     <!-- FontAwesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
@@ -76,7 +71,7 @@
         <div class="login-container">
             <div class="login-card">
                 <div class="login-logo">
-                    <img src="assets/images/GESSOF_logo_transparente.png" alt="GESSOF"
+                    <img src="assets/images/logo-academia.svg" alt="Academia TI"
                         style="max-width:220px; height:auto;">
 
 
@@ -116,7 +111,10 @@
                     </button>
                     <div style="text-align:center; margin-top:10px;">
                         <p style="color:var(--text-secondary); font-size:11px;">
-                            <i class="fas fa-shield-alt"></i> Autenticación segura vía Supabase
+                            <i class="fas fa-shield-alt"></i> Datos guardados de forma local en este navegador
+                        </p>
+                        <p id="loginFirstRunHint" style="display:none; color:var(--text-secondary); font-size:11px; margin-top:4px;">
+                            <i class="fas fa-user-shield"></i> Primer ingreso: la cuenta que ingreses quedará como administradora.
                         </p>
                     </div>
                 </form>
@@ -131,7 +129,7 @@
     <aside class="sidebar" id="sidebar">
 
         <div class="sidebar-brand">
-            <img src="assets/images/GESSOF_logo_transparente.png" alt="GESSOF Adapter"
+            <img src="assets/images/logo-academia.svg" alt="Academia TI"
                 style="height: 48px; width: auto; object-fit: contain;">
         </div>
 
@@ -418,7 +416,7 @@
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <div>
                         <h2 style="font-weight: 700; margin-bottom: 0.25rem;">Gestión de Proyectos</h2>
-                        <p style="color: var(--text-muted); margin: 0;">Administra todos los proyectos de GESSOF</p>
+                        <p style="color: var(--text-muted); margin: 0;">Administra todos los proyectos del equipo</p>
                     </div>
                     <button class="btn-primary-custom restricted-create" onclick="openNewProjectModal()">
                         <i class="fas fa-plus me-2"></i>Nuevo Proyecto
@@ -491,7 +489,7 @@
                 <div class="team-header mb-4">
                     <div>
                         <h2 style="font-weight: 700; margin-bottom: 0.25rem;">Nuestro Equipo</h2>
-                        <p style="color: var(--text-muted); margin: 0;">Conoce a los profesionales de GESSOF · <span id="teamCount">0 integrantes</span></p>
+                        <p style="color: var(--text-muted); margin: 0;">Conoce a los profesionales del equipo · <span id="teamCount">0 integrantes</span></p>
                     </div>
                     <label class="team-search">
                         <i class="fas fa-search" aria-hidden="true"></i>
@@ -864,7 +862,7 @@
                         <div class="card h-100" style="cursor: pointer; transition: transform 0.2s;"
                             onmouseenter="this.style.transform='translateY(-4px)'"
                             onmouseleave="this.style.transform='translateY(0)'"
-                            onclick="viewCourse('portales/power-bi-portal-gessof/powerbi_academy_con_sync200000000.html', 'Power BI')">
+                            onclick="viewCourse('portales/power-bi/powerbi_academy_con_sync200000000.html', 'Power BI')">
                             <div class="card-body py-4 px-4">
                                 <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem;">
                                     <div style="width:56px; height:56px; background:rgba(242,200,17,0.15); border-radius:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
@@ -1052,7 +1050,7 @@
                         </div>
                         <div class="portal-video-body">
                             <div class="portal-video-player">
-                                <iframe id="globalVideoFrame" src=""
+                                <iframe id="globalVideoFrame" src="" referrerpolicy="strict-origin-when-cross-origin"
                                     title="Video del curso"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                     allowfullscreen></iframe>
@@ -1110,7 +1108,7 @@
                             <div class="card-body text-center py-4">
                                 <i class="fas fa-calendar-alt fa-3x mb-3" style="color: #3f51b5;"></i>
                                 <h5 style="font-weight: 600;">Calendar</h5>
-                                <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">Agenda GESSOF</p>
+                                <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">Agenda del equipo</p>
                             </div>
                         </a>
                     </div>
@@ -1233,7 +1231,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Stack de Herramientas (Skills separados por coma)</label>
-                                    <input type="text" class="form-input" placeholder="Ej: React, Python, Supabase"
+                                    <input type="text" class="form-input" placeholder="Ej: React, Python, SQL"
                                         id="settingSkills">
                                 </div>
                                 <div class="form-group restricted-admin-only">
@@ -1817,8 +1815,8 @@
             // Login form
             document.getElementById('loginForm').addEventListener('submit', handleLogin);
 
-            // Cargar sesión de Supabase
-            checkSupabaseSession();
+            // Cargar sesión de almacén local
+            checkStoredSession();
 
             // Navigation
             document.querySelectorAll('.nav-item').forEach(item => {
@@ -1826,7 +1824,7 @@
                     e.preventDefault();
                     const section = this.dataset.section;
                     // Rol viewer: solo puede navegar a capacitación
-                    const role = localStorage.getItem('gessof_current_role') || 'dev';
+                    const role = localStorage.getItem('academy_current_role') || 'dev';
                     if (role === 'viewer' && section !== 'training' && section !== 'tasks') return;
                     showSection(section);
                 });
@@ -1871,9 +1869,9 @@
             changeTheme(savedTheme === 'light' ? 'light' : 'dark');
 
             // Restaurar configuración de ajustes persistida
-            const savedName = localStorage.getItem('gessof_setting_name');
-            const savedEmail = localStorage.getItem('gessof_setting_email');
-            const savedSidebar = localStorage.getItem('gessof_setting_sidebar');
+            const savedName = localStorage.getItem('academy_setting_name');
+            const savedEmail = localStorage.getItem('academy_setting_email');
+            const savedSidebar = localStorage.getItem('academy_setting_sidebar');
             if (savedName) { const el = document.getElementById('settingName'); if (el) el.value = savedName; }
             if (savedEmail) { const el = document.getElementById('settingEmail'); if (el) el.value = savedEmail; }
             if (savedSidebar === 'collapsed') {
@@ -1907,10 +1905,10 @@
         async function logout() {
             if (confirm('¿Deseas cerrar sesión?')) {
                 try {
-                    if (window.sbLogout) await window.sbLogout();
+                    if (window.storeLogout) await window.storeLogout();
                 } catch (e) { console.error('Error al cerrar sesión', e); }
-                localStorage.removeItem('gessof_current_user_id');
-                localStorage.removeItem('gessof_current_role');
+                localStorage.removeItem('academy_current_user_id');
+                localStorage.removeItem('academy_current_role');
                 location.reload();
             }
         }
@@ -1951,9 +1949,9 @@
                 refreshCourseProgress();
             }
 
-            // Refrescar progreso del equipo desde Supabase al entrar a la sección Equipo
-            if (sectionId === 'team' && window.sbGetAllProgressForAdmin) {
-                window.sbGetAllProgressForAdmin().then(data => {
+            // Refrescar progreso del equipo desde almacén local al entrar a la sección Equipo
+            if (sectionId === 'team' && window.storeGetAllProgressForAdmin) {
+                window.storeGetAllProgressForAdmin().then(data => {
                     globalProgress = data || [];
                     renderTeamGrid();
                 }).catch(() => { });
@@ -2341,8 +2339,8 @@
                 const projectId = tasks[index].project;
                 tasks.splice(index, 1);
 
-                if (window.sbDeleteTask) {
-                    try { await window.sbDeleteTask(targetId); } catch (e) { console.error('SB Error', e); }
+                if (window.storeDeleteTask) {
+                    try { await window.storeDeleteTask(targetId); } catch (e) { console.error('Error de almacenamiento', e); }
                 }
 
                 await updateProjectProgress(projectId);
@@ -2354,7 +2352,7 @@
         }
 
         function renderAllTasks() {
-            window.GessofTasks.render({ tasks, team, projects, currentUser, formatDate,
+            window.PortalTasks.render({ tasks, team, projects, currentUser, formatDate,
                 onCycle: cycleTaskStatus, onDelete: deleteTask });
         }
 
@@ -2374,8 +2372,8 @@
                 task.status = newStatus;
                 task.completed = (newStatus === 'completed'); // Sync boolean
 
-                if (window.sbUpdateTaskStatus) {
-                    try { await window.sbUpdateTaskStatus(task.id, newStatus, task.completed); } catch (e) { console.error('SB Error', e); }
+                if (window.storeUpdateTaskStatus) {
+                    try { await window.storeUpdateTaskStatus(task.id, newStatus, task.completed); } catch (e) { console.error('Error de almacenamiento', e); }
                 }
 
                 await updateProjectProgress(task.project);
@@ -2478,7 +2476,7 @@
             // Get selected members
             const selectedMembers = Array.from(document.querySelectorAll('#newProjectTeamSelect input:checked')).map(cb => cb.value);
 
-            let sbResult = null;
+            let storeResult = null;
             if (editingProjectId) {
                 // UPDATE EXISTING
                 const index = projects.findIndex(p => p.id === editingProjectId);
@@ -2494,8 +2492,8 @@
                         teamMembers: selectedMembers
                     };
 
-                    if (window.sbSaveProject) {
-                        try { sbResult = await window.sbSaveProject(projects[index]); } catch (e) { console.error('SB Error', e); }
+                    if (window.storeSaveProject) {
+                        try { storeResult = await window.storeSaveProject(projects[index]); } catch (e) { console.error('Error de almacenamiento', e); }
                     }
 
                     showToast('Proyecto actualizado correctamente', 'success');
@@ -2515,14 +2513,14 @@
                     teamMembers: selectedMembers
                 };
 
-                if (window.sbSaveProject) {
+                if (window.storeSaveProject) {
                     try {
                         console.log("Intentando grabar proyecto en BD", newProject);
-                        sbResult = await window.sbSaveProject(newProject);
-                        console.log("Resultado Supabase Proyecto", sbResult);
+                        storeResult = await window.storeSaveProject(newProject);
+                        console.log("Resultado almacén local Proyecto", storeResult);
 
-                        if (sbResult) {
-                            newProject = { ...newProject, ...sbResult };
+                        if (storeResult) {
+                            newProject = { ...newProject, ...storeResult };
                         }
                     } catch (e) {
                         console.error('SB Error Proyecto:', e);
@@ -2535,7 +2533,7 @@
 
             // saveData(); <-- REMOVIDO PARA FORZAR TRUE SYNC
             closeModal('newProjectModal');
-            loadDataFromSupabase(); // Forzar recarga completa desde BD remota para UI
+            loadDataFromStore(); // Forzar recarga completa desde almacén local para UI
         }
 
 
@@ -2563,12 +2561,12 @@
                 completed: isCompleted
             };
 
-            if (window.sbSaveTask) {
+            if (window.storeSaveTask) {
                 try {
-                    const dbResult = await window.sbSaveTask(newTask);
+                    const dbResult = await window.storeSaveTask(newTask);
                     newTask.id = dbResult.id;
                     newTask.created_at = dbResult.created_at;
-                } catch (e) { console.error("SB save error", e); newTask.id = Date.now(); }
+                } catch (e) { console.error("Error guardando tarea", e); newTask.id = Date.now(); }
             } else {
                 newTask.id = Date.now();
             }
@@ -2582,7 +2580,7 @@
             closeModal('newTaskModal');
             showToast('Tarea creada', 'success');
             document.getElementById('newTaskForm').reset();
-            loadDataFromSupabase(); // Refrescar UI desde BD
+            loadDataFromStore(); // Refrescar UI desde el almacén local
         }
 
         async function updateProjectProgress(projectId) {
@@ -2600,8 +2598,8 @@
                     project.progress = Math.round((completedCount / projectTasks.length) * 100);
                 }
 
-                if (window.sbSaveProject) {
-                    try { await window.sbSaveProject(project); } catch (e) { console.error('SB Error', e); }
+                if (window.storeSaveProject) {
+                    try { await window.storeSaveProject(project); } catch (e) { console.error('Error de almacenamiento', e); }
                 }
 
                 // Save changes to project locally
@@ -2628,14 +2626,14 @@
             btn.disabled = true;
 
             try {
-                const avatarState = window.GessofAdmin.avatarState('member');
+                const avatarState = window.PortalAdmin.avatarState('member');
                 let avatarUrl = photoUrlInput.trim() || null;
-                if (avatarUrl && !window.GessofAdmin.validPhotoUrl(avatarUrl)) throw new Error('La URL de la foto debe comenzar por https:// o http://.');
+                if (avatarUrl && !window.PortalAdmin.validPhotoUrl(avatarUrl)) throw new Error('La URL de la foto debe comenzar por https:// o http://.');
 
                 // Si hay archivo, intentar subirlo (si storage está listo)
-                if (currentUser.systemRole === 'admin' && photoInput.files && photoInput.files[0] && window.sbUploadAvatar) {
+                if (currentUser.systemRole === 'admin' && photoInput.files && photoInput.files[0] && window.storeUploadAvatar) {
                     try {
-                        avatarUrl = await window.sbUploadAvatar(photoInput.files[0], editingMemberId || Date.now());
+                        avatarUrl = await window.storeUploadAvatar(photoInput.files[0], editingMemberId || Date.now());
                     } catch (e) {
                         console.error("Storage error", e);
                         showToast('Error subiendo foto, se usará URL manual o anterior', 'warning');
@@ -2658,13 +2656,13 @@
                             avatar: currentUser.systemRole === 'admin' ? (avatarState.removed ? null : (avatarUrl || team[index].avatar)) : team[index].avatar
                         };
 
-                        if (window.sbSaveTeamMember) {
-                            await window.sbSaveTeamMember(updatedMember);
+                        if (window.storeSaveTeamMember) {
+                            await window.storeSaveTeamMember(updatedMember);
                         }
                         team[index] = updatedMember;
                         if (String(currentUser.id) === String(updatedMember.id)) {
                             currentUser.avatar = updatedMember.avatar;
-                            window.GessofAdmin.resetAvatar('settings', currentUser.avatar, currentUser.name);
+                            window.PortalAdmin.resetAvatar('settings', currentUser.avatar, currentUser.name);
                             updateUserUI();
                         }
 
@@ -2687,12 +2685,12 @@
                         avatar: avatarUrl
                     };
 
-                    if (window.sbCreateTeamMember) {
+                    if (window.storeCreateTeamMember) {
                         try {
-                            await window.sbCreateTeamMember(newMember);
+                            await window.storeCreateTeamMember(newMember);
                         } catch (e) {
-                            console.error('SB Error creando miembro', e);
-                            showToast('Error al guardar en Supabase', 'error');
+                            console.error('Error creando integrante', e);
+                            showToast(e.message || 'Error al guardar el integrante', 'error');
                         }
                     }
 
@@ -2755,17 +2753,17 @@
                 }
             });
 
-            // 3. Persistir proyectos modificados en Supabase
-            if (window.sbSaveProject) {
+            // 3. Persistir proyectos modificados en almacén local
+            if (window.storeSaveProject) {
                 for (const p of changedProjects) {
-                    try { await window.sbSaveProject(p); } catch (e) { console.error('cascadeNameChange - sbSaveProject error:', e); }
+                    try { await window.storeSaveProject(p); } catch (e) { console.error('cascadeNameChange - sbSaveProject error:', e); }
                 }
             }
 
-            // 4. Persistir tareas modificadas en Supabase
-            if (window.sbSaveTask) {
+            // 4. Persistir tareas modificadas en almacén local
+            if (window.storeSaveTask) {
                 for (const t of changedTasks) {
-                    try { await window.sbSaveTask(t); } catch (e) { console.error('cascadeNameChange - sbSaveTask error:', e); }
+                    try { await window.storeSaveTask(t); } catch (e) { console.error('cascadeNameChange - sbSaveTask error:', e); }
                 }
             }
 
@@ -2805,7 +2803,7 @@
             const saveBtn = document.querySelector('#newMemberModal .btn-primary-custom');
             if (saveBtn) saveBtn.textContent = 'Guardar Cambios';
 
-            window.GessofAdmin.resetAvatar('member', member.avatar, member.name);
+            window.PortalAdmin.resetAvatar('member', member.avatar, member.name);
             // Open modal
             openModal('newMemberModal');
         }
@@ -2831,8 +2829,8 @@
 
                     team.splice(index, 1);
 
-                    if (window.sbDeleteTeamMember) {
-                        try { await window.sbDeleteTeamMember(id); } catch (e) { console.error('SB Error', e); }
+                    if (window.storeDeleteTeamMember) {
+                        try { await window.storeDeleteTeamMember(id); } catch (e) { console.error('Error de almacenamiento', e); }
                     }
 
                     saveData();
@@ -2860,11 +2858,11 @@
         }
 
         function generateReport() {
-            window.GessofAdmin.generateReport({ projects, tasks });
+            window.PortalAdmin.generateReport({ projects, tasks });
         }
 
         function printReport() {
-            window.GessofAdmin.printReport();
+            window.PortalAdmin.printReport();
         }
 
         // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -2892,7 +2890,7 @@
                 document.getElementById('newMemberForm')?.reset();
                 document.querySelector('#newMemberModal h3').textContent = 'Agregar Miembro';
                 document.querySelector('#newMemberModal .btn-primary-custom').textContent = 'Agregar Miembro';
-                window.GessofAdmin.resetAvatar('member', null, 'Nuevo miembro');
+                window.PortalAdmin.resetAvatar('member', null, 'Nuevo miembro');
             }
         }
 
@@ -2937,8 +2935,8 @@
                     return;
                 }
 
-                // Verificar que el cliente Supabase esté disponible
-                if (!window.sbUpdateProfileAndAuth) {
+                // Verificar que el cliente almacén local esté disponible
+                if (!window.storeUpdateProfileAndAuth) {
                     showToast('Error de conexión con el servidor. Recarga la página e intenta de nuevo.', 'error');
                     return;
                 }
@@ -2954,7 +2952,7 @@
 
                 // Actualizar Sidebar local
                 if (sidebar) {
-                    localStorage.setItem('gessof_setting_sidebar', sidebar);
+                    localStorage.setItem('academy_setting_sidebar', sidebar);
                     const sidebarEl = document.getElementById('sidebar');
                     if (sidebar === 'collapsed' && sidebarEl) {
                         sidebarEl.classList.add('collapsed');
@@ -2972,11 +2970,11 @@
                 const dbUpdates = { id: currentUser.id };
                 if (name) dbUpdates.name = name;
 
-                const avatarState = window.GessofAdmin.avatarState('settings');
+                const avatarState = window.PortalAdmin.avatarState('settings');
                 if (currentUser.systemRole === 'admin' && avatarState.removed) dbUpdates.avatar = null;
-                if (currentUser.systemRole === 'admin' && avatarFile && window.sbUploadAvatar) {
+                if (currentUser.systemRole === 'admin' && avatarFile && window.storeUploadAvatar) {
                     try {
-                        const newAvatarUrl = await window.sbUploadAvatar(avatarFile, currentUser.id);
+                        const newAvatarUrl = await window.storeUploadAvatar(avatarFile, currentUser.id);
                         dbUpdates.avatar = newAvatarUrl;
                     } catch (storageError) {
                         console.error('Error subiendo avatar (Storage):', storageError);
@@ -2987,8 +2985,8 @@
                 const skillsArray = skillsStr ? skillsStr.split(',').map(s => s.trim()).filter(s => s) : [];
                 dbUpdates.skills = skillsArray;
 
-                // Llamar a Supabase para actualizar DB y/o Auth
-                const result = await window.sbUpdateProfileAndAuth(dbUpdates, newPassword || null);
+                // Llamar a almacén local para actualizar DB y/o Auth
+                const result = await window.storeUpdateProfileAndAuth(dbUpdates, newPassword || null);
 
                 // Actualizar currentUser global con la respuesta de DB si existe
                 if (result && typeof result === 'object') {
@@ -2999,7 +2997,7 @@
                     currentUser.systemRole = result.system_role || currentUser.systemRole;
                 }
 
-                window.GessofAdmin.resetAvatar('settings', currentUser.avatar, currentUser.name);
+                window.PortalAdmin.resetAvatar('settings', currentUser.avatar, currentUser.name);
                 // Refrescar UI Global
                 updateUserUI();
 
@@ -3056,8 +3054,8 @@
             tasks = tasks.filter(t => t.project !== id);
             const deletedTasksCount = initialTaskCount - tasks.length;
 
-            if (window.sbDeleteProject) {
-                try { await window.sbDeleteProject(id); } catch (e) { console.error('SB Error', e); }
+            if (window.storeDeleteProject) {
+                try { await window.storeDeleteProject(id); } catch (e) { console.error('Error de almacenamiento', e); }
             }
 
             saveData();
@@ -3185,16 +3183,16 @@
             const newLog = {
                 id: 'log-' + new Date().getTime(),
                 message: message,
-                author: currentUser.name || 'Admin GESSOF',
+                author: currentUser.name || 'Administrador',
                 date: new Date().toISOString()
             };
 
             projects[projectIndex].logs.push(newLog);
 
-            // Intentar guardarlo en Supabase
-            if (window.sbSaveProject) {
+            // Intentar guardarlo en almacén local
+            if (window.storeSaveProject) {
                 try {
-                    await window.sbSaveProject(projects[projectIndex]);
+                    await window.storeSaveProject(projects[projectIndex]);
                 } catch (e) {
                     console.error('SB Error guardando bitácora', e);
                 }
@@ -3466,7 +3464,7 @@
             {
                 name: 'Power BI',
                 courseId: 'powerbi',
-                url: 'portales/power-bi-portal-gessof/powerbi_academy_con_sync200000000.html',
+                url: 'portales/power-bi/powerbi_academy_con_sync200000000.html',
                 storageKey: 'powerbi_progress_v3',
                 totalVideos: 63,
                 totalStorageKey: 'powerbi_total_videos',
@@ -3552,11 +3550,11 @@
                     count.textContent = `${watchedCount} de ${total} videos vistos`;
                 }
 
-                // Sincronizar el progreso local hacia Supabase para reporte global si estamos logueados
-                if (typeof currentUser !== 'undefined' && currentUser && currentUser.id && window.sbSaveCourseProgress) {
+                // Sincronizar el progreso local hacia almacén local para reporte global si estamos logueados
+                if (typeof currentUser !== 'undefined' && currentUser && currentUser.id && window.storeSaveCourseProgress) {
                     if (watchedCount > 0) {
                         try {
-                            window.sbSaveCourseProgress(currentUser.id, course.courseId, watched, total).catch(e => {
+                            window.storeSaveCourseProgress(currentUser.id, course.courseId, watched, total).catch(e => {
                                 console.error('Error silencioso guardando progreso curso', e);
                             });
                         } catch (err) {
@@ -3565,31 +3563,31 @@
                     }
                 }
             });
-            window.GessofLearning?.refresh();
+            window.PortalLearning?.refresh();
         }
 
         // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
         // AUTHENTICATION & PERMISSIONS
         // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
-        // â”€â”€ Carga inicial de datos desde Supabase â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // â”€â”€ Carga inicial de datos desde almacén local â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         // ── Auto-refresco de tareas ───────────────────────────────────────
         let _refreshInterval = null; // Control: un solo intervalo activo
 
         let _refreshErrorShown = false;
         async function refreshTasks() {
             // Solo refresca si hay sesión activa y sbGetTasks disponible
-            if (!window.sbGetTasks || !currentUser || !currentUser.id) return;
+            if (!window.storeGetTasks || !currentUser || !currentUser.id) return;
             try {
-                tasks = await window.sbGetTasks() || tasks;
+                tasks = await window.storeGetTasks() || tasks;
                 recalculateAllProgress();
                 renderAllTasks();
                 renderPendingTasks();
                 updateDashboardStats();
 
-                // Refrescar progreso del equipo desde Supabase
-                if (window.sbGetAllProgressForAdmin) {
-                    globalProgress = await window.sbGetAllProgressForAdmin() || globalProgress;
+                // Refrescar progreso del equipo desde almacén local
+                if (window.storeGetAllProgressForAdmin) {
+                    globalProgress = await window.storeGetAllProgressForAdmin() || globalProgress;
                     renderTeamGrid();
                 }
                 refreshCourseProgress();
@@ -3603,24 +3601,24 @@
             }
         }
 
-        // ── Carga inicial de datos desde Supabase ──────────────────────────
-        async function loadDataFromSupabase() {
+        // ── Carga inicial de datos desde almacén local ──────────────────────────
+        async function loadDataFromStore() {
             try {
-                if (window.sbGetProjects) projects = await window.sbGetProjects() || [];
-                if (window.sbGetTasks) tasks = await window.sbGetTasks() || [];
-                if (window.sbGetTeamMembers) {
-                    const sbTeam = await window.sbGetTeamMembers() || [];
-                    if (sbTeam.length > 0) {
-                        team = sbTeam.map(u => ({
+                if (window.storeGetProjects) projects = await window.storeGetProjects() || [];
+                if (window.storeGetTasks) tasks = await window.storeGetTasks() || [];
+                if (window.storeGetTeamMembers) {
+                    const storeTeam = await window.storeGetTeamMembers() || [];
+                    if (storeTeam.length > 0) {
+                        team = storeTeam.map(u => ({
                             id: u.id, name: u.name, role: u.role, systemRole: u.system_role,
                             skills: u.skills || [], avatar: u.avatar, email: u.email
                         }));
-                        localStorage.setItem('gessof_team', JSON.stringify(team));
+                        localStorage.setItem('academy_team', JSON.stringify(team));
                     }
                 }
                 // Cargar progreso sin eliminar registros de otros cursos.
-                if (window.sbGetAllProgressForAdmin) {
-                    globalProgress = await window.sbGetAllProgressForAdmin() || [];
+                if (window.storeGetAllProgressForAdmin) {
+                    globalProgress = await window.storeGetAllProgressForAdmin() || [];
                 }
 
                 updateSidebarStats();
@@ -3637,30 +3635,30 @@
                     console.log('[Auto-refresco] Tareas: activo cada 30s');
                 }
             } catch (err) {
-                console.error("Error cargando datos de Supabase:", err);
+                console.error("Error cargando datos de almacén local:", err);
             }
         }
 
-        // â”€â”€ Verifica sesión activa de Supabase al cargar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-        async function checkSupabaseSession() {
+        // â”€â”€ Verifica sesión activa de almacén local al cargar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        async function checkStoredSession() {
             try {
                 // Esperar a que el módulo ES6 termine de cargar (hasta 3s)
-                if (!window.sbSession) {
+                if (!window.storeSession) {
                     await new Promise((resolve, reject) => {
                         let attempts = 0;
                         const interval = setInterval(() => {
                             attempts++;
-                            if (window.sbSession) {
+                            if (window.storeSession) {
                                 clearInterval(interval);
                                 resolve();
                             } else if (attempts >= 30) { // 30 * 100ms = 3s
                                 clearInterval(interval);
-                                reject(new Error('Timeout: módulo Supabase no cargó'));
+                                reject(new Error('Timeout: el almacén local no cargó'));
                             }
                         }, 100);
                     });
                 }
-                const result = await window.sbSession();
+                const result = await window.storeSession();
                 if (result && result.session) {
                     // Usar result.user si existe, o extraerlo de la sesión como fallback
                     const user = result.user || result.session.user;
@@ -3679,8 +3677,8 @@
                     };
 
                     currentUser = currentUserObj;
-                    localStorage.setItem('gessof_current_user_id', currentUser.id);
-                    localStorage.setItem('gessof_current_role', currentUser.systemRole);
+                    localStorage.setItem('academy_current_user_id', currentUser.id);
+                    localStorage.setItem('academy_current_role', currentUser.systemRole);
 
 
                     document.getElementById('loginOverlay').style.display = 'none';
@@ -3688,17 +3686,17 @@
                     updateUserUI();
 
                     // Cargar datos
-                    await loadDataFromSupabase();
+                    await loadDataFromStore();
                 } else {
                     document.getElementById('loginOverlay').style.display = '';
                 }
             } catch (err) {
-                console.error("Error validando sesión Supabase:", err);
+                console.error("Error validando sesión almacén local:", err);
                 document.getElementById('loginOverlay').style.display = '';
             }
         }
 
-        // â”€â”€ Maneja el submit del formulario de login (Supabase) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // â”€â”€ Maneja el submit del formulario de login (almacén local) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         async function handleLogin(e) {
             e.preventDefault();
             const email = document.getElementById('loginEmail').value.trim();
@@ -3715,16 +3713,16 @@
 
             try {
                 // Esperar hasta 5s a que el módulo ES6 cargue
-                if (!window.sbLogin) {
+                if (!window.storeLogin) {
                     await new Promise((resolve, reject) => {
                         let intentos = 0;
                         const check = setInterval(() => {
-                            if (window.sbLogin) { clearInterval(check); resolve(); }
-                            else if (++intentos > 150) { clearInterval(check); reject(new Error('No se pudo conectar con Supabase. Recarga la página.')); }
+                            if (window.storeLogin) { clearInterval(check); resolve(); }
+                            else if (++intentos > 150) { clearInterval(check); reject(new Error('No se pudo cargar el almacén local. Recarga la página.')); }
                         }, 100);
                     });
                 }
-                const { user, profile } = await window.sbLogin(email, pass);
+                const { user, profile } = await window.storeLogin(email, pass);
 
 
                 const currentUserObj = {
@@ -3738,17 +3736,17 @@
                 };
 
                 currentUser = currentUserObj;
-                localStorage.setItem('gessof_current_user_id', currentUser.id);
-                localStorage.setItem('gessof_current_role', currentUser.systemRole);
+                localStorage.setItem('academy_current_user_id', currentUser.id);
+                localStorage.setItem('academy_current_role', currentUser.systemRole);
 
                 // Limpiar cache vieja de localstorage (migración)
-                ['gessof_projects', 'gessof_team', 'gessof_tasks', 'gessof_notifications'].forEach(k => localStorage.removeItem(k));
+                ['academy_projects', 'academy_team', 'academy_tasks', 'academy_notifications'].forEach(k => localStorage.removeItem(k));
 
                 document.getElementById('loginOverlay').style.display = 'none';
 
                 checkPermissions();
                 updateUserUI();
-                await loadDataFromSupabase();
+                await loadDataFromStore();
 
                 showToast(`¡Bienvenido/a, ${currentUser.name.split(' ')[0]}!`, 'success');
 
@@ -3772,7 +3770,7 @@
         function checkPermissions() {
             // Restaurar identidad si no se acaba de loguear
             if (!currentUser.systemRole) {
-                const storedId = localStorage.getItem('gessof_current_user_id');
+                const storedId = localStorage.getItem('academy_current_user_id');
                 if (storedId) {
                     const storedUser = team.find(u => String(u.id) === storedId);
                     if (storedUser) {
@@ -3787,9 +3785,9 @@
                 }
             }
 
-            // â”€â”€ Rol leído SIEMPRE desde currentUser (Supabase) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // â”€â”€ Rol leído SIEMPRE desde currentUser (almacén local) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             // El localStorage solo se usa como FALLBACK si currentUser aún no cargó
-            const role = (currentUser && currentUser.systemRole) || localStorage.getItem('gessof_current_role') || 'dev';
+            const role = (currentUser && currentUser.systemRole) || localStorage.getItem('academy_current_role') || 'dev';
 
             // â”€â”€ Rol VIEWER: solo Capacitación â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
             const isViewer = role === 'viewer';
@@ -3832,7 +3830,7 @@
         }
 
         function updateUserUI() {
-            window.GessofLearning?.refresh();
+            window.PortalLearning?.refresh();
             if (!currentUser) return;
             const sidebarName = document.getElementById('sidebarUserName');
             const sidebarRole = document.querySelector('.user-role');
@@ -3844,11 +3842,11 @@
             const settingsSkills = document.getElementById('settingSkills');
             // const settingsAvatar = document.getElementById('settingAvatar'); // Remove text value binding since it's a file input now
 
-            window.GessofAdmin?.syncSettingsAvatar(currentUser);
+            window.PortalAdmin?.syncSettingsAvatar(currentUser);
             if (sidebarName) sidebarName.textContent = currentUser.name;
             if (sidebarRole) sidebarRole.textContent = currentUser.role;
-            if (sidebarAvatar) window.GessofAdmin?.setAvatarImage(sidebarAvatar, currentUser.avatar, currentUser.name);
-            if (topAvatar) window.GessofAdmin?.setAvatarImage(topAvatar, currentUser.avatar, currentUser.name);
+            if (sidebarAvatar) window.PortalAdmin?.setAvatarImage(sidebarAvatar, currentUser.avatar, currentUser.name);
+            if (topAvatar) window.PortalAdmin?.setAvatarImage(topAvatar, currentUser.avatar, currentUser.name);
             if (welcomeName) welcomeName.textContent = currentUser.name.split(' ')[0];
             if (settingsName) settingsName.value = currentUser.name;
             if (settingsEmail) settingsEmail.value = currentUser.email || '';
@@ -3859,7 +3857,7 @@
         // COURSE VIEWER
         // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
         function viewCourse(url, title) {
-            window.GessofLearning?.onCourseOpen(url);
+            window.PortalLearning?.onCourseOpen(url);
             // Hide any active section, but specifically training needs to be hidden if we came from there
             document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
 
@@ -3931,7 +3929,8 @@
             }
 
             const externalLink = document.getElementById('globalVideoExternalLink');
-            if (externalLink) externalLink.href = url.replace('/preview', '/view');
+            const youtubeMatch = url.match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]{11})/);
+            if (externalLink) externalLink.href = youtubeMatch ? `https://www.youtube.com/watch?v=${youtubeMatch[1]}` : url.replace('/preview', '/view');
             document.getElementById('globalVideoModal').style.display = 'flex';
             document.body.style.overflow = 'hidden'; // Prevent scroll
         }
@@ -3949,7 +3948,7 @@
 
         /**
          * Abre el modal de cambio de contraseÃ±a y limpia los campos.
-         * Requiere sesiÃ³n activa en Supabase Auth.
+         * Requiere sesiÃ³n activa en el almacén local.
          */
         function openChangePasswordModal() {
             document.getElementById('cpNewPassword').value = '';
@@ -4063,8 +4062,8 @@
         }
 
         /**
-         * Envía el cambio de contraseña a Supabase Auth.
-         * Reutiliza window.sbUpdateProfileAndAuth expuesto desde supabase-client.js
+         * Guarda el cambio de contraseña en el almacén local.
+         * Reutiliza window.storeUpdateProfileAndAuth expuesto desde local-store.js
          * TEST 5: llama sbUpdateProfileAndAuth(null, nuevaContraseña) con éxito
          */
         async function submitChangePassword() {
@@ -4084,9 +4083,9 @@
             btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Actualizando...';
 
             try {
-                // Llama a la funciÃ³n ya expuesta en supabase-client.js
+                // Llama a la funciÃ³n ya expuesta en local-store.js
                 // null = sin cambios de perfil, solo cambio de contraseña
-                await window.sbUpdateProfileAndAuth(null, pwd);
+                await window.storeUpdateProfileAndAuth(null, pwd);
 
                 closeChangePasswordModal();
                 showToast('✓ Contraseña actualizada correctamente. Por seguridad, vuelve a iniciar sesión.', 'success');
@@ -4172,7 +4171,7 @@
             <div class="modal-body">
                 <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.25rem;">
                     <i class="fas fa-shield-alt me-1"></i>
-                    La nueva contraseña se actualizará de forma segura a través de Supabase Auth.
+                    La nueva contraseña se guardará cifrada (hash PBKDF2) en este navegador.
                 </p>
                 <div class="form-group">
                     <label class="form-label">Nueva Contraseña</label>

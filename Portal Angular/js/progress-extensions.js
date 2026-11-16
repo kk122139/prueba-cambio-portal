@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Progress Extensions
+ * Academia TI - Progress Extensions
  * Portal: Angular de Cero a Experto
  *
  * Módulo ADICIONAL para acciones masivas con comportamiento TOGGLE.

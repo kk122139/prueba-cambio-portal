@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Aplicación Principal
+ * Academia TI - Aplicación Principal
  * Portal: Power Automate de Cero a Experto
  * 
  * Orquestador principal que coordina el arranque y la interacción entre módulos.
@@ -8,7 +8,7 @@
 const App = {
 
     async init() {
-        console.log('[APP] Iniciando GESSOF Academy - Portal Power Automate...');
+        console.log('[APP] Iniciando Academia TI - Portal Power Automate...');
 
         try {
             // 1. Inicializar Tema Claro / Oscuro

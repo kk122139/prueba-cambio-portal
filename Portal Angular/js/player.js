@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Video Player
+ * Academia TI - Video Player
  * Portal: Angular de Cero a Experto
  */
 
@@ -67,7 +67,7 @@ const VideoPlayer = {
 
     setupVideoFrame(video) {
         this.videoFrame.style.display = 'block';
-        this.videoFrame.src = CONFIG.DRIVE.VIDEO_EMBED_URL.replace('{FILE_ID}', video.idVideo);
+        this.videoFrame.src = YouTubeVideos.embedUrl('angular', video.idVideo);
         // Asegurarse de que el contenedor de preview HTML esté oculto
         const htmlPreview = document.getElementById('htmlPreview');
         if (htmlPreview) htmlPreview.style.display = 'none';
@@ -269,7 +269,7 @@ const VideoPlayer = {
     },
 
     /**
-     * Renderizador simplificado de Markdown a bloques visuales de GESSOF
+     * Renderizador simplificado de Markdown a bloques visuales del portal
      */
     renderMarkdown(md) {
         if (!md) return '';

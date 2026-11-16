@@ -140,4 +140,4 @@ Para dudas o problemas, consulta la documentación en `PROJECT_RULES.md` o revis
 
 ---
 
-**GESSOF Academy** - Portal de Aprendizaje Profesional
+**Academia TI** - Portal de Aprendizaje Profesional

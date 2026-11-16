@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Data Loader
+ * Academia TI - Data Loader
  * Módulo para cargar y procesar los datos del curso Power Automate
  */
 

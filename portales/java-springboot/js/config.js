@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Portal de Aprendizaje
+ * Academia TI - Portal de Aprendizaje
  * Archivo de Configuración Global
  * 
  * Este archivo contiene todas las constantes y configuraciones
@@ -44,7 +44,6 @@ const CONFIG = {
 
     // Configuración de Google Drive
     DRIVE: {
-        VIDEO_EMBED_URL: 'https://drive.google.com/file/d/{FILE_ID}/preview',
         FILE_VIEW_URL: 'https://drive.google.com/file/d/{FILE_ID}/view'
     },
 

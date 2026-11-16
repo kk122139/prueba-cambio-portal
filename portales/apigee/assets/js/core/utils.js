@@ -5,12 +5,12 @@
 
 const Utils = {
     /**
-     * Genera URL de embed de Google Drive para videos
-     * @param {string} driveId - ID del archivo en Google Drive
+     * Genera la URL de embed del video público de YouTube asociado a la lección
+     * @param {string} lessonId - Identificador interno de la lección
      * @returns {string} URL de embed
      */
-    getVideoEmbedUrl(driveId) {
-        return `https://drive.google.com/file/d/${driveId}/preview`;
+    getVideoEmbedUrl(lessonId) {
+        return YouTubeVideos.embedUrl('apigee', lessonId);
     },
 
     /**

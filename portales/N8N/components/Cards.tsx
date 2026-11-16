@@ -2,6 +2,7 @@
 import React from 'react';
 import { Video, Student, User, VideoText } from '../types';
 import { Icon } from './UI';
+import { playInPortal } from '../services/youtube';
 
 interface VideoCardProps {
     video: Video;
@@ -96,7 +97,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                     href={hasUrl ? url : undefined}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={(e) => !hasUrl && e.preventDefault()}
+                    onClick={(e) => (hasUrl ? playInPortal(e, url, video.title) : e.preventDefault())}
                     aria-disabled={!hasUrl}
                     className={`w-full text-[13px] font-bold py-2.5 px-3 rounded-2xl flex items-center justify-center gap-2 transition-all mb-2 ${
                         hasUrl

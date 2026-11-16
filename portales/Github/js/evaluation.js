@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Evaluation Module
+ * Academia TI - Evaluation Module
  * Portal: Git & GitHub
  * 
  * Sistema de quiz con preguntas, aleatorización,

@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Aplicación Principal
+ * Academia TI - Aplicación Principal
  * Orquestador de todos los módulos del portal
  * 
  * Este archivo inicializa y coordina todos los módulos:
@@ -15,7 +15,7 @@ const App = {
      * Inicializa la aplicación
      */
     async init() {
-        console.log('🚀 Iniciando GESSOF Academy Portal...');
+        console.log('🚀 Iniciando Academia TI Portal...');
 
         try {
             // Inicializar tema

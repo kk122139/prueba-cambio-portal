@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Módulo de Evaluación (Spring Boot)
+ * Academia TI - Módulo de Evaluación (Spring Boot)
  * Refactorizado para coincidir con el estilo del Portal Java Básico.
  */
 

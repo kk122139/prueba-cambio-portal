@@ -87,5 +87,5 @@
             }
         }
     }
-    window.GessofTasks = Object.freeze({ render });
+    window.PortalTasks = Object.freeze({ render });
 })();

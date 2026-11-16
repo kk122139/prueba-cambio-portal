@@ -3,6 +3,7 @@ import React from 'react';
 import { Student, User, VideoText } from '../types';
 import { VIDEOS_FASE1_N8N, CONFIG } from '../constants';
 import { VideoCard, StudentCard, ResourceCard } from './Cards';
+import { playInPortal } from '../services/youtube';
 export { GlossaryPanel } from './GlossaryPanel';
 export { ToolsPanel } from './ToolsPanel';
 export { EvaluationPanel } from './EvaluationPanel';
@@ -191,6 +192,7 @@ const SectionVideoCard: React.FC<{
                 <h4 className="text-sm font-bold text-slate-900 mt-1 mb-4 leading-snug">{video.title}</h4>
                 <a
                     href={url || '#'}
+                    onClick={(e) => playInPortal(e, url, video.title)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`w-full flex items-center justify-center gap-2 text-xs font-bold py-2 rounded-lg transition-all ${url ? 'bg-white border border-[#EA4B71] text-[#EA4B71] hover:bg-[#EA4B71] hover:text-white' : 'bg-slate-100 text-slate-400 cursor-not-allowed pointer-events-none'}`}
@@ -245,7 +247,7 @@ export const PhaseOnePanel: React.FC<PhasePanelProps> = ({
             <div className="border border-slate-200 rounded-2xl p-5 flex items-start gap-4">
                 <div className="w-12 h-12 bg-[#EA4B71]/10 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl">🎓</div>
                 <div className="flex-1">
-                    <h3 className="font-black text-slate-900 text-base mb-1">Capacitación N8N — GESSOF Academy</h3>
+                    <h3 className="font-black text-slate-900 text-base mb-1">Capacitación N8N — Academia TI</h3>
                     <p className="text-slate-500 text-sm">Ruta de aprendizaje enfocada en automatización, IA y desarrollo de chatbots.</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
                         <div className="bg-slate-50 border border-slate-200 rounded-xl p-3">
@@ -314,14 +316,14 @@ export const PhaseOnePanel: React.FC<PhasePanelProps> = ({
 export const VirtualClassroomPanel: React.FC = () => (
     <div className="animate-fadeIn">
         <SectionHeader
-            title="🎓 Aula Virtual GESSOF"
+            title="🎓 Aula Virtual"
             description="Accede a todos los materiales de estudio, tareas, entregas de proyectos y recursos complementarios organizados por alumno e instructor."
         />
         <div className="bg-white border border-slate-200 rounded-2xl p-10 max-w-2xl mx-auto text-center shadow-sm">
             <div className="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
                 <i className="fab fa-github text-3xl text-slate-700"></i>
             </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Repositorio GitHub GESSOF</h3>
+            <h3 className="text-xl font-bold text-slate-900 mb-2">Repositorio GitHub</h3>
             <p className="text-slate-400 text-sm mb-6 leading-relaxed">
                 Nuestro aula virtual está alojada en GitHub, proporcionando un espacio colaborativo y organizado para el aprendizaje y desarrollo de proyectos.
             </p>
@@ -349,7 +351,7 @@ interface StudentsPanelProps {
 export const StudentsPanel: React.FC<StudentsPanelProps> = ({ students, onGeneratePdf, isLoading }) => (
     <div className="animate-fadeIn">
         <SectionHeader
-            title="👥 Estudiantes GESSOF Academy"
+            title="👥 Estudiantes Academia TI"
             description="Gestión y seguimiento del progreso de cada estudiante en el programa."
         />
         {isLoading ? (
@@ -381,9 +383,7 @@ export const ResourcesPanel: React.FC = () => {
     const resources = [
         { href: 'https://meet.google.com/',     icon: 'fas fa-video',           title: 'Google Meet',    description: 'Clases virtuales en vivo' },
         { href: 'https://teams.microsoft.com/', icon: 'fas fa-users',           title: 'MS Teams',       description: 'Colaboración alternativa' },
-        { href: CONFIG.githubRepo,              icon: 'fab fa-github',          title: 'GitHub GESSOF',  description: 'Repositorio de código y materiales' },
-        { href: CONFIG.textosIA,                icon: 'fas fa-file-alt',        title: 'Textos IA',      description: 'Material de estudio para los quiz' },
-        { href: CONFIG.quizIA,                  icon: 'fas fa-question-circle', title: 'Quiz IA',        description: 'Evaluaciones del programa' },
+        { href: CONFIG.githubRepo,              icon: 'fab fa-github',          title: 'GitHub n8n',    description: 'Repositorio de código y materiales' },
         { href: 'https://n8n.io/',              icon: 'fas fa-project-diagram', title: 'n8n.io',         description: 'Plataforma oficial de n8n' },
     ];
 
