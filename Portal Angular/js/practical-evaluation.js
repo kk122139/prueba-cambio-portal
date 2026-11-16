@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Practical Evaluation Module
+ * Academia TI - Practical Evaluation Module
  * Portal: Angular de Cero a Experto
  *
  * Módulo NUEVO — No modifica lógica existente.

@@ -7,7 +7,7 @@ const http = require('node:http');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
 const captures = path.join(root, '_revision_local/2026-10-26-rutas-continuar');
-const guestKey = 'gessof_learning_resume_v1:guest';
+const guestKey = 'academy_learning_resume_v1:guest';
 let browser, server, origin;
 
 before(async () => {
@@ -16,10 +16,6 @@ before(async () => {
         const relative = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).replace(/^\/+/, '') || 'index.html';
         const filename = path.resolve(root, relative);
         if (!filename.startsWith(root + path.sep) || relative.startsWith('.')) return res.writeHead(403).end();
-        if (relative.endsWith('js/supabase-config.js')) {
-            res.writeHead(200, { 'Content-Type': 'application/javascript' });
-            return res.end('export async function getSupabase() { throw new Error("Supabase deshabilitado en pruebas"); }');
-        }
         try {
             const content = fs.readFileSync(filename);
             const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -57,12 +53,12 @@ async function portal(t) {
 }
 
 async function resume(page, id) {
-    await page.evaluate(id => GessofLearning.resume(id), id);
+    await page.evaluate(id => PortalLearning.resume(id), id);
     const frame = await (await page.waitForSelector('#courseFrame')).contentFrame();
-    await frame.waitForFunction(() => window.GessofCourseProgress?.getLessons().length > 0);
+    await frame.waitForFunction(() => window.PortalCourseProgress?.getLessons().length > 0);
     await page.waitForFunction(() => !document.getElementById('learningStatus').textContent.includes('Buscando'));
     // Algunos reproductores, como Power BI, trasladan el foco al abrir su modal.
-    await frame.waitForFunction(() => GessofCourseProgress.getLessons().some(item => item.element.getAttribute('tabindex') === '-1'));
+    await frame.waitForFunction(() => PortalCourseProgress.getLessons().some(item => item.element.getAttribute('tabindex') === '-1'));
     return frame;
 }
 
@@ -114,7 +110,7 @@ test('La recomendación avanza por las etapas y prioriza los iniciados del bloqu
             localStorage.setItem(course.storageKey, JSON.stringify(Array.from({ length: course.totalVideos }, (_, i) => `fixture-${i}`)));
         }
         localStorage.setItem('powerbi_progress_v3', '["primera-clase"]');
-        GessofLearning.refresh();
+        PortalLearning.refresh();
     });
     assert.equal(await page.locator('.learning-course.is-recommended').getAttribute('data-course-id'), 'powerbi');
     await page.evaluate(() => {
@@ -122,7 +118,7 @@ test('La recomendación avanza por las etapas y prioriza los iniciados del bloqu
             const course = COURSE_PROGRESS_CONFIG.find(item => item.courseId === id);
             localStorage.setItem(course.storageKey, JSON.stringify(Array.from({ length: course.totalVideos }, (_, i) => `fixture-${i}`)));
         }
-        GessofLearning.refresh();
+        PortalLearning.refresh();
     });
     assert.equal(await page.locator('.learning-course.is-recommended').getAttribute('data-course-id'), 'n8n');
     await page.evaluate(() => {
@@ -130,7 +126,7 @@ test('La recomendación avanza por las etapas y prioriza los iniciados del bloqu
             const course = COURSE_PROGRESS_CONFIG.find(item => item.courseId === id);
             localStorage.setItem(course.storageKey, JSON.stringify(Array.from({ length: course.totalVideos }, (_, i) => `fixture-${i}`)));
         }
-        GessofLearning.refresh();
+        PortalLearning.refresh();
     });
     assert.equal(await page.locator('.learning-course.is-recommended').count(), 0);
     assert.match(await page.locator('[data-learning-resume]').first().textContent(), /Ruta completada/);
@@ -140,10 +136,10 @@ for (const id of ['java_basico', 'springboot', 'apigee', 'angular', 'github', 'p
     test(`${id}: continuar abre Curso, salta el video completado y no marca el siguiente`, async t => {
         const { page, errors } = await portal(t);
         let frame = await resume(page, id);
-        t.diagnostic(`${id}: ${await frame.evaluate(() => GessofCourseProgress.getLessons().length)} videos elegibles para continuar.`);
-        assert.equal(await frame.evaluate(() => GessofCourseProgress.getLessons().filter(item => item.completed).length), 0);
+        t.diagnostic(`${id}: ${await frame.evaluate(() => PortalCourseProgress.getLessons().length)} videos elegibles para continuar.`);
+        assert.equal(await frame.evaluate(() => PortalCourseProgress.getLessons().filter(item => item.completed).length), 0);
         const second = await frame.evaluate(() => {
-            const items = GessofCourseProgress.getLessons();
+            const items = PortalCourseProgress.getLessons();
             if (items.some(item => item.element.matches('.material-card, .video-card--pending'))) throw new Error('El catálogo contiene materiales o videos pendientes');
             const first = items[0];
             const check = first.element.querySelector('input.video-checkbox, button[title="Marcar como vista"], .pa-video-thumb');
@@ -151,13 +147,13 @@ for (const id of ['java_basico', 'springboot', 'apigee', 'angular', 'github', 'p
             check.click();
             return { id: items[1].id, title: items[1].title };
         });
-        await frame.waitForFunction(() => GessofCourseProgress.getLessons()[0].completed);
+        await frame.waitForFunction(() => PortalCourseProgress.getLessons()[0].completed);
         await page.waitForFunction(({ key, title }) => JSON.parse(localStorage.getItem(key))?.nextTitle === title, { key: guestKey, title: second.title });
         await page.evaluate(() => { closeGlobalModal(); closeCourseViewer(); });
         await page.locator('#section-training [data-learning-resume] .learning-primary').click();
         frame = await (await page.waitForSelector('#courseFrame')).contentFrame();
-        await frame.waitForFunction(id => window.GessofCourseProgress?.getLessons().find(item => item.id === id)?.element.getAttribute('tabindex') === '-1', second.id);
-        assert.equal(await frame.evaluate(() => GessofCourseProgress.getLessons().filter(item => item.completed).length), 1);
+        await frame.waitForFunction(id => window.PortalCourseProgress?.getLessons().find(item => item.id === id)?.element.getAttribute('tabindex') === '-1', second.id);
+        assert.equal(await frame.evaluate(() => PortalCourseProgress.getLessons().filter(item => item.completed).length), 1);
         if (id !== 'n8n') {
             assert.equal(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).lastLessonId, guestKey), second.id);
         }
@@ -170,7 +166,7 @@ test('Retoma la última clase abierta aunque haya huecos anteriores y conserva e
     let frame = await resume(page, 'java_basico');
     await page.evaluate(() => closeGlobalModal());
     const selected = await frame.evaluate(() => {
-        const lesson = GessofCourseProgress.getLessons()[8];
+        const lesson = PortalCourseProgress.getLessons()[8];
         lesson.openElement.click();
         return lesson.id;
     });
@@ -179,27 +175,27 @@ test('Retoma la última clase abierta aunque haya huecos anteriores y conserva e
     await page.evaluate(() => document.getElementById('loginOverlay').style.display = 'none');
     await page.locator('#section-dashboard [data-learning-resume] .learning-primary').click();
     frame = await (await page.waitForSelector('#courseFrame')).contentFrame();
-    await frame.waitForFunction(id => window.GessofCourseProgress?.getLessons().find(item => item.id === id)?.element === document.activeElement, selected);
-    assert.equal(await frame.evaluate(() => GessofCourseProgress.getLessons().filter(item => item.completed).length), 0);
+    await frame.waitForFunction(id => window.PortalCourseProgress?.getLessons().find(item => item.id === id)?.element === document.activeElement, selected);
+    assert.equal(await frame.evaluate(() => PortalCourseProgress.getLessons().filter(item => item.completed).length), 0);
 });
 
-test('Separar el punto de retorno por usuario no migra ni escribe el progreso o Supabase', async t => {
+test('Separar el punto de retorno por usuario no migra ni escribe el progreso del almacén', async t => {
     const { page, errors } = await portal(t);
     await page.evaluate(() => {
         currentUser = { id: 'usuario-A', name: 'Prueba A', skills: [] };
         updateUserUI();
         window.__remoteWrites = 0;
-        window.sbSaveCourseProgress = async () => { window.__remoteWrites++; };
+        window.storeSaveCourseProgress = async () => { window.__remoteWrites++; };
     });
     await resume(page, 'java_basico');
-    assert.ok(await page.evaluate(() => localStorage.getItem('gessof_learning_resume_v1:usuario-A')));
+    assert.ok(await page.evaluate(() => localStorage.getItem('academy_learning_resume_v1:usuario-A')));
     await page.evaluate(() => {
         closeGlobalModal();
         currentUser = { id: 'usuario-B', name: 'Prueba B', skills: [] };
         updateUserUI();
     });
     assert.doesNotMatch(await page.locator('[data-learning-resume]').first().textContent(), /Intro Java/);
-    assert.equal(await page.evaluate(() => localStorage.getItem('gessof_learning_resume_v1:usuario-B')), null);
+    assert.equal(await page.evaluate(() => localStorage.getItem('academy_learning_resume_v1:usuario-B')), null);
     assert.equal(await page.evaluate(() => window.__remoteWrites), 0);
     assert.equal(await page.evaluate(() => localStorage.getItem('java_basico_videos_vistos')), null);
     assert.deepEqual(errors, []);
@@ -210,8 +206,8 @@ test('Datos inválidos y duplicados no rompen la ruta ni se sobrescriben al cons
     await page.evaluate(() => {
         localStorage.setItem('java_basico_videos_vistos', '["1-1","1-1",null,7]');
         localStorage.setItem('apigee_videos_vistos', '{incorrecto');
-        localStorage.setItem('gessof_learning_resume_v1:guest', '{incorrecto');
-        GessofLearning.refresh();
+        localStorage.setItem('academy_learning_resume_v1:guest', '{incorrecto');
+        PortalLearning.refresh();
     });
     assert.match(await page.locator('[data-course-id="java_basico"]').textContent(), /3%/);
     assert.equal(await page.evaluate(() => localStorage.getItem('apigee_videos_vistos')), '{incorrecto');
@@ -235,7 +231,7 @@ test('No guarda HTML como contenido activo y tolera el bloqueo de almacenamiento
         Object.getPrototypeOf(localStorage).setItem = () => { throw new DOMException('Bloqueado', 'QuotaExceededError'); };
     });
     const frame = await (await page.waitForSelector('#courseFrame')).contentFrame();
-    await frame.evaluate(() => GessofCourseProgress.getLessons()[3].openElement.click());
+    await frame.evaluate(() => PortalCourseProgress.getLessons()[3].openElement.click());
     await page.waitForFunction(() => document.getElementById('learningStatus').textContent.includes('no permite guardar'));
     assert.deepEqual(errors, []);
 });

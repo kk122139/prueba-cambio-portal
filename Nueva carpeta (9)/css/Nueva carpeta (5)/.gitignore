@@ -1,5 +1,0 @@
-.agent/
-.claude/
-_patch_password.ps1
-*.tmp
-.DS_Store

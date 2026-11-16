@@ -34,7 +34,7 @@ def main():
     
     with socketserver.TCPServer(("", PORT), CustomHTTPRequestHandler) as httpd:
         print("=" * 60)
-        print("🚀 GESSOF Academy - Portal de Aprendizaje")
+        print("🚀 Academia TI - Portal de Aprendizaje")
         print("=" * 60)
         print(f"📡 Servidor iniciado en: http://localhost:{PORT}")
         print(f"📁 Sirviendo raíz desde: {DIRECTORY}")

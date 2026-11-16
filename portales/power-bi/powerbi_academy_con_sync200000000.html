@@ -1,0 +1,3651 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power BI Academy | Academia TI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #EAB308;
+            --primary-dark: #CA9A00;
+            --primary-light: #F0C429;
+            --primary-glow: rgba(234, 179, 8, 0.35);
+            --on-primary: #1a1a1a;
+            --accent-cyan: #00d4ff;
+            --accent-purple: #7c3aed;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-elevated: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.08);
+            --shadow-glow: 0 0 60px var(--primary-glow);
+            --sidebar-width: 300px;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        body.dark {
+            --bg-main: #0a0f1a;
+            --bg-card: #111827;
+            --bg-elevated: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #1e293b;
+            --border-hover: #334155;
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.4;
+            background-image:
+                radial-gradient(at 20% 30%, rgba(234, 179, 8, 0.15) 0, transparent 50%),
+                radial-gradient(at 80% 70%, rgba(124, 58, 237, 0.1) 0, transparent 50%);
+        }
+
+        body.dark .bg-pattern {
+            opacity: 0.6;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transition: transform 0.4s var(--ease-out);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Center the larger logo */
+            gap: 12px;
+            text-decoration: none;
+            width: 100%;
+            /* Ensure full width for centering */
+        }
+
+        .logo-img {
+            width: 220px;
+            /* Much larger width */
+            height: auto;
+            /* Maintain aspect ratio */
+            border-radius: var(--radius-md);
+            object-fit: contain;
+            background: transparent;
+            /* Remove background if it interferes */
+            padding: 4px;
+            animation: floatLogo 6s ease-in-out infinite;
+        }
+
+        @keyframes floatLogo {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .logo-brand {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .logo-subtitle {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .progress-card {
+            margin: 1.5rem;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: var(--radius-lg);
+            color: var(--on-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .progress-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 100px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: white;
+            border-radius: 100px;
+            width: 0%;
+            transition: width 0.6s var(--ease-out);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.875rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-main);
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--on-primary);
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .nav-link i {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.1) 0%, rgba(212, 168, 0, 0.15) 100%);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            box-shadow:
+                0 2px 6px rgba(0, 0, 0, 0.05),
+                inset 0 1px 2px rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link:hover i {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.15) 0%, rgba(212, 168, 0, 0.2) 100%);
+            color: var(--primary);
+            transform: scale(1.05);
+            box-shadow:
+                0 3px 8px rgba(234, 179, 8, 0.15),
+                inset 0 1px 2px rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-link.active i {
+            background: linear-gradient(135deg, white 0%, rgba(255, 255, 255, 0.95) 100%);
+            color: var(--primary);
+            box-shadow:
+                0 3px 10px rgba(234, 179, 8, 0.2),
+                inset 0 -1px 3px rgba(0, 0, 0, 0.1),
+                inset 0 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Dark Mode Overrides */
+        body.dark .nav-link i {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(30, 41, 59, 0.8) 100%) !important;
+            color: var(--text-secondary) !important;
+        }
+
+        body.dark .nav-link:hover i {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.2) 0%, rgba(212, 168, 0, 0.3) 100%) !important;
+            color: var(--primary-light) !important;
+        }
+
+        body.dark .nav-link.active i {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.25) 0%, rgba(212, 168, 0, 0.3) 100%) !important;
+            color: var(--primary-light) !important;
+            box-shadow:
+                0 3px 10px rgba(234, 179, 8, 0.3),
+                inset 0 -1px 3px rgba(0, 0, 0, 0.2),
+                inset 0 1px 2px rgba(255, 255, 255, 0.1) !important;
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--bg-main);
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 100px;
+        }
+
+        .nav-link.active .nav-badge {
+            background: rgba(0, 0, 0, 0.15);
+            color: var(--on-primary);
+        }
+
+        .sidebar-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 0.875rem;
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            padding: 2rem 3rem;
+        }
+
+        /* Hero — estilo N8N: tarjeta blanca limpia */
+        .hero {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2rem 3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        body.dark .hero {
+            background: #111827;
+            border-color: #1e293b;
+        }
+
+        .hero-logo-bg {
+            position: absolute;
+            right: 3rem;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 180px;
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        @media (max-width: 600px) {
+            .hero-logo-bg { display: none; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 620px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--on-primary);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 100px;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .hero h1 {
+            font-size: 2.75rem;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 0.75rem;
+            color: #0f172a;
+        }
+
+        body.dark .hero h1 { color: #f1f5f9; }
+
+        .hero p {
+            font-size: 1rem;
+            color: #475569;
+            max-width: 520px;
+            line-height: 1.65;
+        }
+
+        body.dark .hero p { color: #94a3b8; }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 1.75rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        body.dark .hero-stats { border-top-color: #1e293b; }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        /* Course Sections — estilo N8N */
+        .course-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .section-title-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Badge numerado estilo N8N */
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #000;
+            font-size: 1.1rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-title h2 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+        }
+
+        body.dark .section-title h2 { color: #f1f5f9; }
+
+        .section-title span {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 500;
+            margin-left: 0;
+        }
+
+        .level-badge {
+            background: var(--bg-card);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .level-badge.beginner {
+            background: var(--accent-green);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .level-badge.intermediate {
+            background: var(--accent-orange);
+            color: white;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .level-badge.advanced {
+            background: var(--accent-purple);
+            color: white;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Module Cards — estilo N8N */
+        .module {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 3px solid var(--primary);
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            overflow: visible;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        body.dark .module {
+            background: #111827;
+            border-color: #1e293b;
+            border-left-color: var(--primary);
+        }
+
+        .module:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid #e2e8f0;
+            background: #f8fafc;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        body.dark .module-header {
+            background: #0f172a;
+            border-bottom-color: #1e293b;
+        }
+
+        .module-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .module-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            background: rgba(234, 179, 8, 0.12);
+            border-radius: 10px;
+            color: var(--primary-dark);
+            flex-shrink: 0;
+        }
+
+        .module-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        body.dark .module-title { color: #f1f5f9; }
+
+        .module-actions {
+            display: none;
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border: none;
+            border-radius: var(--radius-md);
+            color: var(--on-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(234, 179, 8, 0.25);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px var(--primary-glow);
+            color: var(--on-primary);
+            filter: brightness(105%);
+        }
+
+        /* Video Grid */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+
+        /* --- Video Cards Estilo Angular --- */
+        .video-card {
+            background: #111827; /* Fondo oscuro interno */
+            border: 2px solid #000000;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+            border-color: #EAB308; /* Borde amarillo Power BI al hover */
+            box-shadow: 0 8px 20px rgba(234, 179, 8, 0.15);
+        }
+
+        /* Ocultamos las miniaturas originales de YT pero mantenemos el aspect ratio */
+        .video-thumbnail {
+            position: relative;
+            background: #0a0a0a; /* Negro extra oscuro para resaltar el logo */
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 2px solid #1f2937;
+        }
+
+        .video-thumbnail img {
+            width: 80px !important;
+            height: 80px !important;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+            /* Aquí inyectaremos por JS el src del logo de Power BI */
+        }
+
+        .video-card:hover .video-thumbnail img {
+            transform: scale(1.1);
+        }
+
+        /* Ocultar el botón play anterior que estaba sobre la imagen completa */
+        .play-btn {
+            display: none !important;
+        }
+
+        /* Badge VIDEO en esquina inferior derecha de la zona roja */
+        .badge-video {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: #EAB308; /* Amarillo Power BI */
+            color: #000000; /* Texto negro */
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Estilos del Checkbox (Arriba a la derecha) */
+        .video-checkbox {
+            position: absolute;
+            top: 12px;
+            right: 12px; /* Movido a la derecha */
+            left: auto;
+            width: 20px;
+            height: 20px;
+            background: #ffffff;
+            border: 2px solid #374151;
+            border-radius: 4px; /* Cuadrado como en Angular */
+            cursor: pointer;
+            z-index: 10;
+            appearance: none;
+            transition: all 0.2s ease;
+        }
+
+        .video-checkbox:checked {
+            background: #ffffff;
+            border-color: #10b981;
+        }
+
+        .video-checkbox:checked::after {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #10b981;
+            font-size: 0.85rem;
+            font-weight: 900;
+        }
+
+        .video-checkbox {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            z-index: 10;
+            appearance: none;
+            transition: all 0.2s ease;
+        }
+
+        .video-checkbox:checked {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .video-checkbox:checked::after {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Información de la tarjeta (Texto inferior) */
+        .video-info {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .video-info .clase-label {
+            font-size: 0.75rem;
+            color: #EAB308; /* Amarillo Power BI */
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .video-info h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff; /* Texto blanco */
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Ocultar el span original ("Video X") */
+        .video-info > span:not(.clase-label) {
+            display: none !important;
+        }
+
+        /* Botón inferior "Ver Clase" */
+        .btn-ver-clase {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 10px 12px;
+            background: #EAB308;
+            border: none;
+            border-radius: 8px;
+            color: #1a1a1a !important;
+            font-size: 0.82rem;
+            font-weight: 800;
+            transition: all 0.2s ease;
+            margin-top: auto;
+            cursor: pointer;
+            letter-spacing: 0.01em;
+        }
+
+        .btn-ver-clase:hover {
+            background: #CA9A00;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(242,200,17,0.35);
+        }
+
+        /* Sobreescribir hover del card para no duplicar */
+        .video-card:hover .btn-ver-clase {
+            background: #CA9A00;
+        }
+
+        .btn-material-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 8px 12px;
+            background: transparent;
+            border: 1.5px solid rgba(148,163,184,0.35);
+            border-radius: 8px;
+            color: #94a3b8;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            margin-top: 6px;
+            cursor: pointer;
+        }
+        .btn-material-card:hover {
+            border-color: #EAB308;
+            color: #EAB308;
+            background: rgba(242,200,17,0.06);
+        }
+
+        /* Light mode button overrides */
+        body:not(.dark) .btn-ver-clase {
+            background: #EAB308;
+            color: #000;
+            box-shadow: 0 2px 8px rgba(242,200,17,0.25);
+        }
+        body:not(.dark) .btn-ver-clase:hover {
+            background: #CA9A00;
+        }
+        body:not(.dark) .btn-material-card {
+            border-color: #e2e8f0;
+            color: #64748b;
+        }
+        body:not(.dark) .btn-material-card:hover {
+            border-color: #CA9A00;
+            color: #CA9A00;
+            background: rgba(242,200,17,0.05);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 4rem;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Mobile */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--on-primary);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.25rem;
+            cursor: pointer;
+            z-index: 200;
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 90;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .mobile-overlay.active {
+                display: block;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 1.5rem;
+            }
+
+            .mobile-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .videos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .module-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .course-section {
+            animation: fadeIn 0.6s var(--ease-out) forwards;
+        }
+
+        .course-section:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .course-section:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+
+        /* Carrusel Premium Styles */
+        .videos-grid {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            gap: 1.5rem !important;
+            padding-bottom: 1.5rem !important;
+            padding-right: 1.5rem !important;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            width: 100%;
+            grid-template-columns: none !important;
+            /* Override current grid */
+        }
+
+        .videos-grid::-webkit-scrollbar {
+            height: 12px;
+        }
+
+        .videos-grid::-webkit-scrollbar-track {
+            background: var(--bg-elevated);
+            border-radius: 10px;
+            margin: 0 1.5rem;
+        }
+
+        .videos-grid::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+            border: 2px solid var(--bg-elevated);
+        }
+
+        .videos-grid::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        .video-card {
+            min-width: 260px;
+            max-width: 260px;
+            flex: 0 0 auto;
+            scroll-snap-align: center;
+            margin-bottom: 0;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+        }
+
+        .videos-grid {
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--bg-elevated);
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(234, 179, 8, 0.95);
+            border: 2px solid rgba(0, 0, 0, 0.15);
+            color: var(--on-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 20;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 6px 20px var(--primary-glow);
+            backdrop-filter: blur(8px);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        body.dark .carousel-btn {
+            background: rgba(234, 179, 8, 0.9);
+            border-color: rgba(0, 0, 0, 0.2);
+            color: var(--on-primary);
+            box-shadow: 0 6px 20px var(--primary-glow);
+        }
+
+        .carousel-wrapper:hover .carousel-btn {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .carousel-btn:hover {
+            background: var(--primary-dark);
+            color: var(--on-primary);
+            transform: translateY(-50%) scale(1.15);
+            box-shadow: 0 8px 24px var(--primary-glow);
+        }
+
+        .carousel-btn.prev {
+            left: -28px;
+        }
+
+        .carousel-btn.next {
+            right: -28px;
+        }
+
+        .carousel-btn.hidden {
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+
+        /* Layout Grid Override */
+        .videos-grid.layout-grid {
+            display: flex !important;
+            overflow-x: auto !important;
+            grid-template-columns: none !important;
+            gap: 1.5rem !important;
+            padding-bottom: 1.5rem !important;
+            scroll-snap-type: x mandatory;
+        }
+
+        .videos-grid.layout-grid .video-card {
+            min-width: 260px;
+            max-width: 260px;
+            flex: 0 0 auto;
+            scroll-snap-align: center;
+        }
+
+        .videos-grid.layout-grid::-webkit-scrollbar {
+            display: unset;
+        }
+
+        /* Layout Tabs Styles */
+        .tabs-header {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Main Navigation Tabs — sticky (estilo N8N) */
+        /* Material card item (primer card del grid en módulos con 1 solo archivo) */
+        .material-card-item {
+            min-width: 200px;
+            max-width: 200px;
+            flex: 0 0 auto;
+            scroll-snap-align: center;
+            display: flex;
+            align-self: stretch;
+        }
+        .material-card-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background: var(--bg-elevated);
+            border: 2px dashed var(--primary);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem 1.25rem;
+            width: 100%;
+            min-height: 220px;
+            text-align: center;
+        }
+        .material-card-tag {
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--primary-dark);
+            background: rgba(242,200,17,0.12);
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        .material-card-icon {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        .material-card-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin: 0;
+            font-weight: 600;
+        }
+        .material-card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary);
+            color: #000;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .material-card-btn:hover { opacity: 0.85; }
+
+        /* Glossary cards */
+        .glossary-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .glossary-card:hover {
+            border-color: rgba(242,200,17,0.5);
+            box-shadow: var(--shadow-md);
+        }
+        .glossary-card-title {
+            font-weight: 900;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+            margin: 0;
+        }
+        .glossary-card-def {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 0;
+        }
+        .glossary-card-prop {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin: 0;
+            font-style: italic;
+        }
+        .glossary-section-title {
+            font-size: 0.75rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Logo nav bars */
+        .nav-logo-bar { fill: #CA9A00; }
+        body.dark .nav-logo-bar { fill: #EAB308; }
+
+        /* Glossary search input */
+        .glossary-search-input {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        body.dark .glossary-search-input {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #f1f5f9;
+            box-shadow: none;
+        }
+        .glossary-search-input::placeholder { color: #94a3b8; }
+
+        /* Curso hero banner */
+        .curso-hero-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        body.dark .curso-hero-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-color: #334155;
+        }
+        .curso-hero-left { flex: 1; min-width: 200px; }
+        .curso-hero-title { font-size: 1.8rem; font-weight: 800; margin: 0 0 0.4rem 0; color: var(--text-primary); }
+        .curso-hero-sub { color: var(--text-secondary); font-size: 0.9rem; margin: 0; }
+        .curso-hero-right { display: flex; flex-direction: column; align-items: flex-end; gap: 1rem; }
+        .btn-mark-all {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 9px 18px; border-radius: 8px; border: none; cursor: pointer;
+            background: var(--primary); color: #000; font-size: 0.82rem; font-weight: 800;
+            transition: all 0.2s;
+        }
+        .btn-mark-all:hover { background: var(--primary-dark); transform: translateY(-1px); }
+        .btn-unmark-all {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 9px 18px; border-radius: 8px; cursor: pointer;
+            background: transparent; border: 1.5px solid var(--border);
+            color: var(--text-secondary); font-size: 0.82rem; font-weight: 700;
+            transition: all 0.2s;
+        }
+        .btn-unmark-all:hover { border-color: var(--text-secondary); color: var(--text-primary); }
+        .curso-completado-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(16,185,129,0.12); color: #10b981;
+            border: 1.5px solid rgba(16,185,129,0.4);
+            padding: 7px 18px; border-radius: 999px;
+            font-size: 0.85rem; font-weight: 800;
+            animation: badgePop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        @keyframes badgePop {
+            from { opacity: 0; transform: scale(0.7); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        /* Tools hero */
+        .tools-hero {
+            border-radius: 1rem;
+            padding: 2rem 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .tools-hero-title { font-size:2rem; font-weight:800; color:#fff; margin:0 0 0.5rem 0; line-height:1.2; }
+        .tools-hero-sub   { color:#94a3b8; font-size:0.95rem; margin:0; }
+        body:not(.dark) .tools-hero {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border: 1px solid #e2e8f0;
+        }
+        body:not(.dark) .tools-hero-title { color: #0f172a; }
+        body:not(.dark) .tools-hero-sub   { color: #64748b; }
+
+        /* ── Light mode video cards ── */
+        body:not(.dark) .video-card {
+            background: #ffffff;
+            border-color: #e2e8f0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        }
+        body:not(.dark) .video-card:hover {
+            border-color: #EAB308;
+            box-shadow: 0 6px 18px rgba(242,200,17,0.18);
+        }
+        body:not(.dark) .video-thumbnail {
+            background: #1a1a2e;
+            border-bottom-color: #e2e8f0;
+        }
+        body:not(.dark) .video-info h4 {
+            color: #0f172a;
+        }
+        body:not(.dark) .video-card:hover .btn-ver-clase {
+            background: #CA9A00;
+        }
+        body:not(.dark) .material-card-inner {
+            background: #f8fafc;
+        }
+
+        /* ── Secciones numeradas (módulos) ── */
+        .course-section .modules-list {
+            counter-reset: module-counter;
+        }
+        .module {
+            counter-increment: module-counter;
+        }
+        .module-number-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: #000;
+            font-weight: 900;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        body.dark .module-number-badge {
+            background: var(--primary);
+            color: #000;
+        }
+
+        .main-nav-tabs {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 1.5rem 0.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: transparent;
+            border-bottom: none;
+            box-shadow: none;
+            pointer-events: all;
+        }
+
+        .main-nav-tab {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s var(--ease-out);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 0.75rem;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .main-nav-tab:hover {
+            color: #1e293b;
+            background: #f1f5f9;
+        }
+
+        .main-nav-tab.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--on-primary);
+            border-bottom-color: transparent;
+            box-shadow: 0 2px 8px var(--primary-glow);
+        }
+
+        .main-nav-tab i {
+            font-size: 1rem;
+        }
+
+        .main-content-section {
+            display: none;
+        }
+
+        .main-content-section.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .main-nav-tabs {
+                top: 0;
+                padding: 0.5rem 0.75rem 0.25rem;
+            }
+
+            .nav-container {
+                padding: 0.4rem 0.75rem;
+                overflow-x: auto;
+                gap: 0.25rem;
+            }
+
+            .main-nav-tab {
+                padding: 0.4rem 0.75rem;
+                font-size: 0.8rem;
+                white-space: nowrap;
+            }
+        }
+
+        /* Main Content Area - Full Width */
+        main.main-content {
+            min-height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.5rem 1.5rem 2rem;
+        }
+
+        /* Nav — sticky (como N8N) */
+        .main-nav-tabs {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 1.5rem 0.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: transparent;
+            border-bottom: none;
+            box-shadow: none;
+            display: block;
+            pointer-events: all;
+        }
+
+        .nav-container {
+            max-width: 100%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 1.25rem;
+            align-items: center;
+            background: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        body.dark .nav-container {
+            background: #111827;
+            border-color: #1e293b;
+        }
+
+        /* Carousel Styles */
+        .carousel-wrapper {
+            position: relative;
+            margin: 1rem 0;
+            padding: 0 1rem;
+        }
+
+        .videos-grid {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            padding-bottom: 2rem;
+            scroll-behavior: smooth;
+            /* Custom Scrollbar Styles */
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--bg-card);
+        }
+
+        .videos-grid::-webkit-scrollbar {
+            height: 8px;
+            display: block;
+        }
+
+        .videos-grid::-webkit-scrollbar-track {
+            background: var(--bg-card);
+            border-radius: 4px;
+        }
+
+        .videos-grid::-webkit-scrollbar-thumb {
+            background-color: var(--primary-light);
+            border-radius: 4px;
+        }
+
+        .videos-grid::-webkit-scrollbar-thumb:hover {
+            background-color: var(--primary);
+        }
+
+        .videos-grid .video-card {
+            min-width: 300px;
+            flex-shrink: 0;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 40%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-elevated);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            background: var(--primary);
+            color: var(--on-primary);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-btn.prev {
+            left: -10px;
+        }
+
+        .carousel-btn.next {
+            right: -10px;
+        }
+
+        .carousel-btn.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Layout Grid Override — carrusel horizontal */
+        .videos-grid.layout-grid {
+            flex-wrap: nowrap;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-btn {
+                display: none !important;
+            }
+
+            .video-card {
+                min-width: 240px;
+                max-width: 240px;
+            }
+
+            .main-nav-tabs {
+                padding: 0.5rem 1rem;
+                overflow-x: auto;
+            }
+        }
+        
+        /* --- Reproductor de Video Modal --- */
+        .video-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem 2rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .video-modal-overlay.active {
+            display: flex;
+        }
+
+        .video-modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            height: calc(100vh - 100px);
+            max-height: 562px;
+            background: #000;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+        }
+
+        .video-modal-content iframe {
+            width: 100%;
+            height: 100%;
+            border-radius: var(--radius-lg);
+            display: block;
+        }
+
+        .video-modal-toolbar {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 10px;
+            flex-shrink: 0;
+        }
+
+        .video-modal-close {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 8px;
+            padding: 7px 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: background 0.2s;
+            letter-spacing: 0.03em;
+        }
+
+        .video-modal-close:hover {
+            background: #ef4444;
+            border-color: #ef4444;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Dark mode para tarjetas del overview */
+        body.dark #section-inicio [style*="background:#ffffff"] {
+            background: #111827 !important;
+            border-color: #1e293b !important;
+        }
+        body.dark #section-inicio h3 { color: #f2c811 !important; }
+        body.dark #section-inicio li,
+        body.dark #section-inicio span { color: #cbd5e1 !important; }
+        body.dark #section-inicio p:not(.hero p) { color: #94a3b8 !important; }
+        body.dark #section-inicio [style*="background:#fefce8"] {
+            background: rgba(242,200,17,0.08) !important;
+            border-color: rgba(242,200,17,0.25) !important;
+        }
+        body.dark #section-inicio [style*="color:#92400e"] { color: #fbbf24 !important; }
+        body.dark #section-inicio [style*="color:#a16207"] { color: #d97706 !important; }
+    </style>
+    <script defer src="../../assets/js/course-section-progress.js" data-course-progress="powerbi"></script>
+</head>
+
+<body>
+    <div class="bg-pattern"></div>
+
+
+
+    <!-- Main Navigation Tabs -->
+    <nav class="main-nav-tabs">
+        <div class="nav-container">
+            <!-- Contenedor Izquierdo: Logo Power BI -->
+            <div style="display:flex; align-items:center; flex:1;">
+                <img src="https://img.icons8.com/color/48/power-bi-2021.png" alt="Power BI" width="36" height="36" style="display:block; flex-shrink:0;">
+            </div>
+
+            <!-- Contenedor Central: Tabs de navegación -->
+            <div style="display:flex; gap:0.25rem; align-items:center; flex-wrap:wrap; justify-content:center; flex:0 0 auto;">
+                <button class="main-nav-tab active" onclick="switchMainTab(event, 'section-inicio')">
+                    <i class="fas fa-house"></i> Inicio
+                </button>
+                <button class="main-nav-tab" onclick="switchMainTab(event, 'section-instalacion')">
+                    <i class="fas fa-screwdriver-wrench"></i> Herramientas
+                </button>
+                <button class="main-nav-tab" onclick="switchMainTab(event, 'section-cursos')">
+                    <i class="fas fa-circle-play"></i> Curso
+                </button>
+                <button class="main-nav-tab" onclick="switchMainTab(event, 'section-glosario')">
+                    <i class="fas fa-book"></i> Glosario
+                </button>
+            </div>
+
+            <!-- Contenedor Derecho: Controles de usuario -->
+            <div style="display:flex; align-items:center; gap:12px; flex:1; justify-content:flex-end;">
+                <!-- Barra de progreso -->
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <div style="width:100px; height:6px; background:var(--border); border-radius:10px; overflow:hidden;">
+                        <div id="progressFill" style="height:100%; background:linear-gradient(90deg, var(--primary), var(--primary-light)); width:0%; transition:width 0.5s ease; border-radius:10px;"></div>
+                    </div>
+                    <span id="progressText" style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">0%</span>
+                </div>
+
+                <!-- Usuario -->
+                <button onclick="changeUser()" style="display:flex; align-items:center; gap:6px; background:var(--bg-main); border:1px solid var(--border); border-radius:var(--radius-lg); padding:6px 12px; cursor:pointer; font-family:inherit; font-size:0.85rem; color:var(--text-secondary); transition:all 0.2s;">
+                    <i class="fas fa-user-circle" style="color:var(--primary);"></i>
+                    <span id="userNameDisplay">Invitado</span>
+                </button>
+
+                <!-- Toggle de tema -->
+                <button onclick="toggleTheme()" class="theme-toggle-header" style="width:36px; height:36px; background:var(--bg-main); border:1px solid var(--border); border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s;" title="Cambiar tema">
+                    <i class="fas fa-moon" style="color:var(--text-muted);"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- Sync status (hidden, kept for JS compatibility) -->
+    <div id="syncStatus" style="display:none;"><span></span></div>
+
+    <!-- Main Content Wrapper -->
+    <main class="main-content">
+
+        <!-- SECCIÓN: INICIO -->
+        <div id="section-inicio" class="main-content-section active">
+
+            <!-- Hero -->
+            <section class="hero" style="margin-bottom:1.5rem;">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-graduation-cap"></i>
+                        POWER BI ACADEMY
+                    </div>
+                    <h1>Aprende Power BI</h1>
+                    <p>Domina la visualización de datos y business intelligence con nuestro programa completo de capacitación para colaboradores.</p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-value">63</span>
+                            <span class="stat-label">Videos</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">3</span>
+                            <span class="stat-label">Niveles</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">~30h</span>
+                            <span class="stat-label">Duración</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">100%</span>
+                            <span class="stat-label">Práctico</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3 tarjetas de overview -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:1rem; margin-bottom:2rem;">
+
+                <!-- Lo que aprenderás -->
+                <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:1rem; padding:1.5rem; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                    <h3 style="font-size:0.95rem; font-weight:800; color:var(--primary-dark); margin-bottom:1rem; display:flex; align-items:center; gap:8px;">
+                        <i class="fas fa-graduation-cap"></i> Lo que aprenderás
+                    </h3>
+                    <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:10px;">
+                        <li style="display:flex; align-items:flex-start; gap:8px; font-size:0.875rem; color:#334155;">
+                            <i class="fas fa-check-circle" style="color:var(--primary-dark); margin-top:2px; flex-shrink:0;"></i>
+                            Crear dashboards y reportes profesionales
+                        </li>
+                        <li style="display:flex; align-items:flex-start; gap:8px; font-size:0.875rem; color:#334155;">
+                            <i class="fas fa-check-circle" style="color:var(--primary-dark); margin-top:2px; flex-shrink:0;"></i>
+                            Funciones DAX para análisis de datos
+                        </li>
+                        <li style="display:flex; align-items:flex-start; gap:8px; font-size:0.875rem; color:#334155;">
+                            <i class="fas fa-check-circle" style="color:var(--primary-dark); margin-top:2px; flex-shrink:0;"></i>
+                            Conexión a múltiples fuentes de datos
+                        </li>
+                        <li style="display:flex; align-items:flex-start; gap:8px; font-size:0.875rem; color:#334155;">
+                            <i class="fas fa-check-circle" style="color:var(--primary-dark); margin-top:2px; flex-shrink:0;"></i>
+                            Visualizaciones avanzadas y buenas prácticas
+                        </li>
+                    </ul>
+                    <p style="font-size:0.75rem; color:#94a3b8; margin-top:1rem; line-height:1.5;">
+                        Al finalizar el curso, estarás listo para analizar y visualizar cualquier dato empresarial con Power BI.
+                    </p>
+                </div>
+
+                <!-- Temas Destacados -->
+                <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:1rem; padding:1.5rem; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                    <h3 style="font-size:0.95rem; font-weight:800; color:var(--primary-dark); margin-bottom:1rem; display:flex; align-items:center; gap:8px;">
+                        <i class="fas fa-fire"></i> Temas Destacados
+                    </h3>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px 12px;">
+                        <span style="font-size:0.8rem; color:#475569; display:flex; align-items:center; gap:5px;"><span style="color:var(--primary-dark);">·</span> Interfaz Power BI</span>
+                        <span style="font-size:0.8rem; color:#475569; display:flex; align-items:center; gap:5px;"><span style="color:var(--primary-dark);">·</span> Importar datos</span>
+                        <span style="font-size:0.8rem; color:#475569; display:flex; align-items:center; gap:5px;"><span style="color:var(--primary-dark);">·</span> Power Query</span>
+                        <span style="font-size:0.8rem; color:#475569; display:flex; align-items:center; gap:5px;"><span style="color:var(--primary-dark);">·</span> Gráficos y tablas</span>
+                        <span style="font-size:0.8rem; color:#475569; display:flex; align-items:center; gap:5px;"><span style="color:var(--primary-dark);">·</span> DAX básico</span>
+                        <span style="font-size:0.8rem; color:#475569; display:flex; align-items:center; gap:5px;"><span style="color:var(--primary-dark);">·</span> DAX avanzado</span>
+                        <span style="font-size:0.8rem; color:#475569; display:flex; align-items:center; gap:5px;"><span style="color:var(--primary-dark);">·</span> Segmentadores</span>
+                        <span style="font-size:0.8rem; color:#475569; display:flex; align-items:center; gap:5px;"><span style="color:var(--primary-dark);">·</span> Formato condicional</span>
+                        <span style="font-size:0.8rem; color:#475569; display:flex; align-items:center; gap:5px;"><span style="color:var(--primary-dark);">·</span> Calendario DAX</span>
+                        <span style="font-size:0.8rem; color:#475569; display:flex; align-items:center; gap:5px;"><span style="color:var(--primary-dark);">·</span> Buenas prácticas</span>
+                    </div>
+                </div>
+
+                <!-- Requisitos de Ingreso -->
+                <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:1rem; padding:1.5rem; box-shadow:0 1px 3px rgba(0,0,0,0.04); position:relative; overflow:hidden;">
+                    <div style="position:absolute; top:0; right:0; width:3px; height:100%; background:linear-gradient(180deg, var(--primary), var(--primary-dark));"></div>
+                    <h3 style="font-size:0.95rem; font-weight:800; color:var(--primary-dark); margin-bottom:1rem; display:flex; align-items:center; gap:8px;">
+                        <i class="fas fa-list-check"></i> Requisitos de Ingreso
+                    </h3>
+                    <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:10px;">
+                        <li style="display:flex; align-items:flex-start; gap:8px; font-size:0.875rem; color:#334155;">
+                            <i class="fas fa-arrow-right" style="color:var(--primary-dark); margin-top:3px; font-size:0.75rem; flex-shrink:0;"></i>
+                            Manejo básico de computadora y Excel
+                        </li>
+                        <li style="display:flex; align-items:flex-start; gap:8px; font-size:0.875rem; color:#334155;">
+                            <i class="fas fa-arrow-right" style="color:var(--primary-dark); margin-top:3px; font-size:0.75rem; flex-shrink:0;"></i>
+                            <span><strong>NO</strong> es necesario saber programar</span>
+                        </li>
+                        <li style="display:flex; align-items:flex-start; gap:8px; font-size:0.875rem; color:#334155;">
+                            <i class="fas fa-arrow-right" style="color:var(--primary-dark); margin-top:3px; font-size:0.75rem; flex-shrink:0;"></i>
+                            <span><strong>NO</strong> es necesario conocimiento previo de Power BI</span>
+                        </li>
+                    </ul>
+                    <div style="margin-top:1.25rem; background:#fefce8; border:1px solid #fde68a; border-radius:0.75rem; padding:0.75rem;">
+                        <p style="font-size:0.8rem; font-weight:700; color:#92400e; display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+                            <i class="fas fa-lightbulb"></i> ¿Sin experiencia técnica?
+                        </p>
+                        <p style="font-size:0.75rem; color:#a16207; line-height:1.5;">
+                            Este curso está diseñado para que cualquier persona pueda dominar Power BI desde cero.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!-- FIN SECCIÓN: INICIO -->
+
+        <!-- SECCIÓN: INSTALACIÓN -->
+        <div id="section-instalacion" class="main-content-section">
+
+            <!-- ==================== INSTALACIÓN DE POWER BI ==================== -->
+            <section class="course-section" id="instalacion">
+                <div class="tools-hero">
+                    <div style="display:inline-flex; align-items:center; gap:8px; background:#EAB308; color:#000; font-size:0.72rem; font-weight:800; letter-spacing:0.08em; padding:5px 14px; border-radius:999px; margin-bottom:1.25rem; text-transform:uppercase;">
+                        <i class="fas fa-screwdriver-wrench"></i> Herramientas de Power BI
+                    </div>
+                    <h2 class="tools-hero-title">Herramientas y Recursos</h2>
+                    <p class="tools-hero-sub">Todo lo que necesitas para instalar y comenzar a usar Power BI Desktop en tu equipo.</p>
+                </div>
+
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <!-- Opción 1: Microsoft Store -->
+                    <div
+                        style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; position: relative; overflow: hidden;">
+                        <div
+                            style="position: absolute; top: 1rem; right: 1rem; background: linear-gradient(135deg, var(--accent-green) 0%, #059669 100%); color: white; padding: 4px 12px; border-radius: 100px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">
+                            Recomendada</div>
+
+                        <div
+                            style="width: 56px; height: 56px; background: linear-gradient(135deg, var(--accent-green) 0%, #059669 100%); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);">
+                            <i class="fab fa-windows" style="font-size: 1.75rem; color: white;"></i>
+                        </div>
+
+                        <h3
+                            style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">
+                            Opción 1: Microsoft Store</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">La versión
+                            de
+                            la
+                            tienda de Microsoft se actualiza automáticamente todos los meses. Es la opción más
+                            cómoda y
+                            segura.</p>
+
+                        <a href="ms-windows-store://pdp/?ProductId=9NTXR16HNW1T" target="_blank"
+                            style="display: inline-flex; align-items: center; gap: 8px; padding: 0.875rem 1.5rem; background: linear-gradient(135deg, var(--accent-green) 0%, #059669 100%); color: white; border-radius: var(--radius-md); text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);">
+                            <i class="fab fa-windows"></i>
+                            Abrir Microsoft Store
+                        </a>
+                    </div>
+
+                    <!-- Opción 2: Descarga Directa -->
+                    <div
+                        style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem;">
+                        <div
+                            style="width: 56px; height: 56px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; box-shadow: 0 4px 12px var(--primary-glow);">
+                            <i class="fas fa-globe" style="font-size: 1.75rem; color: white;"></i>
+                        </div>
+
+                        <h3
+                            style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-primary);">
+                            Opción 2: Descarga Directa</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">Si no
+                            tienes
+                            acceso a la tienda, puedes descargar el instalador directamente. Elige el idioma y la
+                            arquitectura (x64 recomendado).</p>
+
+                        <a href="https://www.microsoft.com/es-es/download/details.aspx?id=58494" target="_blank"
+                            style="display: inline-flex; align-items: center; gap: 8px; padding: 0.875rem 1.5rem; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: var(--on-primary); border-radius: var(--radius-md); text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 12px var(--primary-glow);">
+                            <i class="fas fa-download"></i>
+                            Ir a Sitio de Descarga
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Video: Conociendo la Herramienta -->
+                <div style="margin-top: 3rem;">
+                    <div style="text-align: center; margin-bottom: 1.5rem;">
+                        <h3
+                            style="font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">
+                            <i class="fas fa-play-circle" style="color: var(--primary); margin-right: 0.5rem;"></i>
+                            Conociendo la Herramienta
+                        </h3>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">Video introductorio para
+                            familiarizarte con Power BI</p>
+                    </div>
+
+                    <div class="video-card" data-id="ksAixZ7iY28" data-optional="true" onclick="openVideo('ksAixZ7iY28')"
+                        style="max-width: 650px; margin: 0 auto; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);">
+                        <div class="video-thumbnail">
+                            <img src="https://img.youtube.com/vi/ksAixZ7iY28/maxresdefault.jpg"
+                                alt="Conociendo Power BI" onerror="handleImgError(this)">
+                            <div class="play-btn"><i class="fas fa-play"></i></div>
+                        </div>
+                        <div class="video-info" style="padding: 1.25rem;">
+                            <h4 style="font-size: 1.1rem; margin-bottom: 0.25rem;">Interfase de Power BI - Cap. 06
+                            </h4>
+                            <span style="color: var(--text-muted); font-size: 0.875rem;">
+                                <i class="fas fa-video" style="margin-right: 0.25rem;"></i>
+                                Video Introductorio
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- FIN SECCIÓN: INSTALACIÓN -->
+
+        <!-- SECCIÓN: CURSOS -->
+        <div id="section-cursos" class="main-content-section">
+
+            <!-- ====== CURSO HERO BANNER ====== -->
+            <div class="curso-hero-banner">
+                <div class="curso-hero-left">
+                    <div style="display:inline-flex; align-items:center; gap:8px; background:var(--primary); color:#000; font-size:0.72rem; font-weight:800; letter-spacing:0.08em; padding:5px 14px; border-radius:999px; margin-bottom:1.25rem; text-transform:uppercase;">
+                        <i class="fas fa-circle-play"></i> Power BI de Cero a Experto
+                    </div>
+                    <h2 class="curso-hero-title">Contenido del Curso</h2>
+                    <p class="curso-hero-sub">63 videos organizados en 3 niveles. Marca cada clase para registrar tu avance.</p>
+                </div>
+                <div class="curso-hero-right">
+                    <div id="cursoCompletadoBadge" class="curso-completado-badge" style="display:none;">
+                        <i class="fas fa-trophy"></i> ¡Curso completado!
+                    </div>
+                    <button id="btnToggleAll" onclick="toggleTodosVistos()" class="btn-mark-all">
+                        <i class="fas fa-check-double"></i> Marcar todo como visto
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== CURSO INICIAL ==================== -->
+            <section class="course-section" id="inicial">
+                <div class="section-header">
+                    <div class="section-title">
+                        <div class="section-title-row">
+                            <div class="section-icon">1</div>
+                            <h2>Curso Inicial</h2>
+                        </div>
+                        <span>Fundamentos de Power BI &nbsp;·&nbsp; 3 clases</span>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-header">
+                        <div class="module-info">
+                            <span class="module-icon"><i class="fas fa-graduation-cap"></i></span>
+                            <span class="module-title">Introducción a Power BI</span>
+                        </div>
+                        <div class="module-actions">
+                        </div>
+                    </div>
+                    <div class="videos-grid">
+                        <div class="video-card" data-id="GQz7JS8QHzk" onclick="openVideo('GQz7JS8QHzk')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/GQz7JS8QHzk/maxresdefault.jpg" alt="Clase 1"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Clase 1: Configuración inicial</h4>
+                                <span>Video 1</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="m_JqvO-l5AI" onclick="openVideo('m_JqvO-l5AI')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/m_JqvO-l5AI/maxresdefault.jpg" alt="Clase 2"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Clase 2: Visualizaciones</h4>
+                                <span>Video 2</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="r5mZNaTjSf8" onclick="openVideo('r5mZNaTjSf8')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/r5mZNaTjSf8/maxresdefault.jpg" alt="Clase 3"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Clase 3: Dashboard final</h4>
+                                <span>Video 3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== CURSO BÁSICO ==================== -->
+            <section class="course-section" id="basico">
+                <div class="section-header">
+                    <div class="section-title">
+                        <div class="section-title-row">
+                            <div class="section-icon">2</div>
+                            <h2>Curso Básico</h2>
+                        </div>
+                        <span>Dashboards y Reportes &nbsp;·&nbsp; 46 clases</span>
+                    </div>
+                </div>
+
+                <!-- Módulo 1: Dashboard Reporte 01 -->
+                <div class="module">
+                    <div class="module-header">
+                        <div class="module-info">
+                            <span class="module-icon"><i class="fas fa-chart-bar"></i></span>
+                            <span class="module-title">Dashboard – Reporte N° 01</span>
+                        </div>
+                        <div class="module-actions">
+                        </div>
+                    </div>
+                    <div class="tabs-container" style="padding: 0 1.5rem;">
+                        <div class="tabs-header">
+                            <button class="tab-btn active" onclick="openTab(event, 'tab-data')">Gestión de
+                                Datos</button>
+                            <button class="tab-btn" onclick="openTab(event, 'tab-viz')">Visualización</button>
+                        </div>
+
+                        <div id="tab-data" class="tab-content active">
+                            <div class="videos-grid layout-grid">
+                                <div class="video-card" data-id="p2ewyOKQS7w" onclick="openVideo('p2ewyOKQS7w')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/p2ewyOKQS7w/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Importar datos desde Excel</h4><span>Video 8</span>
+                                    </div>
+                                </div>
+                                <div class="video-card" data-id="C47X8Vr74lo" onclick="openVideo('C47X8Vr74lo')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/C47X8Vr74lo/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Transformar datos con Power Query</h4><span>Video 9</span>
+                                    </div>
+                                </div>
+                                <div class="video-card" data-id="Vox4UcyBscg" onclick="openVideo('Vox4UcyBscg')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/Vox4UcyBscg/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Modelado de Datos</h4><span>Video 10</span>
+                                    </div>
+                                </div>
+                                <div class="video-card" data-id="iIkq4Em9XNg" onclick="openVideo('iIkq4Em9XNg')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/iIkq4Em9XNg/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Vista de datos vs Power Query</h4><span>Video 14</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tab-viz" class="tab-content">
+                            <div class="videos-grid layout-grid">
+                                <div class="video-card" data-id="zYqYF-9VyCQ" onclick="openVideo('zYqYF-9VyCQ')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/zYqYF-9VyCQ/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Gráficos de barras, columnas</h4><span>Video 11</span>
+                                    </div>
+                                </div>
+                                <div class="video-card" data-id="N8a1xZnAYWc" onclick="openVideo('N8a1xZnAYWc')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/N8a1xZnAYWc/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Tarjetas y Slicer</h4><span>Video 12</span>
+                                    </div>
+                                </div>
+                                <div class="video-card" data-id="9QDs3RliyjU" onclick="openVideo('9QDs3RliyjU')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/9QDs3RliyjU/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Aplicando Formato al reporte</h4><span>Video 13</span>
+                                    </div>
+                                </div>
+                                <div class="video-card" data-id="Er9Ucuu8kFs" onclick="openVideo('Er9Ucuu8kFs')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/Er9Ucuu8kFs/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Opciones de Página y bloqueo</h4><span>Video 15</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Módulo 2: Dashboard Reporte 02 -->
+                <div class="module">
+                    <div class="module-header">
+                        <div class="module-info">
+                            <span class="module-icon"><i class="fas fa-chart-line"></i></span>
+                            <span class="module-title">Dashboard – Reporte N° 02</span>
+                        </div>
+                        <div class="module-actions">
+                        </div>
+                    </div>
+                    <div class="videos-grid">
+                        <div class="video-card" data-id="HSYy6iCsSNo" onclick="openVideo('HSYy6iCsSNo')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/HSYy6iCsSNo/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Conexión de datos</h4><span>Video 17</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="Oe5c1E5kKhE" onclick="openVideo('Oe5c1E5kKhE')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/Oe5c1E5kKhE/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Tabla y Matriz</h4><span>Video 18</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="gfIzwWBLQOs" onclick="openVideo('gfIzwWBLQOs')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/gfIzwWBLQOs/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Columna Condicional</h4><span>Video 19</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="ouCKI9PqoVw" onclick="openVideo('ouCKI9PqoVw')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/ouCKI9PqoVw/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>TreeMap</h4><span>Video 20</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="Zev9RTtNilU" onclick="openVideo('Zev9RTtNilU')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/Zev9RTtNilU/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Mapa</h4><span>Video 21</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="BdzX_yrXPyE" onclick="openVideo('BdzX_yrXPyE')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/BdzX_yrXPyE/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Segmentación de datos</h4><span>Video 22</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="GjVUVIcbE2s" onclick="openVideo('GjVUVIcbE2s')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/GjVUVIcbE2s/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Importando más tablas</h4><span>Video 23</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="bfvXPHwTVnc" onclick="openVideo('bfvXPHwTVnc')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/bfvXPHwTVnc/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Función Si</h4><span>Video 24</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="E4mSBFHStOQ" onclick="openVideo('E4mSBFHStOQ')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/E4mSBFHStOQ/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Formato Condicional a mapa</h4><span>Video 25</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="HUZk7b6Rmwc" onclick="openVideo('HUZk7b6Rmwc')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/HUZk7b6Rmwc/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Formato Condicional a Matriz</h4><span>Video 26</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="-CDYIO77BcQ" onclick="openVideo('-CDYIO77BcQ')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/-CDYIO77BcQ/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Dispersión</h4><span>Video 27</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="r1F4f8xcIKI" onclick="openVideo('r1F4f8xcIKI')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/r1F4f8xcIKI/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Vista tabla y modo enfoque</h4><span>Video 28</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="VFjDfW4n-6M" onclick="openVideo('VFjDfW4n-6M')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/VFjDfW4n-6M/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Niveles de jerarquía</h4><span>Video 29</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="eO23f4ahda8" onclick="openVideo('eO23f4ahda8')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/eO23f4ahda8/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Grupos de Jerarquía</h4><span>Video 30</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="H05tUYiBJsA" onclick="openVideo('H05tUYiBJsA')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/H05tUYiBJsA/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Paneles de filtros</h4><span>Video 31</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Módulo 3: Funciones DAX Principiantes -->
+                <div class="module">
+                    <div class="module-header">
+                        <div class="module-info">
+                            <span class="module-icon"><i class="fas fa-calculator"></i></span>
+                            <span class="module-title">Funciones DAX para Principiantes</span>
+                        </div>
+                        <div class="module-actions">
+                        </div>
+                    </div>
+                    <div class="tabs-container" style="padding: 0 1.5rem;">
+                        <div class="tabs-header">
+                            <button class="tab-btn active" onclick="openTab(event, 'tab-dax-conceptos')">Conceptos
+                                Básicos</button>
+                            <button class="tab-btn" onclick="openTab(event, 'tab-dax-funciones')">Funciones de
+                                Agregación</button>
+                        </div>
+
+                        <div id="tab-dax-conceptos" class="tab-content active">
+                            <div class="videos-grid layout-grid">
+                                <div class="video-card" data-id="2ztgPMxFeBQ" onclick="openVideo('2ztgPMxFeBQ')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/2ztgPMxFeBQ/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Medida Explícita vs Implícita</h4><span>Video 32</span>
+                                    </div>
+                                </div>
+                                <div class="video-card" data-id="zz69txcrK-c" onclick="openVideo('zz69txcrK-c')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/zz69txcrK-c/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>La función CALCULATE</h4><span>Video 34</span>
+                                    </div>
+                                </div>
+                                <div class="video-card" data-id="IFhs6jSY5tg" onclick="openVideo('IFhs6jSY5tg')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/IFhs6jSY5tg/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>La función IF</h4><span>Video 35</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tab-dax-funciones" class="tab-content">
+                            <div class="videos-grid layout-grid">
+                                <div class="video-card" data-id="KL3BoCW4r04" onclick="openVideo('KL3BoCW4r04')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/KL3BoCW4r04/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Las funciones SUM y SUMX</h4><span>Video 33</span>
+                                    </div>
+                                </div>
+                                <div class="video-card" data-id="lZuXqvV50Hg" onclick="openVideo('lZuXqvV50Hg')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/lZuXqvV50Hg/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Contar con COUNTROWS</h4><span>Video 36</span>
+                                    </div>
+                                </div>
+                                <div class="video-card" data-id="LYzaNay_CyA" onclick="openVideo('LYzaNay_CyA')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/LYzaNay_CyA/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Promedio con AVERAGEX</h4><span>Video 37</span>
+                                    </div>
+                                </div>
+                                <div class="video-card" data-id="f2brq4iV_jA" onclick="openVideo('f2brq4iV_jA')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/f2brq4iV_jA/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Máximo y mínimo</h4><span>Video 38</span>
+                                    </div>
+                                </div>
+                                <div class="video-card" data-id="3cQ6elJvdOE" onclick="openVideo('3cQ6elJvdOE')">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/3cQ6elJvdOE/maxresdefault.jpg"
+                                            onerror="handleImgError(this)">
+                                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Concatenar valores</h4><span>Video 39</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Módulo 4: Dashboard Reporte 04 -->
+                <div class="module">
+                    <div class="module-header">
+                        <div class="module-info">
+                            <span class="module-icon"><i class="fas fa-briefcase"></i></span>
+                            <span class="module-title">Dashboard – Reporte N° 04</span>
+                        </div>
+                        <div class="module-actions">
+                        </div>
+                    </div>
+                    <div class="videos-grid">
+                        <div class="video-card" data-id="hB1TG5imZgs" onclick="openVideo('hB1TG5imZgs')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/hB1TG5imZgs/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Dashboard con Fotografías</h4><span>Video 40</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="cSH0ajkGF7s" onclick="openVideo('cSH0ajkGF7s')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/cSH0ajkGF7s/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Función DistinctCount y SUM</h4><span>Video 41</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="4Y1oUR5wHKk" onclick="openVideo('4Y1oUR5wHKk')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/4Y1oUR5wHKk/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Calcular porcentajes</h4><span>Video 42</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="fmOYi7hB08E" onclick="openVideo('fmOYi7hB08E')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/fmOYi7hB08E/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Iniciar sesión PB Service</h4><span>Video 43</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="YggtoK8WcsM" onclick="openVideo('YggtoK8WcsM')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/YggtoK8WcsM/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Fotografía por vendedor</h4><span>Video 44</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="Jky6TQ6qda4" onclick="openVideo('Jky6TQ6qda4')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/Jky6TQ6qda4/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Visualización tipo Columnas</h4><span>Video 45</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="0USL6Va7TfE" onclick="openVideo('0USL6Va7TfE')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/0USL6Va7TfE/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Creación del fondo</h4><span>Video 46</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="546Z_vD_zII" onclick="openVideo('546Z_vD_zII')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/546Z_vD_zII/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Función Concatenex y TopN</h4><span>Video 47</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Módulo 5: Dashboard Reporte 05 -->
+                <div class="module">
+                    <div class="module-header">
+                        <div class="module-info">
+                            <span class="module-icon"><i class="fas fa-rocket"></i></span>
+                            <span class="module-title">Dashboard – Reporte N° 05</span>
+                        </div>
+                        <div class="module-actions">
+                        </div>
+                    </div>
+                    <div class="videos-grid">
+                        <div class="video-card" data-id="NcA8o79kZUI" onclick="openVideo('NcA8o79kZUI')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/NcA8o79kZUI/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Conexión a origen de datos</h4><span>Video 48</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="iXcAzyCmjvo" onclick="openVideo('iXcAzyCmjvo')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/iXcAzyCmjvo/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Formula DAX Count</h4><span>Video 49</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="2F0O6wNf3tA" onclick="openVideo('2F0O6wNf3tA')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/2F0O6wNf3tA/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Fórmula DAX Average</h4><span>Video 50</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="oOXoWOi9NNg" onclick="openVideo('oOXoWOi9NNg')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/oOXoWOi9NNg/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Formula DAX YearFrac</h4><span>Video 51</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="wmHxol4zW74" onclick="openVideo('wmHxol4zW74')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/wmHxol4zW74/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Fórmula DAX If – I</h4><span>Video 52</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="JiMbswHtbd8" onclick="openVideo('JiMbswHtbd8')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/JiMbswHtbd8/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Fórmula DAX IF – II</h4><span>Video 53</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="aevKqt6x4_8" onclick="openVideo('aevKqt6x4_8')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/aevKqt6x4_8/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Diseñando la Plantilla</h4><span>Video 54</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="koXWjiRZAQk" onclick="openVideo('koXWjiRZAQk')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/koXWjiRZAQk/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Botones para navegación</h4><span>Video 55</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="JjxXKIH7J7U" onclick="openVideo('JjxXKIH7J7U')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/JjxXKIH7J7U/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Marcadores BookMarks</h4><span>Video 56</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="0q3UhU0A3Ew" onclick="openVideo('0q3UhU0A3Ew')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/0q3UhU0A3Ew/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Publicar y compartir informes</h4><span>Video 57</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="G_E2ZXDvowo" onclick="openVideo('G_E2ZXDvowo')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/G_E2ZXDvowo/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Preguntas y Respuestas</h4><span>Video 58</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="L5J3gy_cVAU" onclick="openVideo('L5J3gy_cVAU')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/L5J3gy_cVAU/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Insertar Vínculos</h4><span>Video 59</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="yGOGaBP4I0M" onclick="openVideo('yGOGaBP4I0M')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/yGOGaBP4I0M/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Mapa Coroplético</h4><span>Video 60</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="qySv5-xbO54" onclick="openVideo('qySv5-xbO54')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/qySv5-xbO54/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Filtros Top N</h4><span>Video 61</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== CURSO INTERMEDIO ==================== -->
+            <section class="course-section" id="intermedio">
+                <div class="section-header">
+                    <div class="section-title">
+                        <div class="section-title-row">
+                            <div class="section-icon">3</div>
+                            <h2>Curso Intermedio</h2>
+                        </div>
+                        <span>Buenas Prácticas y Calendario &nbsp;·&nbsp; 14 clases</span>
+                    </div>
+                </div>
+
+                <!-- Módulo: Buenas Prácticas -->
+                <div class="module">
+                    <div class="module-header">
+                        <div class="module-info">
+                            <span class="module-icon">📝</span>
+                            <span class="module-title">Buenas Prácticas en Reportes</span>
+                        </div>
+                        <div class="module-actions">
+                        </div>
+                    </div>
+                    <div class="videos-grid">
+                        <div class="video-card" data-id="6PcU4Rxmf7A" onclick="openVideo('6PcU4Rxmf7A')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/6PcU4Rxmf7A/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Buenas Prácticas con tablas Excel</h4><span>Video 70</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="raEYVjnmqTw" onclick="openVideo('raEYVjnmqTw')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/raEYVjnmqTw/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Buenas Prácticas con Modelado</h4><span>Video 71</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="_ZQzqIXtSAk" onclick="openVideo('_ZQzqIXtSAk')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/_ZQzqIXtSAk/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Buenas Prácticas con DAX</h4><span>Video 72</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Módulo: Tabla de Calendario -->
+                <div class="module">
+                    <div class="module-header">
+                        <div class="module-info">
+                            <span class="module-icon">📅</span>
+                            <span class="module-title">Tabla de Calendario</span>
+                        </div>
+                        <div class="module-actions">
+                        </div>
+                    </div>
+                    <div class="videos-grid">
+                        <div class="video-card" data-id="tEmVlRpEiHM" onclick="openVideo('tEmVlRpEiHM')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/tEmVlRpEiHM/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Creación de Tablas Calendario</h4><span>Video 82</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="mXlDFdCe86E" onclick="openVideo('mXlDFdCe86E')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/mXlDFdCe86E/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Tabla Calendario con DAX</h4><span>Video 83</span>
+                            </div>
+                        </div>
+                        <div class="video-card" data-id="oUOsYfQei68" onclick="openVideo('oUOsYfQei68')">
+                            <div class="video-thumbnail">
+                                <img src="https://img.youtube.com/vi/oUOsYfQei68/maxresdefault.jpg"
+                                    onerror="handleImgError(this)">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Tabla Calendario con M</h4><span>Video 84</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- FIN SECCIÓN: CURSOS -->
+
+        <!-- SECCIÓN: FUNCIONES ESPECÍFICAS -->
+        <div id="section-funciones" class="main-content-section">
+            <section class="course-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <div class="section-title-row">
+                            <div class="section-icon"></div>
+                            <h2>Funciones Específicas</h2>
+                        </div>
+                        <span>Tutoriales especializados y casos de uso avanzados</span>
+                    </div>
+                </div>
+
+                <div style="text-align: center; padding: 4rem 2rem;">
+                    <i class="fas fa-construction"
+                        style="font-size: 4rem; color: var(--text-muted); margin-bottom: 1.5rem;"></i>
+                    <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">Próximamente</h3>
+                    <p style="color: var(--text-secondary);">Estamos preparando contenido especializado con casos de
+                        uso
+                        avanzados y funciones específicas de Power BI.</p>
+                </div>
+            </section>
+        </div>
+        <!-- FIN SECCIÓN: FUNCIONES ESPECÍFICAS -->
+
+        <!-- SECCIÓN: GLOSARIO -->
+        <div id="section-glosario" class="main-content-section">
+            <div style="animation: fadeIn 0.3s ease;">
+
+                <!-- Header + buscador -->
+                <div style="margin-bottom:2rem;">
+                    <div style="display:flex; align-items:center; gap:12px; margin-bottom:0.75rem;">
+                        <div style="width:4px; height:40px; background:linear-gradient(180deg, var(--primary), var(--primary-dark)); border-radius:100px; flex-shrink:0;"></div>
+                        <div>
+                            <h2 style="font-size:1.75rem; font-weight:900; letter-spacing:-0.03em; color:#0f172a; margin:0;">Glosario de Power BI</h2>
+                            <p style="font-size:0.875rem; color:#64748b; margin:2px 0 0 0;">50 términos extraídos del material del curso</p>
+                        </div>
+                    </div>
+                    <div style="position:relative; margin-top:1.25rem;">
+                        <i class="fas fa-search" style="position:absolute; left:16px; top:50%; transform:translateY(-50%); color:#94a3b8; pointer-events:none;"></i>
+                        <input id="glossarySearch" type="text" placeholder="Buscar término, definición o propósito..."
+                            oninput="filterGlossary(this.value)"
+                            class="glossary-search-input"
+                            style="width:100%; padding:0.75rem 2.5rem 0.75rem 2.75rem; border-radius:1rem; font-size:0.875rem; outline:none; font-family:inherit; transition: border-color 0.2s;">
+                        <button onclick="document.getElementById('glossarySearch').value=''; filterGlossary('');"
+                            id="glossaryClearBtn" style="display:none; position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; color:#94a3b8; cursor:pointer; font-size:0.875rem;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div id="glossarySearchInfo" style="display:none; font-size:0.8rem; color:#94a3b8; margin-top:0.5rem;"></div>
+                </div>
+
+                <!-- Contenedor de secciones -->
+                <div id="glossarySections"></div>
+
+                <!-- Resultados de búsqueda -->
+                <div id="glossaryResults" style="display:none;">
+                    <div id="glossaryResultsGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:1rem;"></div>
+                    <div id="glossaryNoResults" style="display:none; text-align:center; padding:4rem 2rem; color:#94a3b8;">
+                        <i class="fas fa-search" style="font-size:2.5rem; opacity:0.3; display:block; margin-bottom:1rem;"></i>
+                        <p style="font-weight:600;">Sin resultados</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!-- FIN SECCIÓN: GLOSARIO -->
+
+        <footer class="footer">
+            <p>© 2025 Academia TI · Todos los derechos reservados</p>
+        </footer>
+    </main>
+
+    <script>
+        // ============================================
+        // CONFIGURACIÓN - Progreso guardado en este navegador
+        // ============================================
+        const STORAGE_KEY = 'powerbi_progress_v3';
+        const THEME_KEY = 'powerbi_theme_v3';
+        const USER_KEY = 'powerbi_user_id';
+
+        let watchedVideos = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        let userId = localStorage.getItem(USER_KEY) || '';
+        let isSyncing = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            checkUserAndInit();
+            initNavigation();
+        });
+
+        // ============================================
+        // SISTEMA DE USUARIO
+        // ============================================
+        function checkUserAndInit() {
+            loadProgressFromCloud();
+        }
+
+        // ============================================
+        // MAIN TAB NAVIGATION
+        // ============================================
+        function switchMainTab(event, sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.main-content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Deactivate all tabs
+            document.querySelectorAll('.main-nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Activate clicked tab
+            event.currentTarget.classList.add('active');
+
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================
+        // PROGRESO LOCAL (sin servicios externos)
+        // ============================================
+        async function loadProgressFromCloud() {
+            // El progreso se guarda y se lee solo desde localStorage
+            watchedVideos = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            updateUserDisplay();
+            showNotification('👋 ¡Hola ' + userId + '!', 'success');
+            initProgress();
+
+        }
+
+        function updateUserDisplay() {
+            const nameDisplay = document.getElementById('userNameDisplay');
+            if (nameDisplay) {
+                nameDisplay.textContent = userId || 'Sin usuario';
+            }
+        }
+
+        function changeUser() {
+            if (confirm('¿Cambiar de usuario? Tu progreso local se mantendrá.')) {
+                localStorage.removeItem(USER_KEY);
+                userId = '';
+                showUserModal();
+            }
+        }
+
+        function updateSyncStatus(message, isLoading = false) {
+            const status = document.getElementById('syncStatus');
+            if (status) {
+                status.innerHTML = `
+                    <i class="fas fa-cloud${isLoading ? ' fa-spin' : ''}" style="color:${isLoading ? 'var(--primary)' : 'var(--accent-green)'}"></i>
+                    <span>${message}</span>
+                `;
+            }
+        }
+
+        async function saveProgressToCloud() {
+            if (isSyncing) return;
+            isSyncing = true;
+            updateSyncStatus('Guardando...', true);
+
+            try {
+                const _optIds = Array.from(document.querySelectorAll('.video-card[data-optional="true"]')).map(c => c.dataset.id);
+                const total = Array.from(document.querySelectorAll('.video-card')).filter(c => c.dataset.optional !== 'true').length;
+                const watched = watchedVideos.filter(id => !_optIds.includes(id)).length;
+                const percent = total === 0 ? 0 : Math.round((watched / total) * 100);
+
+                // El progreso ya quedó en localStorage; solo se informa el estado
+                updateSyncStatus(`✓ Guardado (${percent}%)`, false);
+            } catch (error) {
+                updateSyncStatus('⚠ Error', false);
+                console.error('Error guardando progreso:', error);
+            }
+            isSyncing = false;
+        }
+
+        // ============================================
+        // INDICADORES VISUALES
+        // ============================================
+        function showSyncIndicator(message) {
+            let indicator = document.getElementById('syncIndicator');
+            if (!indicator) {
+                indicator = document.createElement('div');
+                indicator.id = 'syncIndicator';
+                indicator.style.cssText = 'position:fixed;top:20px;right:20px;background:var(--primary);color:#1a1a1a;padding:0.75rem 1.25rem;border-radius:var(--radius-md);font-size:0.9rem;z-index:9999;display:flex;align-items:center;gap:0.5rem;box-shadow:var(--shadow-lg);';
+                document.body.appendChild(indicator);
+            }
+            indicator.innerHTML = `<i class="fas fa-sync fa-spin"></i> ${message}`;
+            indicator.style.display = 'flex';
+        }
+
+        function hideSyncIndicator() {
+            const indicator = document.getElementById('syncIndicator');
+            if (indicator) indicator.style.display = 'none';
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            const colors = {
+                success: '#10b981',
+                warning: '#f59e0b',
+                error: '#ef4444',
+                info: 'var(--primary)'
+            };
+            notification.style.cssText = `position:fixed;top:20px;right:20px;background:${colors[type]};color:white;padding:0.75rem 1.25rem;border-radius:var(--radius-md);font-size:0.9rem;z-index:9999;box-shadow:var(--shadow-lg);animation:slideIn 0.3s ease;`;
+            notification.innerHTML = message;
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // ============================================
+        // FUNCIONES ORIGINALES (MEJORADAS)
+        // ============================================
+        function initTheme() {
+            const isDark = localStorage.getItem(THEME_KEY) === 'dark';
+            if (isDark) {
+                document.body.classList.add('dark');
+                updateThemeUI(true);
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle('dark');
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+            updateThemeUI(isDark);
+        }
+
+        function updateThemeUI(isDark) {
+            const btn = document.querySelector('.theme-toggle');
+            if (btn) {
+                btn.innerHTML = isDark
+                    ? '<i class="fas fa-sun"></i><span>Modo Claro</span>'
+                    : '<i class="fas fa-moon"></i><span>Modo Oscuro</span>';
+            }
+        }
+
+        function initProgress() {
+            const cards = document.querySelectorAll('.video-card');
+
+            cards.forEach((card, index) => {
+                const videoId = card.dataset.id;
+                if (!videoId) return;
+
+                // --- 1. Transformación Visual Estilo Angular ---
+                // Reemplazar miniatura por el logo PowerBI oficial 
+                const thumbImg = card.querySelector('.video-thumbnail img');
+                if (thumbImg && !thumbImg.src.includes('icons8')) {
+                    thumbImg.src = 'https://img.icons8.com/color/100/power-bi-2021.png';
+                    thumbImg.removeAttribute('onerror');
+                    
+                    // Añadir badge VIDEO
+                    if (!card.querySelector('.badge-video')) {
+                        const badge = document.createElement('div');
+                        badge.className = 'badge-video';
+                        badge.textContent = 'VIDEO';
+                        card.querySelector('.video-thumbnail').appendChild(badge);
+                    }
+                }
+
+                // Modificar la información (Clase y Botón)
+                const infoDiv = card.querySelector('.video-info');
+                if (infoDiv && !infoDiv.querySelector('.clase-label')) {
+                    // Agregar etiqueta CLASE X (omitir en opcionales)
+                    const claseLabel = document.createElement('span');
+                    claseLabel.className = 'clase-label';
+                    if (card.dataset.optional === 'true') claseLabel.style.display = 'none';
+                    // Índice dentro del grid/módulo, no global
+                    const parentGrid = card.closest('.videos-grid');
+                    const siblingsInGrid = parentGrid ? Array.from(parentGrid.querySelectorAll('.video-card')) : [];
+                    const localIndex = siblingsInGrid.indexOf(card);
+                    claseLabel.textContent = `CLASE ${localIndex >= 0 ? localIndex + 1 : index + 1}`;
+                    infoDiv.insertBefore(claseLabel, infoDiv.firstChild);
+
+                    // Agregar botón Ver Clase
+                    const btnVer = document.createElement('div');
+                    btnVer.className = 'btn-ver-clase';
+                    btnVer.innerHTML = '<i class="fas fa-play-circle"></i> Ver Clase';
+                    infoDiv.appendChild(btnVer);
+
+                    // Agregar botón Material solo para módulos multi-material (Inicial)
+                    const moduleEl = card.closest('.module');
+                    const allDownloads = moduleEl ? Array.from(moduleEl.querySelectorAll('.module-actions a.btn-download')) : [];
+                    if (allDownloads.length > 1) {
+                        const matchedLink = allDownloads[localIndex] || allDownloads[0];
+                        if (matchedLink) {
+                            const btnMat = document.createElement('a');
+                            btnMat.className = 'btn-material-card';
+                            btnMat.href = matchedLink.href;
+                            btnMat.target = '_blank';
+                            btnMat.innerHTML = '<i class="fas fa-file-arrow-down"></i> Material';
+                            btnMat.addEventListener('click', e => e.stopPropagation());
+                            infoDiv.appendChild(btnMat);
+                        }
+                    }
+                }
+
+                // --- 2. Lógica del Checkbox existente ---
+                // Omitir checkbox en videos opcionales
+                if (card.dataset.optional === 'true') return;
+
+                if (card.querySelector('.video-checkbox')) {
+                    const existingCheckbox = card.querySelector('.video-checkbox');
+                    existingCheckbox.checked = watchedVideos.includes(videoId);
+                    if (existingCheckbox.checked) card.classList.add('watched');
+                    else card.classList.remove('watched');
+                    return;
+                }
+
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.className = 'video-checkbox';
+                checkbox.title = 'Marcar como visto';
+                checkbox.checked = watchedVideos.includes(videoId);
+
+                if (checkbox.checked) card.classList.add('watched');
+
+                checkbox.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleWatched(videoId, checkbox.checked, card);
+                });
+
+                card.querySelector('.video-thumbnail').appendChild(checkbox);
+            });
+
+            // Agregar tarjeta de material al inicio de grids en módulos con 1 solo archivo
+            document.querySelectorAll('.module').forEach(mod => {
+                const downloads = Array.from(mod.querySelectorAll('.module-actions a.btn-download'));
+                if (downloads.length !== 1) return;
+                const url = downloads[0].href;
+                const grids = mod.querySelectorAll('.videos-grid');
+                grids.forEach(grid => {
+                    if (grid.querySelector('.material-card-item')) return;
+                    const matCard = document.createElement('div');
+                    matCard.className = 'material-card-item';
+                    matCard.innerHTML = `
+                        <div class="material-card-inner">
+                            <span class="material-card-tag"><i class="fas fa-file-zipper"></i> MATERIAL</span>
+                            <div class="material-card-icon"><i class="fas fa-folder-open"></i></div>
+                            <p class="material-card-label">Archivos de la clase</p>
+                            <a href="${url}" target="_blank" class="material-card-btn" onclick="event.stopPropagation()">
+                                <i class="fas fa-download"></i> Descargar
+                            </a>
+                        </div>`;
+                    grid.insertBefore(matCard, grid.firstChild);
+                });
+            });
+
+            updateProgressBar();
+        }
+
+        function toggleWatched(videoId, isChecked, card) {
+            if (isChecked) {
+                if (!watchedVideos.includes(videoId)) watchedVideos.push(videoId);
+                card.classList.add('watched');
+            } else {
+                watchedVideos = watchedVideos.filter(id => id !== videoId);
+                card.classList.remove('watched');
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(watchedVideos));
+            updateProgressBar();
+
+            // Actualizar el indicador de guardado
+            saveProgressToCloud();
+        }
+
+        function updateProgressBar() {
+            const allCards = Array.from(document.querySelectorAll('.video-card'));
+            const requiredCards = allCards.filter(c => c.dataset.optional !== 'true');
+            const requiredIds = requiredCards.map(c => c.dataset.id);
+            const total = requiredIds.length;
+            const watched = watchedVideos.filter(id => requiredIds.includes(id)).length;
+            const percent = total === 0 ? 0 : Math.round((watched / total) * 100);
+
+            // Guardar el total real para sincronizar con el portal principal
+            if (total > 0) {
+                localStorage.setItem('powerbi_total_videos', String(total));
+            }
+
+            const fill = document.getElementById('progressFill');
+            const text = document.getElementById('progressText');
+            if (fill) fill.style.width = `${percent}%`;
+            if (text) text.textContent = `${percent}%`;
+
+            // Botón: ocultar cuando todo está completado
+            const btn = document.getElementById('btnToggleAll');
+            if (btn) btn.style.display = (watched >= total) ? 'none' : 'inline-flex';
+
+            // Badge ¡Curso completado!
+            const badge = document.getElementById('cursoCompletadoBadge');
+            if (badge) {
+                const wasDone = badge.style.display !== 'none';
+                badge.style.display = (percent === 100) ? 'inline-flex' : 'none';
+                if (percent === 100 && !wasDone) {
+                    badge.style.animation = 'none';
+                    setTimeout(() => { badge.style.animation = ''; }, 10);
+                }
+            }
+        }
+
+        function toggleTodosVistos() {
+            const allRequired = Array.from(document.querySelectorAll('.video-card')).filter(c => c.dataset.optional !== 'true');
+            allRequired.forEach(card => {
+                const id = card.dataset.id;
+                if (id && !watchedVideos.includes(id)) watchedVideos.push(id);
+                card.classList.add('watched');
+                const cb = card.querySelector('.video-checkbox');
+                if (cb) cb.checked = true;
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(watchedVideos));
+            updateProgressBar();
+            saveProgressToCloud();
+            showNotification('✅ Todos los videos marcados como vistos', 'success');
+        }
+
+        function navigateToSubSection(event, sectionId, elementId) {
+            // Switch Main Tab first
+            switchMainTab(event, sectionId);
+
+            // Scroll to element
+            setTimeout(() => {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    const headerOffset = 140; // Approx header height
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+            }, 100);
+        }
+
+        function initNavigation() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    if (scrollY >= sectionTop) current = section.getAttribute('id');
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+                });
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 1024) toggleSidebar();
+                });
+            });
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.querySelector('.mobile-overlay').classList.toggle('active');
+        }
+
+        function openVideo(videoId) {
+            if (!videoId) return;
+            
+            // Si el modal ya existe, solo cambiar el src del iframe y mostrarlo
+            let modal = document.getElementById('videoModal');
+            let iframe;
+            
+            if (!modal) {
+                // Crear el DOM del modal si no existe
+                modal = document.createElement('div');
+                modal.id = 'videoModal';
+                modal.className = 'video-modal-overlay';
+                
+                const toolbar = document.createElement('div');
+                toolbar.className = 'video-modal-toolbar';
+
+                const closeBtn = document.createElement('button');
+                closeBtn.className = 'video-modal-close';
+                closeBtn.innerHTML = '<i class="fas fa-arrow-left"></i> Volver al curso';
+                closeBtn.onclick = closeVideoModal;
+                toolbar.appendChild(closeBtn);
+
+                const content = document.createElement('div');
+                content.className = 'video-modal-content';
+
+                iframe = document.createElement('iframe');
+                iframe.id = 'videoIframe';
+                iframe.setAttribute('frameborder', '0');
+                iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+                iframe.setAttribute('allowfullscreen', 'true');
+                iframe.style.width = '100%';
+                iframe.style.height = '100%';
+                iframe.style.borderRadius = 'var(--radius-lg)';
+
+                content.appendChild(iframe);
+                modal.appendChild(toolbar);
+                modal.appendChild(content);
+                
+                // Cerrar al clickear el fondo oscuro
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        closeVideoModal();
+                    }
+                });
+                
+                document.body.appendChild(modal);
+            } else {
+                iframe = document.getElementById('videoIframe');
+            }
+            
+            // Evitar scroll del body
+            document.body.style.overflow = 'hidden';
+            
+            // Asignar src (autoplay 1 para que empiece solo al abrir)
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            
+            // Mostrar modal
+            modal.classList.add('active');
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const iframe = document.getElementById('videoIframe');
+            if (modal && iframe) {
+                iframe.src = ''; // Detener video
+                modal.classList.remove('active');
+                document.body.style.overflow = ''; // Restaurar scroll
+            }
+        }
+
+        function handleImgError(img) {
+            const src = img.src;
+            if (src.includes('maxresdefault')) img.src = src.replace('maxresdefault', 'sddefault');
+            else if (src.includes('sddefault')) img.src = src.replace('sddefault', 'hqdefault');
+        }
+
+        // Animaciones CSS para notificaciones
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+            @keyframes slideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+        `;
+        document.head.appendChild(style);
+
+
+        // ============================================
+        // TABS LOGIC
+        // ============================================
+        function openTab(evt, tabName) {
+            // Hide all tab contents in this container
+            const container = evt.currentTarget.closest('.tabs-container');
+            const contents = container.querySelectorAll('.tab-content');
+            contents.forEach(c => c.classList.remove('active'));
+
+            // Deactivate all buttons in this container
+            const buttons = container.querySelectorAll('.tab-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+
+            // Show current tab and activate button
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // ============================================
+        // CARRUSEL PREMIUM LOGIC
+        // ============================================
+        function initCarousels() {
+            // Only apply carousel to grids NOT in layout-grid mode
+            const grids = document.querySelectorAll('.videos-grid:not(.layout-grid)');
+
+            grids.forEach(grid => {
+                // Wrapper para controles
+                const wrapper = document.createElement('div');
+                wrapper.className = 'carousel-wrapper';
+                grid.parentNode.insertBefore(wrapper, grid);
+                wrapper.appendChild(grid);
+
+                // Botones
+                const prevBtn = document.createElement('button');
+                prevBtn.className = 'carousel-btn prev hidden'; // Start hidden
+                prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'carousel-btn next';
+                nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+
+                wrapper.appendChild(prevBtn);
+                wrapper.appendChild(nextBtn);
+
+                // Scroll Logic
+                const scrollAmount = 300; // Card + gap aprox
+
+                prevBtn.addEventListener('click', () => {
+                    grid.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+                });
+
+                nextBtn.addEventListener('click', () => {
+                    grid.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                });
+
+                // Visibilidad dinámica
+                const checkScroll = () => {
+                    // Tolerancia de 5px
+                    const maxScrollLeft = grid.scrollWidth - grid.clientWidth - 5;
+
+                    if (grid.scrollLeft <= 5) prevBtn.classList.add('hidden');
+                    else prevBtn.classList.remove('hidden');
+
+                    if (grid.scrollLeft >= maxScrollLeft) nextBtn.classList.add('hidden');
+                    else nextBtn.classList.remove('hidden');
+
+                    // Si no hay scroll, ocultar ambos
+                    if (grid.scrollWidth <= grid.clientWidth) {
+                        prevBtn.classList.add('hidden');
+                        nextBtn.classList.add('hidden');
+                    }
+                };
+
+                grid.addEventListener('scroll', checkScroll);
+                window.addEventListener('resize', checkScroll);
+
+                // Init
+                setTimeout(checkScroll, 200);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(initCarousels, 100);
+            renderGlossary();
+            addModuleNumbers();
+        });
+
+        function addModuleNumbers() {
+            // Por cada sección de curso, numera sus módulos independientemente
+            document.querySelectorAll('.course-section').forEach(section => {
+                const modules = section.querySelectorAll('.module');
+                modules.forEach((mod, idx) => {
+                    const info = mod.querySelector('.module-info');
+                    if (!info || info.querySelector('.module-number-badge')) return;
+                    const badge = document.createElement('span');
+                    badge.className = 'module-number-badge';
+                    badge.textContent = idx + 1;
+                    info.insertBefore(badge, info.firstChild);
+                });
+            });
+        }
+
+        // ============================================
+        // GLOSARIO POWER BI
+        // ============================================
+        const GLOSSARY_DATA = [
+            {
+                title: 'CONCEPTOS FUNDAMENTALES',
+                entries: [
+                    { term: 'POWER BI DESKTOP', definition: 'Aplicación gratuita de escritorio para crear reportes y dashboards interactivos con datos.', purpose: 'Conectar fuentes de datos, transformarlas con Power Query, modelarlas y construir visualizaciones profesionales.' },
+                    { term: 'REPORTE (REPORT)', definition: 'Colección de visualizaciones en una o varias páginas, todas basadas en el mismo modelo de datos.', purpose: 'Analizar datos desde múltiples perspectivas, con gráficos, tablas, mapas y filtros interactivos.' },
+                    { term: 'DASHBOARD', definition: 'Lienzo de una sola página con tiles (fragmentos) de uno o más reportes, disponible en Power BI Service.', purpose: 'Mostrar métricas clave a vista rápida. A diferencia del reporte, el dashboard no permite filtros interactivos directos.' },
+                    { term: 'VISUAL / GRÁFICO', definition: 'Elemento visual que representa datos: barras, columnas, líneas, tarjetas, mapas, treemaps, etc.', purpose: 'Transformar números en gráficas comprensibles para tomar decisiones basadas en datos.' },
+                    { term: 'PBIX', definition: 'Extensión de archivo propietario de Power BI Desktop que contiene datos, modelo y visualizaciones.', purpose: 'Guardar y compartir el trabajo completo de Power BI. Incluye las transformaciones, relaciones y reportes.' },
+                    { term: 'POWER BI SERVICE', definition: 'Plataforma web en la nube (app.powerbi.com) para publicar, compartir y colaborar en reportes.', purpose: 'Publicar reportes desde Power BI Desktop para que otros usuarios los vean y consuman desde el navegador.' },
+                ]
+            },
+            {
+                title: 'IMPORTACIÓN Y TRANSFORMACIÓN DE DATOS',
+                entries: [
+                    { term: 'POWER QUERY', definition: 'Editor integrado en Power BI para extraer, limpiar y transformar datos antes de cargarlos al modelo.', purpose: 'Eliminar columnas innecesarias, cambiar tipos de datos, filtrar filas, combinar tablas y preparar datos para el análisis.' },
+                    { term: 'ORIGEN DE DATOS', definition: 'Fuente desde la que Power BI extrae datos: Excel, CSV, SQL Server, web, SharePoint, etc.', purpose: 'Conectar distintos sistemas para consolidar la información en un único modelo de análisis.' },
+                    { term: 'ETL', definition: 'Extract, Transform, Load. Proceso de extraer datos de su origen, transformarlos y cargarlos al modelo.', purpose: 'Garantizar que los datos lleguen limpios, consistentes y listos para ser analizados con DAX.' },
+                    { term: 'TABLA', definition: 'Conjunto estructurado de filas y columnas que representa datos dentro del modelo de Power BI.', purpose: 'Almacenar registros de un tipo específico: ventas, clientes, productos, fechas, empleados, etc.' },
+                    { term: 'RELACIÓN', definition: 'Vínculo entre dos tablas a través de columnas con valores en común (clave principal – clave foránea).', purpose: 'Permitir que los filtros y cálculos se propaguen entre tablas. Ej: filtrar ventas por el nombre del producto.' },
+                    { term: 'COLUMNA CALCULADA', definition: 'Columna nueva creada con una fórmula DAX que se evalúa fila por fila en el momento de carga.', purpose: 'Crear campos derivados como "Ingreso = Qtde × Precio_Unitario" directamente en el modelo.' },
+                    { term: 'CARDINALIDAD', definition: 'Tipo de relación entre tablas: uno a uno (1:1), uno a muchos (1:N) o muchos a muchos (N:N).', purpose: 'Entender cómo se conectan las tablas para evitar errores de filtrado y diseñar un modelo correcto.' },
+                ]
+            },
+            {
+                title: 'MODELO DE DATOS',
+                entries: [
+                    { term: 'MODELO EN ESTRELLA', definition: 'Arquitectura de modelo de datos con una tabla de hechos central rodeada de tablas de dimensión.', purpose: 'Estructura recomendada en Power BI por su rendimiento, claridad y correcta propagación de filtros.' },
+                    { term: 'TABLA DE HECHOS (FACT TABLE)', definition: 'Tabla principal con datos cuantitativos y transaccionales: ventas, llamadas, pedidos, registros de asistencia.', purpose: 'Concentrar las métricas que se quieren analizar. Ej: bd_ventas_ESP con ID, Fecha, Cod_Tienda, Qtde, Precio.' },
+                    { term: 'TABLA DE DIMENSIÓN', definition: 'Tabla descriptiva con atributos para filtrar, agrupar o categorizar los datos de la fact table.', purpose: 'Aportar contexto a los números. Ej: tabla de Productos, tabla de Tiendas, tabla Calendario, tabla de Empleados.' },
+                    { term: 'GRANULARIDAD', definition: 'Nivel de detalle de cada fila en una tabla (por transacción, por día, por empleado, etc.).', purpose: 'Definir qué representa cada registro. Las relaciones solo funcionan bien cuando la granularidad está bien definida.' },
+                    { term: 'TABLA PUENTE (BRIDGE TABLE)', definition: 'Tabla intermedia que resuelve relaciones muchos a muchos entre dos tablas del modelo.', purpose: 'Evitar errores de filtrado bidireccional y ambigüedades en el modelo cuando hay relaciones N:N.' },
+                ]
+            },
+            {
+                title: 'FUNCIONES DAX',
+                entries: [
+                    { term: 'DAX', definition: 'Data Analysis Expressions. Lenguaje de fórmulas de Power BI para crear medidas y columnas calculadas.', purpose: 'Calcular KPIs, acumulados, ratios, variaciones y cualquier métrica compleja sobre el modelo de datos.' },
+                    { term: 'MEDIDA (MEASURE)', definition: 'Cálculo dinámico escrito en DAX que se evalúa según el contexto de filtros del reporte.', purpose: 'Calcular totales, promedios, porcentajes u otros indicadores que cambian al segmentar los datos por fecha, región, etc.' },
+                    { term: 'MEDIDA EXPLÍCITA', definition: 'Medida definida manualmente por el usuario usando una fórmula DAX en el panel de datos.', purpose: 'Tener control total sobre el cálculo. Ej: Total Ventas = SUM(bd_ventas_ESP[Precio_Unitario] * bd_ventas_ESP[Qtde]).' },
+                    { term: 'MEDIDA IMPLÍCITA', definition: 'Cálculo automático que Power BI genera al arrastrar una columna numérica a un visual (suma, conteo, etc.).', purpose: 'Acceso rápido a totales básicos. No recomendada para modelos complejos: mejor usar medidas explícitas.' },
+                    { term: 'CALCULATE', definition: 'Función DAX que evalúa una expresión bajo uno o más filtros modificados o nuevos.', purpose: 'Base del DAX avanzado. Permite calcular ventas de un año específico, de una categoría o bajo cualquier condición.' },
+                    { term: 'SUM / SUMX', definition: 'SUM suma todos los valores de una columna. SUMX itera tabla por tabla y suma una expresión por fila.', purpose: 'SUM para totales directos. SUMX para cálculos fila por fila. Ej: SUMX(Ventas, Ventas[Qtde] * Ventas[Precio]).' },
+                    { term: 'COUNTROWS', definition: 'Cuenta el número de filas de una tabla o de una tabla filtrada.', purpose: 'Contar transacciones, clientes únicos (con DISTINCTCOUNT) o registros que cumplen una condición.' },
+                    { term: 'IF', definition: 'Devuelve un valor si una condición es verdadera y otro si es falsa.', purpose: 'Clasificar registros o crear categorías dinámicas. Ej: IF(Ventas[Qtde]>100,"Alto","Bajo").' },
+                    { term: 'AVERAGE / AVERAGEX', definition: 'AVERAGE calcula el promedio de una columna. AVERAGEX itera una tabla y promedia una expresión por fila.', purpose: 'Calcular promedios de ventas, tiempos de respuesta, índices de satisfacción, etc.' },
+                    { term: 'MAX / MIN', definition: 'Devuelven el valor máximo o mínimo de una columna.', purpose: 'Encontrar el pedido más grande, la llamada más larga o la fecha más reciente en los datos.' },
+                    { term: 'FILTER', definition: 'Retorna una tabla con solo las filas que cumplen una condición específica.', purpose: 'Usada dentro de CALCULATE para aplicar filtros complejos. Ej: CALCULATE(SUM(...), FILTER(Tabla, condición)).' },
+                ]
+            },
+            {
+                title: 'TABLA CALENDARIO',
+                entries: [
+                    { term: 'TABLA CALENDARIO', definition: 'Tabla de dimensión con todas las fechas del período analizado y sus atributos (año, mes, trimestre, etc.).', purpose: 'Requerida para usar funciones de Inteligencia de Tiempo. Relaciona la fact table con el contexto temporal.' },
+                    { term: 'CALENDAR()', definition: 'Función DAX que genera una tabla con todas las fechas entre dos fechas dadas.', purpose: 'Base para crear la tabla calendario. Ej: CALENDAR(DATE(YEAR(MIN(Ventas[Fecha])),1,1), DATE(YEAR(MAX(...)),12,31)).' },
+                    { term: 'ADDCOLUMNS()', definition: 'Agrega columnas calculadas a una tabla existente sin modificar la tabla original.', purpose: 'Enriquecer la tabla calendario con Año, Mes, Trimestre, DíaSemana, etc. a partir de la columna Date.' },
+                    { term: 'YEAR / MONTH / QUARTER / DAY', definition: 'Funciones DAX que extraen el año, mes, trimestre o día de una fecha.', purpose: 'Crear columnas de la tabla calendario para agrupar y filtrar datos por período en los visuales.' },
+                    { term: 'WEEKDAY()', definition: 'Devuelve el número de día de la semana de una fecha (1=Lunes con modo 2).', purpose: 'Crear columnas de "Día de la semana" en la tabla calendario para analizar patrones semanales.' },
+                    { term: 'EOMONTH()', definition: 'Devuelve el último día del mes, N meses antes o después de una fecha base.', purpose: 'Calcular el inicio y fin de cada mes en la tabla calendario. Ej: InicioMes = EOMONTH([Date],-1)+1.' },
+                    { term: 'INTELIGENCIA DE TIEMPO', definition: 'Conjunto de funciones DAX para analizar datos en el tiempo: YTD, MTD, variaciones interanuales.', purpose: 'Calcular acumulados del año (TOTALYTD), comparar con el mismo período del año anterior (SAMEPERIODLASTYEAR).' },
+                    { term: 'FECHASG (FechaSK)', definition: 'Clave sustituta de fecha en formato YYYYMMDD (número entero) para relacionar tablas eficientemente.', purpose: 'Optimizar el rendimiento del modelo al usar claves numéricas en vez de tipos fecha en las relaciones.' },
+                ]
+            },
+            {
+                title: 'VISUALIZACIONES',
+                entries: [
+                    { term: 'SEGMENTADOR (SLICER)', definition: 'Filtro visual interactivo que permite al usuario seleccionar valores para filtrar todos los visuales de la página.', purpose: 'Dar control al usuario final: filtrar por fecha, región, producto, departamento, etc. sin editar el reporte.' },
+                    { term: 'TARJETA (CARD)', definition: 'Visual que muestra un único valor numérico destacado (KPI, total de ventas, índice de satisfacción).', purpose: 'Mostrar métricas clave de forma clara. En el dashboard de Servicio al Cliente, muestra velocidad de respuesta promedio.' },
+                    { term: 'TREEMAP', definition: 'Visualización de rectángulos anidados donde el tamaño de cada bloque es proporcional al valor de la categoría.', purpose: 'Comparar proporciones de categorías jerárquicas. Ej: participación de ventas por tienda o por producto.' },
+                    { term: 'MAPA', definition: 'Visual geográfico que muestra datos según ubicación usando burbujas, colores o regiones.', purpose: 'Analizar distribución geográfica de ventas, clientes o sucursales a nivel de ciudad, región o país.' },
+                    { term: 'DISPERSIÓN (SCATTER)', definition: 'Gráfico de dos ejes que muestra la correlación o relación entre dos variables numéricas.', purpose: 'Detectar patrones entre variables. Ej: relación entre Duración de llamada e Índice de satisfacción del cliente.' },
+                    { term: 'MATRIZ', definition: 'Tabla dinámica con filas, columnas y subtotales automáticos, similar a una tabla cruzada o pivot.', purpose: 'Ver datos cruzados por dos dimensiones. Ej: ventas por Tienda (filas) y por Mes (columnas) con totales.' },
+                    { term: 'JERARQUÍA', definition: 'Agrupación de campos en niveles de detalle: Año > Trimestre > Mes > Día.', purpose: 'Habilitar drill-down en gráficos para profundizar desde el nivel anual hasta el diario con un clic.' },
+                    { term: 'FORMATO CONDICIONAL', definition: 'Función que aplica colores, iconos o escalas de color a celdas según reglas o valores definidos.', purpose: 'Destacar visualmente valores fuera de rango, tendencias negativas o resultados por encima del objetivo.' },
+                    { term: 'PANEL DE FILTROS', definition: 'Panel lateral en Power BI Desktop que permite aplicar filtros a nivel de visual, página o todo el reporte.', purpose: 'Controlar qué datos se muestran sin agregar segmentadores visibles. Útil para filtros permanentes del diseñador.' },
+                    { term: 'DRILL-DOWN / DRILL-UP', definition: 'Capacidad de profundizar (drill-down) o subir (drill-up) en niveles de jerarquía dentro de un gráfico.', purpose: 'Navegar de Año → Trimestre → Mes → Día en un gráfico de barras con un solo clic sobre la categoría.' },
+                ]
+            },
+            {
+                title: 'BUENAS PRÁCTICAS',
+                entries: [
+                    { term: 'NORMALIZACIÓN', definition: 'Proceso de dividir los datos en tablas relacionadas para eliminar redundancias y mejorar el rendimiento.', purpose: 'Evitar tener todo en una sola tabla plana. Separar en fact table + dimension tables mejora el modelo.' },
+                    { term: 'RELACIÓN ACTIVA / INACTIVA', definition: 'Activa: propaga filtros automáticamente. Inactiva: requiere la función USERELATIONSHIP() en DAX para usarla.', purpose: 'Gestionar múltiples relaciones entre tablas. Ej: fecha de pedido activa y fecha de envío inactiva en la misma tabla.' },
+                    { term: 'DIRECCIÓN DEL FILTRO', definition: 'Sentido en que se propagan los filtros entre tablas relacionadas: unidireccional o bidireccional.', purpose: 'Usar unidireccional (recomendado) de dimensión a fact table. Bidireccional puede causar ambigüedades en DAX.' },
+                    { term: 'KPI (Key Performance Indicator)', definition: 'Indicador clave de rendimiento que mide el desempeño de un proceso frente a un objetivo definido.', purpose: 'Monitorear métricas críticas del negocio. Ej: % llamadas resueltas, total ventas mes, índice de satisfacción.' },
+                    { term: 'TABLA DE PARÁMETROS', definition: 'Tabla creada para que el usuario seleccione qué medida o valor mostrar dinámicamente en un visual.', purpose: 'Dar flexibilidad al reporte: el usuario elige entre ver Ventas, Unidades o Margen en el mismo gráfico.' },
+                ]
+            }
+        ];
+
+        function renderGlossaryCard(entry) {
+            return `<div class="glossary-card">
+                <h4 class="glossary-card-title">${entry.term}</h4>
+                <div style="display:flex; flex-direction:column; gap:0.5rem; flex:1;">
+                    <p class="glossary-card-def"><strong>Definición:</strong> ${entry.definition}</p>
+                    <p class="glossary-card-prop"><strong style="font-style:normal;">Propósito:</strong> ${entry.purpose}</p>
+                </div>
+            </div>`;
+        }
+
+        function renderGlossary() {
+            const container = document.getElementById('glossarySections');
+            if (!container) return;
+            container.innerHTML = GLOSSARY_DATA.map(section => `
+                <div style="margin-bottom:2rem;">
+                    <h3 class="glossary-section-title">${section.title}</h3>
+                    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:1rem;">
+                        ${section.entries.map(renderGlossaryCard).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterGlossary(q) {
+            const clearBtn = document.getElementById('glossaryClearBtn');
+            const sections = document.getElementById('glossarySections');
+            const results = document.getElementById('glossaryResults');
+            const resultsGrid = document.getElementById('glossaryResultsGrid');
+            const noResults = document.getElementById('glossaryNoResults');
+            const info = document.getElementById('glossarySearchInfo');
+
+            clearBtn.style.display = q ? 'block' : 'none';
+
+            if (!q.trim()) {
+                sections.style.display = 'block';
+                results.style.display = 'none';
+                info.style.display = 'none';
+                return;
+            }
+
+            const lower = q.toLowerCase();
+            const allEntries = GLOSSARY_DATA.flatMap(s => s.entries);
+            const filtered = allEntries.filter(e =>
+                e.term.toLowerCase().includes(lower) ||
+                e.definition.toLowerCase().includes(lower) ||
+                e.purpose.toLowerCase().includes(lower)
+            );
+
+            sections.style.display = 'none';
+            results.style.display = 'block';
+            info.style.display = 'block';
+            info.textContent = filtered.length + ' resultado' + (filtered.length !== 1 ? 's' : '');
+
+            if (filtered.length === 0) {
+                resultsGrid.style.display = 'none';
+                noResults.style.display = 'block';
+            } else {
+                resultsGrid.style.display = 'grid';
+                noResults.style.display = 'none';
+                resultsGrid.innerHTML = filtered.map(renderGlossaryCard).join('');
+            }
+        }
+
+    </script>
+</body>
+
+</html>

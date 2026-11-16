@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Datos de Evaluación
+ * Academia TI - Datos de Evaluación
  * Portal: Git & GitHub
  * 
  * Las preguntas se cargan del archivo Evaluacion_Git_GitHub.md

@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - UI Builder
+ * Academia TI - UI Builder
  * Módulo para construir dinámicamente la interfaz del portal
  * 
  * Este módulo se encarga de:
@@ -247,7 +247,7 @@ const UIBuilder = {
     },
 
     // ─────────────────────────────────────────────────────────────────────────
-    // BLOQUE B: Curso Microservicios Spring Boot (colaborador GESSOF)
+    // BLOQUE B: Curso Microservicios Spring Boot (colaborador del equipo)
     // ─────────────────────────────────────────────────────────────────────────
 
     /**

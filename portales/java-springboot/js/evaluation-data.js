@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Datos de Evaluación
+ * Academia TI - Datos de Evaluación
  * 15 Preguntas sobre Microservicios con Spring Boot
  */
 

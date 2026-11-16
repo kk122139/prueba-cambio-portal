@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Datos de Evaluación
+ * Academia TI - Datos de Evaluación
  * Portal: Angular de Cero a Experto
  * 
  * 15 preguntas basadas en el contenido del curso,

@@ -1,12 +1,12 @@
 /**
- * GESSOF Academy - Aplicación Principal
+ * Academia TI - Aplicación Principal
  * Portal: Git & GitHub
  */
 
 const App = {
 
     async init() {
-        console.log('🚀 Iniciando GESSOF Academy - Portal Git & GitHub...');
+        console.log('🚀 Iniciando Academia TI - Portal Git & GitHub...');
 
         try {
             ThemeManager.init();

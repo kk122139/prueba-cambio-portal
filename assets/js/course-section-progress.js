@@ -20,7 +20,7 @@
         github: { ...standard, storage: 'github_progress_v1' },
         powerautomate: { ...standard, storage: 'powerautomate_progress_v1' },
         powerbi: { sections: '.course-section', heading: 'h2', cards: '.video-card[data-id]:not([data-optional="true"])', id: card => card.dataset.id, storage: 'powerbi_progress_v3' },
-        powerapps: { sections: '.pa-section', heading: 'h2', cards: '.pa-video-card[id^="vc-"]', id: card => card.id.slice(3), storage: 'powerapps_progress_v1', legacyStorage: 'gessof-watched' },
+        powerapps: { sections: '.pa-section', heading: 'h2', cards: '.pa-video-card[id^="vc-"]', id: card => card.id.slice(3), storage: 'powerapps_progress_v1', legacyStorage: 'academy-watched' },
         n8n: { cards: 'button[title="Marcar como vista"], button[title="Desmarcar como vista"]' }
     };
     const adapter = adapters[course];
@@ -59,15 +59,15 @@
 
     function createIndicator(heading) {
         const indicator = document.createElement('span');
-        indicator.className = 'gessof-section-progress';
+        indicator.className = 'academy-section-progress';
         indicator.innerHTML = `
-            <span class="gessof-section-progress-label">Progreso:</span>
-            <span class="gessof-section-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
-                <span class="gessof-section-progress-fill"></span>
+            <span class="academy-section-progress-label">Progreso:</span>
+            <span class="academy-section-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                <span class="academy-section-progress-fill"></span>
             </span>
-            <span class="gessof-section-progress-percent" aria-hidden="true">0%</span>`;
-        heading.classList.add('gessof-progress-heading');
-        heading.parentElement.classList.add('gessof-progress-heading-row');
+            <span class="academy-section-progress-percent" aria-hidden="true">0%</span>`;
+        heading.classList.add('academy-progress-heading');
+        heading.parentElement.classList.add('academy-progress-heading-row');
         heading.insertAdjacentElement('afterend', indicator);
         return indicator;
     }
@@ -94,7 +94,7 @@
         return Array.from(lessons.values());
     }
 
-    window.GessofCourseProgress = Object.freeze({ getLessons });
+    window.PortalCourseProgress = Object.freeze({ getLessons });
 
     const completionScript = document.createElement('script');
     completionScript.src = new URL('course-completion.js', script.src).href;
@@ -122,7 +122,7 @@
             const percent = total ? Math.round(completed * 100 / total) : 0;
             const label = heading.textContent.trim();
             let indicator = heading.nextElementSibling;
-            if (!indicator?.classList.contains('gessof-section-progress')) {
+            if (!indicator?.classList.contains('academy-section-progress')) {
                 indicator = createIndicator(heading);
             }
             const value = `${completed}/${total}/${label}`;
@@ -132,18 +132,18 @@
             indicator.dataset.total = String(total);
             indicator.classList.toggle('is-complete', total > 0 && completed === total);
             indicator.title = `${completed} de ${total} videos vistos`;
-            indicator.querySelector('.gessof-section-progress-percent').textContent = `${percent}%`;
-            indicator.querySelector('.gessof-section-progress-fill').style.width = `${percent}%`;
+            indicator.querySelector('.academy-section-progress-percent').textContent = `${percent}%`;
+            indicator.querySelector('.academy-section-progress-fill').style.width = `${percent}%`;
             const track = indicator.querySelector('[role="progressbar"]');
             track.setAttribute('aria-label', `Progreso de ${label}`);
             track.setAttribute('aria-valuenow', String(percent));
             track.setAttribute('aria-valuetext', indicator.title);
 
             if (course === 'n8n') {
-                indicator.classList.add('gessof-section-progress-n8n');
+                indicator.classList.add('academy-section-progress-n8n');
                 // La barra anterior queda en su sitio para React, pero se presenta en el encabezado.
                 const previous = section.querySelector(':scope > .mt-1.h-1');
-                if (previous) previous.classList.add('gessof-section-progress-replaced');
+                if (previous) previous.classList.add('academy-section-progress-replaced');
             }
         }
     }
@@ -162,7 +162,7 @@
         refresh();
         // Incluye renderizados asíncronos, cambios de pestaña, modales y acciones de completar sección.
         const observer = new MutationObserver(records => {
-            if (records.some(record => !record.target.closest?.('.gessof-section-progress'))) {
+            if (records.some(record => !record.target.closest?.('.academy-section-progress'))) {
                 scheduleRefresh();
             }
         });

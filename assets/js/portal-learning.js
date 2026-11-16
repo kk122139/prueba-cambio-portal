@@ -23,7 +23,7 @@
     const courses = () => COURSE_PROGRESS_CONFIG;
     const courseById = id => courses().find(course => course.courseId === id);
     const userKey = () => typeof currentUser !== 'undefined' && currentUser?.id ? String(currentUser.id) : 'guest';
-    const pointerKey = () => `gessof_learning_resume_v1:${encodeURIComponent(userKey())}`;
+    const pointerKey = () => `academy_learning_resume_v1:${encodeURIComponent(userKey())}`;
 
     function readPointer() {
         const key = pointerKey();
@@ -142,7 +142,7 @@
         const done = values.filter(value => value.done).length;
         const percent = Math.round(values.reduce((sum, value) => sum + value.percent, 0) / values.length);
         const intro = element('div', 'learning-route-intro');
-        intro.append(element('p', 'learning-eyebrow', 'Tu plan de capacitación'), element('h2', '', 'Ruta de aprendizaje GESSOF'),
+        intro.append(element('p', 'learning-eyebrow', 'Tu plan de capacitación'), element('h2', '', 'Ruta de aprendizaje'),
             element('p', 'learning-description', 'Tres etapas para organizar tus cursos. Puedes abrir cualquier curso en el momento que lo necesites.'));
         const summary = element('div', 'learning-route-summary');
         summary.append(element('strong', 'learning-route-percent', `${percent}%`), element('p', 'learning-section', `Avance conjunto · ${done} de 9 cursos completados`),
@@ -219,7 +219,7 @@
     }
 
     function lessons() {
-        try { return frame.contentWindow.GessofCourseProgress?.getLessons() || []; }
+        try { return frame.contentWindow.PortalCourseProgress?.getLessons() || []; }
         catch { return []; }
     }
 
@@ -314,11 +314,11 @@
     window.addEventListener('storage', event => {
         if (event.storageArea !== localStorage) return;
         if (event.key === null) memory.clear();
-        else if (event.key.startsWith('gessof_learning_resume_v1:')) memory.delete(event.key);
+        else if (event.key.startsWith('academy_learning_resume_v1:')) memory.delete(event.key);
         render();
         scheduleUpdate();
     });
     window.addEventListener('pageshow', render);
-    window.GessofLearning = Object.freeze({ refresh: render, onCourseOpen, resume });
+    window.PortalLearning = Object.freeze({ refresh: render, onCourseOpen, resume });
     render();
 })();

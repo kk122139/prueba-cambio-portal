@@ -1,4 +1,4 @@
-// Navegador temporal, Supabase sustituido y solicitudes externas bloqueadas.
+// Navegador temporal y solicitudes externas bloqueadas.
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -17,10 +17,6 @@ before(async () => {
         const relative = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).replace(/^\/+/, '') || 'index.html';
         const filename = path.resolve(root, relative);
         if (!filename.startsWith(root + path.sep) || relative.startsWith('.')) return res.writeHead(403).end();
-        if (relative.endsWith('js/supabase-config.js')) {
-            res.writeHead(200, { 'Content-Type': 'application/javascript' });
-            return res.end('export async function getSupabase() { throw new Error("Supabase deshabilitado en pruebas"); }');
-        }
         try {
             const content = fs.readFileSync(filename);
             const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -69,10 +65,10 @@ const courses = [
     ['Apigee', 'portales/apigee/index.html', 'apigee_tema'],
     ['Angular', 'Portal Angular/index.html', 'angular_theme_v1'],
     ['GitHub', 'portales/Github/index.html', 'github_theme_v1'],
-    ['Power BI', 'portales/power-bi-portal-gessof/powerbi_academy_con_sync200000000.html', 'powerbi_theme_v3'],
-    ['Power Apps', 'PowerApps/index.html', 'gessof-theme'],
+    ['Power BI', 'portales/power-bi/powerbi_academy_con_sync200000000.html', 'powerbi_theme_v3'],
+    ['Power Apps', 'PowerApps/index.html', 'academy-theme'],
     ['Power Automate', 'Portal Power Automate/index.html', 'powerautomate_theme_v1'],
-    ['N8N', 'portales/N8N/dist/index.html', 'gessof_dark']
+    ['N8N', 'portales/N8N/dist/index.html', 'academy_dark']
 ];
 
 async function openCourse(page, url, title) {
@@ -97,7 +93,7 @@ async function assertTheme(page, frame, dark) {
 
 for (const [title, url, themeKey] of courses) {
     test(`${title}: hereda el tema, ambos controles funcionan y se conserva al recargar`, async t => {
-        const { page, errors } = await portal(t, { theme: 'light', [themeKey]: themeKey === 'gessof_dark' ? 'true' : 'dark' });
+        const { page, errors } = await portal(t, { theme: 'light', [themeKey]: themeKey === 'academy_dark' ? 'true' : 'dark' });
         let frame = await openCourse(page, url, title);
         await assertTheme(page, frame, false);
         const initialBackground = await frame.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -106,7 +102,7 @@ for (const [title, url, themeKey] of courses) {
         assert.notEqual(await frame.evaluate(() => getComputedStyle(document.body).backgroundColor), initialBackground);
         if (title === 'Power Automate') {
             await frame.getByRole('button', { name: 'Curso', exact: true }).click();
-            await frame.locator('.gessof-completion:visible').waitFor();
+            await frame.locator('.academy-completion:visible').waitFor();
             await page.screenshot({ path: path.join(screenshots, 'powerautomate-ubicacion-dark.png') });
         }
         // Evento DOM para N8N: su tamaño depende del CDN de Tailwind, bloqueado en estas pruebas.

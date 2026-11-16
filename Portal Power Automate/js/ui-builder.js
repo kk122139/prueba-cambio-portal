@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - UI Builder
+ * Academia TI - UI Builder
  * Módulo para generar e inyectar de forma dinámica componentes de la interfaz de usuario
  */
 

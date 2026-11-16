@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Resúmenes del Curso Microservicios
+ * Academia TI - Resúmenes del Curso Microservicios
  * Este archivo contiene los resúmenes didácticos de las 13 clases del curso.
  * Migrado desde los archivos MD originales para funcionamiento local.
  */

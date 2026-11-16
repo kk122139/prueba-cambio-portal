@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Datos de Evaluación Práctica
+ * Academia TI - Datos de Evaluación Práctica
  * Basado en Evaluacion_Practica.txt
  */
 

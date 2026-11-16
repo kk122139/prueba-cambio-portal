@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Fix: evita que Google Drive bloquee los iframes cuando se sirve desde localhost -->
     <meta name="referrer" content="no-referrer">
-    <title>Java Spring Boot | GESSOF Academy</title>
+    <title>Java Spring Boot | Academia TI</title>
 
     <!-- Fuentes de Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +32,7 @@
     <nav class="main-nav-tabs">
         <div class="nav-container">
             <div style="display: flex; gap: 0.5rem; align-items:center;">
-                <img src="assets/images/logo_gessof.png" alt="GESSOF Academy"
+                <img src="assets/images/logo-academia.svg" alt="Academia TI"
                     style="height:82px; margin-right:2rem; object-fit: contain;" id="headerLogo">
 
                 <button class="main-nav-tab active" onclick="switchMainTab(event, 'section-inicio')">
@@ -367,7 +367,7 @@
                 <!-- Video Player -->
                 <div
                     style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; margin-bottom: 2rem; background: #000;">
-                    <iframe id="videoFrame" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                    <iframe id="videoFrame" referrerpolicy="strict-origin-when-cross-origin" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
                         src="" title="Video player" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowfullscreen>
@@ -381,9 +381,9 @@
 
     <!-- Footer -->
     <div class="footer">
-        <p><strong>GESSOF Academy - Portal de Aprendizaje Java Spring</strong></p>
+        <p><strong>Academia TI - Portal de Aprendizaje Java Spring</strong></p>
         <p>Curso completo desde cero hasta microservicios profesionales</p>
-        <p>© 2024 GESSOF - Todos los derechos reservados</p>
+        <p>© 2024 Academia TI - Todos los derechos reservados</p>
     </div>
 
     <!-- Scripts Modulares -->
@@ -393,6 +393,7 @@
     <script src="./js/data-loader.js"></script>
     <script src="./js/ui-builder.js"></script>
     <script src="./js/progress_v2.js"></script>
+    <script src="../../assets/js/youtube-videos.js"></script>
     <script src="./js/player.js"></script>
     <script src="./js/evaluation-data.js"></script>
     <script src="./js/evaluation.js"></script>

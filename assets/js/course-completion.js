@@ -10,10 +10,10 @@
     css.href = new URL('../css/course-completion.css', script.src).href;
     document.head.appendChild(css);
     let toolbar, button, message, reset, scheduled = false, busy = false;
-    const getLessons = () => window.GessofCourseProgress?.getLessons() || [];
+    const getLessons = () => window.PortalCourseProgress?.getLessons() || [];
 
     function readIds() {
-        const raw = localStorage.getItem(keys[course]) ?? (course === 'powerapps' ? localStorage.getItem('gessof-watched') : null);
+        const raw = localStorage.getItem(keys[course]) ?? (course === 'powerapps' ? localStorage.getItem('academy-watched') : null);
         if (raw === null) return [];
         const ids = JSON.parse(raw);
         if (!Array.isArray(ids) || !ids.every(id => typeof id === 'string' && id.length > 0)) throw new Error('Progreso ilegible');
@@ -24,13 +24,13 @@
         if (course === 'angular') return document.getElementById('btn-mark-course');
         if (course === 'powerbi') return document.getElementById('btnToggleAll');
         if (course === 'powerautomate') return document.getElementById('course-watched-checkbox');
-        if (course === 'n8n') return [...document.querySelectorAll('button')].find(node => !node.closest('.gessof-completion') && /Marcar curso completo|¡Curso completado!/.test(node.textContent));
+        if (course === 'n8n') return [...document.querySelectorAll('button')].find(node => !node.closest('.academy-completion') && /Marcar curso completo|¡Curso completado!/.test(node.textContent));
         return null;
     }
 
     function notifyParent() {
         if (parent !== window && location.origin !== 'null') parent.postMessage({ type: 'VIDEO_WATCHED', courseId: course }, location.origin);
-        window.dispatchEvent(new Event('gessof:course-progress'));
+        window.dispatchEvent(new Event('academy:course-progress'));
     }
 
     function complete() {
@@ -91,12 +91,12 @@
 
     function mount() {
         toolbar = document.createElement('div');
-        toolbar.className = 'gessof-completion';
+        toolbar.className = 'academy-completion';
         toolbar.dataset.course = course;
-        toolbar.innerHTML = '<div class="gessof-completion-copy"><strong>Progreso del curso</strong><p>Marca todos los videos como vistos en una sola acción.</p></div><button type="button" data-complete-course>Completar todo</button><button type="button" class="gessof-completion-reset" hidden>Desmarcar todo</button><p class="gessof-completion-status" role="status" aria-live="polite"></p>';
+        toolbar.innerHTML = '<div class="academy-completion-copy"><strong>Progreso del curso</strong><p>Marca todos los videos como vistos en una sola acción.</p></div><button type="button" data-complete-course>Completar todo</button><button type="button" class="academy-completion-reset" hidden>Desmarcar todo</button><p class="academy-completion-status" role="status" aria-live="polite"></p>';
         button = toolbar.querySelector('[data-complete-course]');
         message = toolbar.querySelector('[role="status"]');
-        reset = toolbar.querySelector('.gessof-completion-reset');
+        reset = toolbar.querySelector('.academy-completion-reset');
         button.addEventListener('click', complete);
         // Se conserva el desmarcado global existente de Angular y Power Automate.
         reset.addEventListener('click', () => { message.textContent = ''; nativeButton()?.click(); notifyParent(); scheduleRefresh(); });
@@ -122,7 +122,7 @@
         if (toolbar.previousElementSibling !== anchor) anchor.after(toolbar);
         const original = nativeButton();
         const originalContainer = course === 'powerautomate' ? original?.closest('.course-watched-container') : original;
-        if (originalContainer && !originalContainer.hasAttribute('data-gessof-completion-original')) originalContainer.setAttribute('data-gessof-completion-original', '');
+        if (originalContainer && !originalContainer.hasAttribute('data-academy-completion-original')) originalContainer.setAttribute('data-academy-completion-original', '');
         const done = lessons.length > 0 && lessons.every(lesson => lesson.completed);
         const text = done ? 'Curso completado' : 'Completar todo';
         if (button.textContent !== text) button.textContent = text;
@@ -138,7 +138,7 @@
 
     function start() {
         const observer = new MutationObserver(records => {
-            if (records.some(record => !record.target.closest?.('.gessof-completion'))) scheduleRefresh();
+            if (records.some(record => !record.target.closest?.('.academy-completion'))) scheduleRefresh();
         });
         observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'title'] });
         document.addEventListener('click', scheduleRefresh, true);

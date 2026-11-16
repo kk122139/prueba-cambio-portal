@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+  <title id="t">Academia TI</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22b8f0"/>
+      <stop offset="1" stop-color="#0077a8"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#g)"/>
+  <path d="M60 26 20 45l40 19 40-19z" fill="#fff"/>
+  <path d="M36 54v15c0 7 11 13 24 13s24-6 24-13V54l-24 11z" fill="#fff" opacity=".9"/>
+  <path d="M94 48v22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <text x="60" y="103" text-anchor="middle" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="14" font-weight="800" fill="#fff" textLength="88" lengthAdjust="spacingAndGlyphs">ACADEMIA TI</text>
+</svg>
