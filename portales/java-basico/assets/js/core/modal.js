@@ -75,7 +75,7 @@ const Modal = {
             <!-- VIDEO -->
             <div class="video-container">
               <iframe 
-                src="${videoUrl}" referrerpolicy="strict-origin-when-cross-origin" 
+                src="${videoUrl}" referrerpolicy="strict-origin-when-cross-origin"
                 width="100%" 
                 height="450" 
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
