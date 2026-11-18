@@ -61,14 +61,14 @@
         const author = value('reportAuthor'), period = value('reportPeriod');
         const ids = new Set([...document.querySelectorAll('#reportProjectsSelect input:checked')].map(node => node.value));
         const selected = projects.filter(p => ids.has(String(p.id)));
-        if (!author || !period || !selected.length) return showToast('Completa colaborador, período y al menos un proyecto.', 'warning');
+        if (!author || !period || !selected.length) return showToast('Completa responsable, período y al menos un proyecto.', 'warning');
         const related = tasks.filter(t => selected.some(p => String(p.id) === String(t.project)));
         const completed = related.filter(t => t.status === 'completed' || t.completed).length;
         const progress = p => Math.min(100, Math.max(0, Number(p.progress) || 0));
         const average = Math.round(selected.reduce((sum, p) => sum + progress(p), 0) / selected.length);
         const section = (title, text, empty) => `<section><h3>${title}</h3><p class="report-paragraph">${esc(text || empty)}</p></section>`;
         document.getElementById('reportPreview').innerHTML = `<article id="actualReportContent" class="report-document">
-            <header><p class="report-brand">ACADEMIA TI · INFORME DE AVANCE</p><h2>Informe de proyectos y actividades</h2><dl><div><dt>Colaborador</dt><dd>${esc(author)}</dd></div><div><dt>Período informado</dt><dd>${esc(period)}</dd></div><div><dt>Generado</dt><dd>${esc(new Date().toLocaleDateString('es-CL'))}</dd></div></dl></header>
+            <header><p class="report-brand">ACADEMIA TI · INFORME DE AVANCE</p><h2>Informe de proyectos y actividades</h2><dl><div><dt>Responsable</dt><dd>${esc(author)}</dd></div><div><dt>Período informado</dt><dd>${esc(period)}</dd></div><div><dt>Generado</dt><dd>${esc(new Date().toLocaleDateString('es-CL'))}</dd></div></dl></header>
             <section><h3>1. Resumen general</h3><div class="report-metrics"><p><strong>${selected.length}</strong>Proyectos</p><p><strong>${average}%</strong>Avance promedio</p><p><strong>${completed}/${related.length}</strong>Tareas completadas</p></div><p class="report-note">Estado actual de los proyectos seleccionados. El período es una referencia ingresada por el autor; las métricas no representan un historial filtrado por fechas.</p></section>
             <section><h3>2. Detalle de proyectos</h3><div class="report-table-scroll"><table><thead><tr><th>Proyecto / Cliente</th><th>Estado</th><th>Avance</th><th>Responsable</th></tr></thead><tbody>${selected.map(p => `<tr><td><strong>${esc(p.name)}</strong><br>${esc(p.client || 'Sin cliente')}</td><td>${esc(getStatusLabel(p.status))}</td><td>${progress(p)}%</td><td>${esc(p.manager || 'Sin asignar')}</td></tr>`).join('')}</tbody></table></div></section>
             ${section('3. Actividades realizadas', value('reportActivities'), 'Sin actividades detalladas.')}

@@ -123,3 +123,38 @@ for (const id of ['java_basico', 'springboot', 'apigee', 'angular', 'github', 'p
         assert.deepEqual(errors, []);
     });
 }
+
+
+test('Spring Boot: dos aperturas solapadas conservan solo el video más reciente', async t => {
+    const { page, errors } = await portal(t);
+    await page.evaluate(() => {
+        window.__videoMessages = [];
+        addEventListener('message', event => {
+            if (event.data?.type === 'OPEN_VIDEO') __videoMessages.push(event.data.url);
+        });
+        viewCourse('portales/java-springboot/index.html', 'Spring Boot');
+    });
+    const frame = await (await page.locator('#courseFrame').elementHandle()).contentFrame();
+    await frame.waitForFunction(() => typeof DataLoader !== 'undefined' && DataLoader.getSection(1)?.videos.length > 0);
+    await frame.evaluate(async () => {
+        const original = DataLoader.loadSummary;
+        const releases = [];
+        DataLoader.loadSummary = () => new Promise(resolve => releases.push(resolve));
+        try {
+            const video = DataLoader.getSection(1).videos[0];
+            const first = VideoPlayer.openVideo(video.idVideo, 1, 0);
+            const second = VideoPlayer.openVideo(video.idVideo, 1, 0);
+            releases[1](null);
+            await second;
+            releases[0](null);
+            await first;
+        } finally { DataLoader.loadSummary = original; }
+    });
+    const player = await youtubeFrame(page, frame);
+    assert.ok(player, 'La apertura solapada no debe limpiar el reproductor activo');
+    assert.match(player.src, EMBED);
+    const messages = await page.evaluate(() => __videoMessages);
+    assert.equal(messages.length, 1, 'La solicitud anterior no debe reemplazar el video actual');
+    assert.match(messages[0], EMBED);
+    assert.deepEqual(errors, []);
+});
