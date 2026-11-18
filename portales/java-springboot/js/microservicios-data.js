@@ -2,15 +2,15 @@
  * Academia TI - Datos del Curso Microservicios Spring Boot
  * Curso específico en Microservicios con Java Spring Boot
  * 
- * Bloque B: Curso creado por colaborador del equipo.
+ * Bloque B: Curso complementario de microservicios.
  * Los resúmenes de cada video se indicarán como "Próximamente".
  */
 
 const MICROSERVICIOS_COURSE = {
     id: 'microservicios',
     titulo: 'Spring Boot: Microservicios',
-    descripcion: 'Curso práctico de Microservicios con Java Spring Boot, desarrollado por un colaborador del equipo. Aprende a construir arquitecturas de microservicios robustas y escalables.',
-    badge: 'Colaborador del equipo',
+    descripcion: 'Curso práctico de Microservicios con Java Spring Boot. Aprende a construir arquitecturas de microservicios robustas y escalables.',
+    badge: 'Contenido complementario',
     descargaMaterialId: '14tp2WSPxayZiKgIDZqXcpDjOuKve1QtB',
     // Las secciones del curso
     secciones: [

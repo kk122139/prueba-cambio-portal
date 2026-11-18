@@ -247,7 +247,7 @@ const UIBuilder = {
     },
 
     // ─────────────────────────────────────────────────────────────────────────
-    // BLOQUE B: Curso Microservicios Spring Boot (colaborador del equipo)
+    // BLOQUE B: Curso complementario de Microservicios Spring Boot
     // ─────────────────────────────────────────────────────────────────────────
 
     /**

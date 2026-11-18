@@ -95,12 +95,12 @@ test('Informe estructurado: métricas de proyectos seleccionados, texto seguro e
     assert.deepEqual(errors, []);
 });
 
-test('Informe requiere colaborador, período y proyectos; popup bloqueado muestra aviso', async t => {
+test('Informe requiere responsable, período y proyectos; popup bloqueado muestra aviso', async t => {
     const { page } = await pageFor(t);
     await admin(page);
     await page.evaluate(() => { generateReport(); printReport(); });
     assert.equal(await page.locator('#actualReportContent').count(), 0);
-    assert.match(await page.locator('#toastContainer').innerText(), /Completa colaborador|Primero genera/);
+    assert.match(await page.locator('#toastContainer').innerText(), /Completa responsable|Primero genera/);
     await page.evaluate(() => { const report=document.createElement('article');report.id='actualReportContent';document.getElementById('reportPreview').append(report);window.open=()=>null;printReport(); });
     assert.match(await page.locator('#toastContainer').innerText(), /ventanas emergentes/);
 });
