@@ -83,6 +83,13 @@ async function assertTheme(page, frame, dark) {
     await frame.waitForFunction(dark => document.body.classList.contains('dark') === dark, dark);
     // Dejar pasar efectos y observadores: el tema no debe rebotar al anterior.
     await page.waitForTimeout(100);
+    // Comparar la paleta final, después de las transiciones CSS del fondo del curso.
+    await frame.evaluate(async () => {
+        getComputedStyle(document.body).backgroundColor;
+        const transitions = document.getAnimations().filter(animation =>
+            animation.effect?.target === document.body && animation.effect.getTiming().iterations !== Infinity);
+        await Promise.all(transitions.map(animation => animation.finished.catch(() => {})));
+    });
     assert.equal(await frame.evaluate(() => document.body.classList.contains('dark')), dark);
     assert.equal(await page.evaluate(() => localStorage.getItem('theme')), dark ? 'dark' : 'light');
     const icon = frame.locator(toggleSelector).first().locator('i');
