@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Evaluation Module
+ * Academia TI - Evaluation Module
  * Portal: Angular de Cero a Experto
  * 
  * Sistema de quiz con 15 preguntas, aleatorización,

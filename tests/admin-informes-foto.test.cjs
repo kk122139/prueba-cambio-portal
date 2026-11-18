@@ -14,10 +14,6 @@ before(async () => {
         const relative = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).replace(/^\/+/, '') || 'index.html';
         const filename = path.resolve(root, relative);
         if (!filename.startsWith(root + path.sep) || relative.startsWith('.')) return res.writeHead(403).end();
-        if (relative.endsWith('js/supabase-config.js')) {
-            res.writeHead(200, { 'Content-Type': 'application/javascript' });
-            return res.end('export async function getSupabase() { throw new Error("Supabase bloqueado en pruebas"); }');
-        }
         try {
             const data = fs.readFileSync(filename);
             const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
@@ -63,7 +59,7 @@ test('Informe estructurado: métricas de proyectos seleccionados, texto seguro e
     const { page, errors } = await pageFor(t);
     await admin(page);
     await page.evaluate(() => {
-        projects = [{id:'p1',name:'Portal <img src=x onerror="window.xss=1">',client:'GESSOF & equipo',status:'active',progress:50,manager:'Ana'}, {id:'p2',name:'Otro',progress:90}];
+        projects = [{id:'p1',name:'Portal <img src=x onerror="window.xss=1">',client:'Cliente & equipo',status:'active',progress:50,manager:'Ana'}, {id:'p2',name:'Otro',progress:90}];
         tasks = [{project:'p1',status:'completed'}, {project:'p1',status:'blocked'}, {project:'p2',status:'completed'}];
         renderReportProjectSelect(); showSection('reports');
     });
@@ -99,12 +95,12 @@ test('Informe estructurado: métricas de proyectos seleccionados, texto seguro e
     assert.deepEqual(errors, []);
 });
 
-test('Informe requiere colaborador, período y proyectos; popup bloqueado muestra aviso', async t => {
+test('Informe requiere responsable, período y proyectos; popup bloqueado muestra aviso', async t => {
     const { page } = await pageFor(t);
     await admin(page);
     await page.evaluate(() => { generateReport(); printReport(); });
     assert.equal(await page.locator('#actualReportContent').count(), 0);
-    assert.match(await page.locator('#toastContainer').innerText(), /Completa colaborador|Primero genera/);
+    assert.match(await page.locator('#toastContainer').innerText(), /Completa responsable|Primero genera/);
     await page.evaluate(() => { const report=document.createElement('article');report.id='actualReportContent';document.getElementById('reportPreview').append(report);window.open=()=>null;printReport(); });
     assert.match(await page.locator('#toastContainer').innerText(), /ventanas emergentes/);
 });
@@ -112,7 +108,7 @@ test('Informe requiere colaborador, período y proyectos; popup bloqueado muestr
 test('Foto: vista previa, borrar pendiente, guardar null y marcador local', async t => {
     const { page, errors } = await pageFor(t);
     await admin(page);
-    await page.evaluate(() => { showSection('settings'); window.__updates=[]; window.sbUpdateProfileAndAuth=async u=>{__updates.push(u);return {...currentUser,...u};}; });
+    await page.evaluate(() => { showSection('settings'); window.__updates=[]; window.storeUpdateProfileAndAuth=async u=>{__updates.push(u);return {...currentUser,...u};}; });
     const editor = page.locator('[data-avatar-editor="settings"]');
     await editor.getByRole('button',{name:'Borrar foto'}).click();
     assert.equal(await page.evaluate(() => currentUser.avatar), 'https://example.test/ana.png');
@@ -132,18 +128,18 @@ test('Foto: fallo de guardado conserva foto y eliminación pendiente para reinte
     await page.locator('[data-avatar-editor="settings"] [data-avatar-remove]').dispatchEvent('click');
     await page.evaluate(()=>saveSettings());
     assert.equal(await page.evaluate(()=>currentUser.avatar),'https://example.test/ana.png');
-    assert.equal(await page.evaluate(()=>GessofAdmin.avatarState('settings').removed),true);
+    assert.equal(await page.evaluate(()=>PortalAdmin.avatarState('settings').removed),true);
 });
 
 test('Foto de miembro: cancelar descarta eliminación y guardar conserva ID y null', async t => {
     const {page}=await pageFor(t); await admin(page);
-    await page.evaluate(()=>{team=[{id:'persona-uuid',name:'Luis Soto',role:'Dev',systemRole:'dev',skills:[],avatar:'https://example.test/luis.png'}]; window.sbSaveTeamMember=async m=>window.__member=m; editMember('persona-uuid');});
+    await page.evaluate(()=>{team=[{id:'persona-uuid',name:'Luis Soto',role:'Dev',systemRole:'dev',skills:[],avatar:'https://example.test/luis.png'}]; window.storeSaveTeamMember=async m=>window.__member=m; editMember('persona-uuid');});
     const editor=page.locator('[data-avatar-editor="member"]');
     await editor.getByRole('button',{name:'Borrar foto'}).click();
     await page.evaluate(()=>closeModal('newMemberModal'));
     assert.equal(await page.evaluate(()=>team[0].avatar),'https://example.test/luis.png');
     await page.evaluate(()=>editMember('persona-uuid'));
-    assert.equal(await page.evaluate(()=>GessofAdmin.avatarState('member').removed),false);
+    assert.equal(await page.evaluate(()=>PortalAdmin.avatarState('member').removed),false);
     await editor.getByRole('button',{name:'Borrar foto'}).click();
     await page.evaluate(()=>saveMember());
     assert.equal(await page.evaluate(()=>__member.avatar),null);
@@ -157,12 +153,12 @@ test('Foto: archivo inválido se rechaza, preview nueva y permisos restringidos'
     assert.equal(await page.locator('#settingAvatar').evaluate(n=>n.files.length),0);
     await page.locator('#settingAvatar').setInputFiles({name:'foto.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a6i0AAAAASUVORK5CYII=','base64')});
     assert.match(await page.locator('[data-avatar-editor="settings"] img').getAttribute('src'),/^blob:/);
-    await page.evaluate(()=>{window.sbUploadAvatar=async(file,id)=>{window.__upload={name:file.name,id};return 'https://example.test/nueva.png';};window.sbUpdateProfileAndAuth=async u=>({...currentUser,...u});});
+    await page.evaluate(()=>{window.storeUploadAvatar=async(file,id)=>{window.__upload={name:file.name,id};return 'https://example.test/nueva.png';};window.storeUpdateProfileAndAuth=async u=>({...currentUser,...u});});
     await page.evaluate(()=>saveSettings());
     assert.deepEqual(await page.evaluate(()=>__upload),{name:'foto.png',id:'admin'});
     assert.equal(await page.evaluate(()=>currentUser.avatar),'https://example.test/nueva.png');
     await page.evaluate(()=>{currentUser.systemRole='viewer';checkPermissions();});
     assert.equal(await page.locator('#settingAvatar').isVisible(),false);
     assert.equal(await page.locator('#newMemberPhoto').isVisible(),false);
-    assert.equal(await page.evaluate(()=>GessofAdmin.validPhotoUrl('javascript:alert(1)')),false);
+    assert.equal(await page.evaluate(()=>PortalAdmin.validPhotoUrl('javascript:alert(1)')),false);
 });

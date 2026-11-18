@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Data Loader
+ * Academia TI - Data Loader
  * Módulo para cargar y procesar datos desde Drive.csv
  * 
  * Este módulo se encarga de:

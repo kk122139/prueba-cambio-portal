@@ -1,51 +1,64 @@
-# Portal Gessof (Portal Corporativo 2025)
+# Academia TI — Portal de aprendizaje
 
-![GESSOF Logo](assets/images/GESSOF_logo_transparente.png)
+![Academia TI](assets/images/logo-academia.svg)
 
-Una plataforma centralizada diseñada para la **gestión de proyectos, tareas** y, fundamentalmente, como un robusto **Centro de Capacitación Técnica**.
+Portal web estático para la **gestión de proyectos, tareas y equipo** y, sobre todo, como **centro de capacitación técnica** con cursos en video y control de progreso.
 
-## 🚀 Características Principales
+## Características
 
-*   **Dashboard de Control**: Vista general con contadores estadísticos de proyectos activos, tareas completadas y pendientes.
-*   **Gestión Operativa**: Secciones dedicadas a `Proyectos`, `Tareas` y `Equipo`, permitiendo organizar el trabajo de la empresa.
-*   **Centro de Capacitación (LMS Interno)**: Portales de aprendizaje incorporados con control de progreso:
-    *   **Portal Angular**: 23 secciones de estudio detallado.
-    *   **Java Básico y Spring Boot**: Fundamentos y arquitectura de microservicios.
-    *   **Apigee X**: Gestión profesional de APIs.
-*   **Seguridad**: Autenticación manejada por **Supabase** (Login, registro on-the-fly, gestión de perfiles y cambio seguro de contraseñas desde el perfil de usuario).
-*   **Personalización**: Soporte para cambio de tema (Claro / Oscuro) y personalización del perfil de usuario.
+- **Dashboard**: contadores de proyectos activos, tareas completadas y pendientes.
+- **Gestión**: secciones de `Proyectos`, `Tareas`, `Equipo` e `Informes`, con permisos por rol (`admin`, `dev`, `viewer`).
+- **Capacitación**: ruta de aprendizaje y 9 cursos con progreso por sección:
+  Java Básico, Java Spring Boot, Apigee X, Angular, Git y GitHub, Power BI, Power Apps, Power Automate y N8N.
+- **Videos**: cada lección reproduce un video **público de YouTube** embebido en el sitio (modo de privacidad mejorada `youtube-nocookie.com`).
+- **Tema claro/oscuro** y personalización del perfil.
 
-## 🛠️ Stack Tecnológico
+## Datos y sesión (sin base de datos)
 
-*   **Frontend**: HTML5, CSS3, JavaScript (ES6 Modules)
-*   **Frameworks CSS**: Bootstrap 5
-*   **Backend as a Service (BaaS)**: Supabase (Auth, Database, Storage)
-*   **Diseño**: Enfoque UI/UX premium con esquemas de cristal (Glassmorphism), micro-animaciones y diseño adaptable (Responsive).
+El portal **no se conecta a ninguna base de datos ni servicio externo de datos**. Todo se guarda en el `localStorage` del navegador:
 
-## ⚙️ Cómo Ejecutar Localmente
+| Clave | Contenido |
+|---|---|
+| `academy_store_v1` | Usuarios (contraseña con hash PBKDF2-SHA256 y sal), perfiles, proyectos, tareas y progreso |
+| `academy_session_v1` | Usuario con sesión iniciada |
+| `*_progress_*` | Progreso de cada curso |
 
-El proyecto no requiere Node.js para construcción, se puede servir directamente con herramientas estándar.
+- **Primer ingreso**: si no existe ningún usuario, la cuenta con la que ingresas queda creada como **administradora**.
+- **Integrantes**: un administrador los agrega en `Equipo`; cada integrante define su contraseña la primera vez que ingresa con su correo.
+- Los datos viven solo en ese navegador: otro navegador u otro equipo parte vacío.
+- El inicio de sesión necesita un contexto seguro (`http://localhost`, `http://127.0.0.1` o `https://`).
 
-1.  Clona el repositorio:
-    ```bash
-    git clone https://github.com/DevGessof/Portal_Gessof.git
-    cd Portal_Gessof
-    ```
+El código está en [`js/local-store.js`](js/local-store.js).
 
-2.  Inicia el servidor local (ejemplo usando Python 3):
-    ```bash
-    python servidor.py
-    ```
+## Videos de YouTube
 
-3.  Abre tu navegador de preferencia en:
-    ```text
-    http://localhost:8080
-    ```
+- [`assets/js/youtube-videos.js`](assets/js/youtube-videos.js) asocia cada lección (por su identificador interno) con un ID de YouTube. Para cambiar un video, reemplaza el ID de 11 caracteres.
+- N8N guarda la URL de cada clase en [`portales/N8N/constants.ts`](portales/N8N/constants.ts). Un administrador también puede cambiarla desde el propio portal.
+- El listado completo para revisión (curso, lección y video) está en [`docs/videos-youtube.csv`](docs/videos-youtube.csv).
 
-## 🔒 Variables de Entorno / Supabase
+## Ejecutar localmente
 
-Asegúrate de tener configurado tu proyecto de Supabase. El cliente espera encontrar las credenciales en la configuración de la base de datos o en variables de entorno (revisar `js/supabase-config.js` si es necesario actualizar URLs o keys). Revisar el archivo `config.js` para otros ajustes globales.
+No requiere compilación, salvo el curso N8N (Vite + React).
 
-## 👥 Colaboración
+1. Compila N8N una vez, porque `portales/N8N/dist` no se versiona:
+   ```bash
+   cd portales/N8N && npm install && npm run build
+   ```
+2. Levanta el servidor local desde la raíz:
+   ```bash
+   python servidor_preview.py
+   ```
+3. Abre `http://127.0.0.1:8090`.
 
-Por favor sigue los lineamientos del proyecto ubicados en `PROJECT_RULES.md` para mantener la consistencia en el desarrollo y la documentación.
+## Pruebas
+
+Las pruebas usan `node:test` y Playwright con el Chrome instalado (o `CHROME_PATH`):
+
+```bash
+npm install --no-save playwright
+node --test --test-concurrency=1 tests/*.cjs
+```
+
+## Stack
+
+HTML5, CSS3 y JavaScript (módulos ES6) · Bootstrap 5 · Font Awesome · React + Vite (solo N8N).

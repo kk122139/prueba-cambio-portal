@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Video Player & Markdown Renderer
+ * Academia TI - Video Player & Markdown Renderer
  * Módulo para gestionar la reproducción de videos y renderizado de resúmenes
  */
 
@@ -70,8 +70,8 @@ const VideoPlayer = {
         this.videoFrame.style.display = 'block';
         if (this.htmlPreview) this.htmlPreview.style.display = 'none';
 
-        // Cargar iframe de Drive
-        const embedUrl = CONFIG.DRIVE.VIDEO_EMBED_URL.replace('{FILE_ID}', videoId);
+        // Cargar el video público de YouTube asociado a la lección
+        const embedUrl = YouTubeVideos.embedUrl('powerautomate', videoId);
         this.videoFrame.src = embedUrl;
 
         // Mostrar modal

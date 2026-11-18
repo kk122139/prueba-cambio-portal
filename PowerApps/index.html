@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GESSOF Academy — Portal Power Apps</title>
+<title>Academia TI — Portal Power Apps</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -593,6 +593,7 @@ body.dark .pa-cmd-item code { color: #d9a3d9; }
 }
 </style>
     <script defer src="../assets/js/course-section-progress.js" data-course-progress="powerapps"></script>
+    <script src="../assets/js/youtube-videos.js"></script>
 </head>
 <body>
 
@@ -601,7 +602,7 @@ body.dark .pa-cmd-item code { color: #d9a3d9; }
   <div class="pa-logo">
     <img src="icons8-aplicaciones-power-de-microsoft-96.png" alt="Power Apps">
     <div class="pa-brand">
-      <span class="b-name">GESSOF Academy</span>
+      <span class="b-name">Academia TI</span>
       <span class="b-sub">Power Apps</span>
     </div>
   </div>
@@ -784,7 +785,7 @@ body.dark .pa-cmd-item code { color: #d9a3d9; }
     <path d="M52 24 L72 36 L72 60 L52 72 L32 60 L32 36 Z" fill="#742774" opacity="0.5"/>
     <text x="52" y="56" text-anchor="middle" fill="#742774" font-size="28" font-weight="700" font-family="Segoe UI">P</text>
   </svg>
-  GESSOF Academy · Portal Educativo · Power Apps de Cero a Experto · 10 secciones · 106 clases · ~7 horas de video
+  Academia TI · Portal Educativo · Power Apps de Cero a Experto · 10 secciones · 106 clases · ~7 horas de video
 </footer>
 
 <script>
@@ -951,9 +952,9 @@ const QUIZ = [
 ];
 
 // Clave propia del curso (convención del portal principal). Migra el avance
-// guardado bajo la clave antigua 'gessof-watched' si existe.
+// guardado bajo la clave antigua 'academy-watched' si existe.
 const PROGRESS_KEY = 'powerapps_progress_v1';
-let watchedVideos = new Set(JSON.parse(localStorage.getItem(PROGRESS_KEY) || localStorage.getItem('gessof-watched') || '[]'));
+let watchedVideos = new Set(JSON.parse(localStorage.getItem(PROGRESS_KEY) || localStorage.getItem('academy-watched') || '[]'));
 let currentQ = 0;
 let answers = {};
 
@@ -980,9 +981,9 @@ function toggleTheme() {
   document.body.classList.toggle('dark');
   const dark = document.body.classList.contains('dark');
   document.querySelector('.pa-theme-btn i').className = dark ? 'fas fa-sun' : 'fas fa-moon';
-  localStorage.setItem('gessof-theme', dark ? 'dark' : 'light');
+  localStorage.setItem('academy-theme', dark ? 'dark' : 'light');
 }
-if (localStorage.getItem('gessof-theme') === 'dark') {
+if (localStorage.getItem('academy-theme') === 'dark') {
   document.body.classList.add('dark');
   document.querySelector('.pa-theme-btn i').className = 'fas fa-sun';
 }
@@ -1086,10 +1087,12 @@ function openVideo(secName, num, title, driveId) {
   document.getElementById('modalTitle').textContent = 'Clase ' + num + ': ' + title;
   document.getElementById('modalSummary').textContent = 'Resumen de "' + title + '" de la seccion "' + secName + '".';
   const wrap = document.getElementById('videoPlayerWrap');
-  if (driveId && driveId !== 'undefined') {
-    wrap.innerHTML = '<iframe src="https://drive.google.com/file/d/' + driveId + '/preview" style="width:100%;aspect-ratio:16/9;border:none;border-radius:var(--radius)" allow="autoplay" allowfullscreen></iframe>';
+  if (driveId && driveId !== 'undefined' && YouTubeVideos.getId('powerapps', driveId)) {
+    const frame = YouTubeVideos.createFrame('powerapps', driveId, title);
+    frame.style.cssText = 'width:100%;aspect-ratio:16/9;border:none;border-radius:var(--radius)';
+    wrap.replaceChildren(frame);
   } else {
-    wrap.innerHTML = '<div class="play-big"><i class="fas fa-play" style="margin-left:3px"></i></div><p>Video no disponible aun — falta el ID de Drive</p>';
+    wrap.innerHTML = '<div class="play-big"><i class="fas fa-play" style="margin-left:3px"></i></div><p>Video no disponible por ahora</p>';
   }
   document.getElementById('videoModal').classList.add('active');
   document.body.style.overflow = 'hidden';

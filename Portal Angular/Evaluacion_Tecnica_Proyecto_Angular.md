@@ -1,6 +1,6 @@
 # Evaluación Técnica — Proyecto Final Angular
 
-**GESSOF Ltda.** — Soluciones Tecnológicas y Talento Especializado
+**Academia TI** — Portal de aprendizaje
 
 **Curso:** Angular de Cero a Experto | Fernando Herrera  
 **Contenido cubierto hasta:** Sección 7

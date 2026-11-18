@@ -5,7 +5,9 @@ import { Header, Navigation, Footer, FloatingActions } from './components/Layout
 import { Hero } from './components/Hero';
 import { OverviewPanel, PhaseOnePanel, VirtualClassroomPanel, StudentsPanel, ResourcesPanel, CalendarPanel, GlossaryPanel, ToolsPanel, EvaluationPanel } from './components/Panels';
 import { Modal, Notification, Icon } from './components/UI';
-import { generateStudentPDF, loginUser, saveProgressToSheet, getAllStudentsFromSheet, getVideoUrlsFromSheet, saveVideoUrlToSheet, getVideoTextsFromSheet, addVideoTextToSheet, deleteVideoTextFromSheet, uploadFileToDrive, getFileContentFromSheet } from './services/pdfGenerator';
+import { generateStudentPDF } from './services/pdfGenerator';
+import { PLAY_VIDEO_EVENT } from './services/youtube';
+import { loginUser, saveProgress, getAllStudents, getVideoUrls, saveVideoUrl, getVideoTexts, addVideoText, deleteVideoText, uploadTextFile, getFileContent } from './services/localData';
 
 const VideoUrlForm: React.FC<{ currentUrl: string; onSave: (url: string) => void; onCancel: () => void; }> = ({ currentUrl, onSave, onCancel }) => {
     const [url, setUrl] = useState(currentUrl);
@@ -68,14 +70,14 @@ const TextManager: React.FC<{
         setIsSubmitting(true);
         try {
             showNotification('Subiendo archivo...', 'info');
-            const uploadResult = await uploadFileToDrive(newFile);
+            const uploadResult = await uploadTextFile(newFile);
             if (uploadResult.status !== 'success' || !uploadResult.fileUrl) {
                  throw new Error(uploadResult.message || 'Error en la subida del archivo.');
             }
             
             const fileUrl = uploadResult.fileUrl;
             showNotification('Archivo subido. Guardando referencia...', 'info');
-            await addVideoTextToSheet(videoId, newFileName, fileUrl);
+            await addVideoText(videoId, newFileName, fileUrl);
             
             const newTexts = [...texts, { fileName: newFileName, fileUrl: fileUrl }];
             setTexts(newTexts);
@@ -96,7 +98,7 @@ const TextManager: React.FC<{
 
     const handleDeleteText = async (fileUrl: string) => {
         try {
-            await deleteVideoTextFromSheet(videoId, fileUrl);
+            await deleteVideoText(videoId, fileUrl);
             const newTexts = texts.filter(text => text.fileUrl !== fileUrl);
             setTexts(newTexts);
             onTextsUpdated(videoId, newTexts);
@@ -136,8 +138,8 @@ const TextManager: React.FC<{
                     <input type="text" value={newFileName} onChange={(e) => setNewFileName(e.target.value)} className="w-full bg-dark/80 border border-primary/30 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Ej: Resumen de la clase" required />
                 </div>
                 <div>
-                    <label className="block text-sm font-medium text-slate-300 mb-1">Archivo (PDF, DOCX, TXT...)</label>
-                    <input id="file-upload" type="file" onChange={handleFileChange} className="w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/20 file:text-primary hover:file:bg-primary/40" required />
+                    <label className="block text-sm font-medium text-slate-300 mb-1">Archivo de texto (.txt o .md)</label>
+                    <input id="file-upload" type="file" accept=".txt,.md,text/plain,text/markdown" onChange={handleFileChange} className="w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/20 file:text-primary hover:file:bg-primary/40" required />
                 </div>
                 <div className="flex gap-2">
                     <button type="button" onClick={onClose} className="w-full bg-slate-600/50 hover:bg-slate-600/80 text-white font-bold py-2 px-4 rounded-lg transition-colors">Cancelar</button>
@@ -146,7 +148,7 @@ const TextManager: React.FC<{
                         {isSubmitting ? 'Subiendo...' : 'Subir y Guardar'}
                     </button>
                 </div>
-                 <p className="text-xs text-slate-500 text-center">El archivo se subirá a la carpeta centralizada de Google Drive.</p>
+                 <p className="text-xs text-slate-500 text-center">El texto se guarda en este navegador.</p>
             </form>
         </div>
     );
@@ -277,7 +279,7 @@ const QuizResultComponent: React.FC<{
 
 const App: React.FC = () => {
     const [isLoggingIn, setIsLoggingIn] = useState(false);
-    const [isDarkMode, setIsDarkMode] = useState(() => localStorage.getItem('gessof_dark') === 'true');
+    const [isDarkMode, setIsDarkMode] = useState(() => localStorage.getItem('academy_dark') === 'true');
     const [user, setUser] = useState<User | null>(null);
     const [students, setStudents] = useState<Student[]>([]);
     const [isLoadingStudents, setIsLoadingStudents] = useState(false);
@@ -289,23 +291,42 @@ const App: React.FC = () => {
     const [videoUrls, setVideoUrls] = useState<{ [key: string]: string }>({});
     const [videoTexts, setVideoTexts] = useState<{ [key: string]: VideoText[] }>({});
     const [isModalLoading, setIsModalLoading] = useState(false);
+    const [isVideoModal, setIsVideoModal] = useState(false);
 
     useEffect(() => {
         document.body.classList.toggle('dark', isDarkMode);
-        localStorage.setItem('gessof_dark', String(isDarkMode));
+        localStorage.setItem('academy_dark', String(isDarkMode));
     }, [isDarkMode]);
 
     const toggleDarkMode = () => setIsDarkMode(prev => !prev);
+
+    // Reproduce dentro del portal los videos públicos de YouTube de cada clase
+    useEffect(() => {
+        const onPlay = (event: Event) => {
+            const { embed, title } = (event as CustomEvent<{ embed: string; title: string }>).detail;
+            setModalTitle(title);
+            setIsVideoModal(true);
+            setModalContent(
+                <div className="relative w-full overflow-hidden rounded-xl bg-black" style={{ aspectRatio: '16 / 9' }}>
+                    <iframe src={embed} title={title} className="absolute inset-0 w-full h-full border-0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+                </div>
+            );
+        };
+        window.addEventListener(PLAY_VIDEO_EVENT, onPlay);
+        return () => window.removeEventListener(PLAY_VIDEO_EVENT, onPlay);
+    }, []);
 
     const debounceTimeout = useRef<number | null>(null);
 
     useEffect(() => {
         try {
-            const storedUser = window.localStorage.getItem('gessof_user');
+            const storedUser = window.localStorage.getItem('academy_user');
             if (storedUser) {
                 const loggedInUser: User = JSON.parse(storedUser);
                 setUser(loggedInUser);
-                const storedProgress = window.localStorage.getItem(`gessof_progress_${loggedInUser.email}`);
+                const storedProgress = window.localStorage.getItem(`academy_progress_${loggedInUser.email}`);
                 if (storedProgress) {
                     const parsed = JSON.parse(storedProgress);
                     setProgress(parsed);
@@ -315,7 +336,7 @@ const App: React.FC = () => {
                 }
             } else {
                 // Cargar progreso de invitado
-                const guestProgress = window.localStorage.getItem('gessof_progress_guest');
+                const guestProgress = window.localStorage.getItem('academy_progress_guest');
                 if (guestProgress) {
                     const parsed = JSON.parse(guestProgress);
                     setProgress(parsed);
@@ -331,8 +352,8 @@ const App: React.FC = () => {
         const fetchInitialData = async () => {
             try {
                 const [urlsResult, textsResult] = await Promise.all([
-                    getVideoUrlsFromSheet(),
-                    getVideoTextsFromSheet() // Fetch all texts
+                    getVideoUrls(),
+                    getVideoTexts() // Fetch all texts
                 ]);
 
                 if (urlsResult.status === 'success' && urlsResult.urls) {
@@ -385,7 +406,7 @@ const App: React.FC = () => {
             if (activeTab === 'students' && user?.role === 'Administrador' && students.length === 0) {
                 setIsLoadingStudents(true);
                 try {
-                    const result = await getAllStudentsFromSheet();
+                    const result = await getAllStudents();
                     if (result.status === 'success' && result.students) {
                         setStudents(result.students);
                     } else {
@@ -412,9 +433,9 @@ const App: React.FC = () => {
             if (loginResult.status === 'success' && loginResult.user) {
                 const loggedInUser = loginResult.user;
                 setUser(loggedInUser);
-                window.localStorage.setItem('gessof_user', JSON.stringify(loggedInUser));
+                window.localStorage.setItem('academy_user', JSON.stringify(loggedInUser));
     
-                const studentsResult = await getAllStudentsFromSheet();
+                const studentsResult = await getAllStudents();
                 let userProgress = {};
     
                 if (studentsResult.status === 'success' && studentsResult.students) {
@@ -428,7 +449,7 @@ const App: React.FC = () => {
                 }
     
                 if (Object.keys(userProgress).length === 0) {
-                    const storedProgress = window.localStorage.getItem(`gessof_progress_${loggedInUser.email}`);
+                    const storedProgress = window.localStorage.getItem(`academy_progress_${loggedInUser.email}`);
                     if (storedProgress) {
                         try {
                            userProgress = JSON.parse(storedProgress);
@@ -440,7 +461,7 @@ const App: React.FC = () => {
                 }
     
                 setProgress(userProgress);
-                window.localStorage.setItem(`gessof_progress_${loggedInUser.email}`, JSON.stringify(userProgress));
+                window.localStorage.setItem(`academy_progress_${loggedInUser.email}`, JSON.stringify(userProgress));
                 
                 showNotification(`¡Bienvenido ${loggedInUser.name}!`, 'success');
     
@@ -462,7 +483,7 @@ const App: React.FC = () => {
         setProgress({});
         setActiveTab('overview');
         window.location.hash = 'overview';
-        window.localStorage.removeItem('gessof_user');
+        window.localStorage.removeItem('academy_user');
         showNotification('Has cerrado sesión.', 'info');
     };
 
@@ -476,16 +497,16 @@ const App: React.FC = () => {
             const globalProgress = total > 0 ? `${Math.round((completed / total) * 100)}%` : '0%';
 
             try {
-                await saveProgressToSheet({
+                await saveProgress({
                     action: 'updateProgress',
                     email,
                     globalProgress,
                     fase1Progress: currentProgress,
                 });
-                 console.log("Progress saved to Google Sheet.");
+                 console.log("Progreso guardado en el navegador.");
             } catch (error) {
-                console.error("Failed to save progress to sheet:", error);
-                showNotification('Error al guardar progreso en la nube.', 'error');
+                console.error("Failed to save progress:", error);
+                showNotification('Error al guardar el progreso.', 'error');
             }
         }, 2000);
     }, [showNotification]);
@@ -495,13 +516,13 @@ const App: React.FC = () => {
         setProgress(newProgress);
 
         // Guardar localmente siempre
-        const storageKey = user ? `gessof_progress_${user.email}` : 'gessof_progress_guest';
+        const storageKey = user ? `academy_progress_${user.email}` : 'academy_progress_guest';
         window.localStorage.setItem(storageKey, JSON.stringify(newProgress));
         // Sincronizar con el dashboard principal (espera array de IDs completados)
         const completedIds = Object.keys(newProgress).filter(id => newProgress[id]);
         window.localStorage.setItem('n8n_progress_v1', JSON.stringify(completedIds));
 
-        // Sincronizar con Google Sheets solo si hay sesión
+        // Actualizar la vista de estudiantes solo si hay sesión
         if (user) {
             setStudents(prevStudents => prevStudents.map(student => {
                 if (student.email === user.email) {
@@ -524,7 +545,7 @@ const App: React.FC = () => {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `gessof_progress_global_${new Date().toISOString().split('T')[0]}.json`;
+        a.download = `academy_progress_global_${new Date().toISOString().split('T')[0]}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -541,13 +562,13 @@ const App: React.FC = () => {
     
     const handleSaveVideoUrl = async (videoId: string, url: string) => {
         try {
-            await saveVideoUrlToSheet(videoId, url);
+            await saveVideoUrl(videoId, url);
             setVideoUrls(prev => ({ ...prev, [videoId]: url }));
             showNotification('URL del video actualizada con éxito.', 'success');
             setModalContent(null);
         } catch (error) {
             console.error("Error saving video URL:", error);
-            showNotification('Error al guardar la URL del video.', 'error');
+            showNotification(error instanceof Error ? error.message : 'Error al guardar la URL del video.', 'error');
         }
     };
 
@@ -578,10 +599,10 @@ const App: React.FC = () => {
             fileUrl: m.url,
         }));
 
-        // Textos subidos vía Google Sheets
+        // Textos guardados en este navegador
         const sheetTexts = videoTexts[videoId] || [];
 
-        // Estudiantes ven solo locales; si no hay locales, usan los de Sheets
+        // Estudiantes ven los materiales del curso; si no hay, usan los textos guardados
         const allTexts = localMaterials.length > 0 ? localMaterials : sheetTexts;
 
         if (user?.role === 'Administrador') {
@@ -623,7 +644,7 @@ const App: React.FC = () => {
             const sourceTextUrl = texts[0].fileUrl; 
             
             showNotification('Obteniendo material de estudio...', 'info');
-            const contentResult = await getFileContentFromSheet(sourceTextUrl);
+            const contentResult = await getFileContent(sourceTextUrl);
 
             if (contentResult.status !== 'success' || !contentResult.content) {
                 throw new Error(contentResult.message || "No se pudo leer el contenido del archivo.");
@@ -705,7 +726,7 @@ const App: React.FC = () => {
             const newProgress = { ...progress };
             VIDEOS_FASE1_N8N.forEach(v => { newProgress[v.id] = true; });
             setProgress(newProgress);
-            const storageKey = user ? `gessof_progress_${user.email}` : 'gessof_progress_guest';
+            const storageKey = user ? `academy_progress_${user.email}` : 'academy_progress_guest';
             window.localStorage.setItem(storageKey, JSON.stringify(newProgress));
             // Sincronizar con el dashboard principal (espera array de IDs completados)
             const completedIds = Object.keys(newProgress).filter(id => newProgress[id]);
@@ -753,7 +774,7 @@ const App: React.FC = () => {
 
             <FloatingActions onExport={handleExportProgress} user={user} />
             
-            <Modal title={modalTitle} isOpen={!!modalContent || isModalLoading} onClose={() => { setModalContent(null); setIsModalLoading(false); }}>
+            <Modal title={modalTitle} wide={isVideoModal} isOpen={!!modalContent || isModalLoading} onClose={() => { setModalContent(null); setIsModalLoading(false); setIsVideoModal(false); }}>
                 {isModalLoading ? (
                     <div className="text-center p-8"><Icon name="fas fa-spinner fa-spin text-4xl text-primary" /><p className="mt-4 text-slate-300">Generando quiz con IA...</p></div>
                 ) : modalContent}

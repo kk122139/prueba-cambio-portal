@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Progress Manager
+ * Academia TI - Progress Manager
  * Módulo para gestionar el progreso del usuario y sincronizar checkboxes en tres niveles
  */
 

@@ -10,9 +10,10 @@ interface ModalProps {
     onClose: () => void;
     title: string;
     children: React.ReactNode;
+    wide?: boolean;
 }
 
-export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }) => {
+export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, wide = false }) => {
     if (!isOpen) return null;
 
     return (
@@ -21,7 +22,7 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }
             onClick={onClose}
         >
             <div
-                className="bg-white border border-slate-200 rounded-2xl max-w-lg w-full relative flex flex-col max-h-[90vh] shadow-2xl"
+                className={`bg-white border border-slate-200 rounded-2xl ${wide ? 'max-w-4xl' : 'max-w-lg'} w-full relative flex flex-col max-h-[90vh] shadow-2xl`}
                 onClick={e => e.stopPropagation()}
             >
                 {/* Header del modal */}

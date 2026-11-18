@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Video Player
+ * Academia TI - Video Player
  * Módulo para manejar la reproducción de videos y visualización de resúmenes
  * 
  * Este módulo se encarga de:
@@ -45,6 +45,7 @@ const VideoPlayer = {
             return;
         }
 
+        const requestId = this.openRequestId = (this.openRequestId || 0) + 1;
         this.currentVideo = video;
 
         // Actualizar título del modal
@@ -59,16 +60,18 @@ const VideoPlayer = {
 
         // Configurar el iframe del video
         this.setupVideoFrame(video);
+        const playbackUrl = this.videoFrame.src;
 
         // Cargar resumen
         await this.loadAndDisplaySummary(video);
+        if (requestId !== this.openRequestId) return;
 
         // BRIDGE: Si estamos en un iframe, usar el reproductor del padre para evitar bloqueos
         if (window.parent !== window) {
             const summaryHTML = document.getElementById('modalContent').innerHTML;
             window.parent.postMessage({
                 type: 'OPEN_VIDEO',
-                url: this.videoFrame.src,
+                url: playbackUrl,
                 title: video.titulo,
                 summary: summaryHTML
             }, '*');
@@ -93,9 +96,9 @@ const VideoPlayer = {
             videoContainer.style.display = 'block';
             this.videoFrame.src = CONFIG.YOUTUBE.EMBED_URL.replace('{VIDEO_ID}', video.idVideo);
         } else {
-            // Video de Google Drive
+            // Video público de YouTube asociado a la lección del curso
             videoContainer.style.display = 'block';
-            this.videoFrame.src = CONFIG.DRIVE.VIDEO_EMBED_URL.replace('{FILE_ID}', video.idVideo);
+            this.videoFrame.src = YouTubeVideos.embedUrl('springboot', video.idVideo);
         }
     },
 
@@ -120,6 +123,7 @@ const VideoPlayer = {
             isMicroservicios: true
         };
 
+        const requestId = this.openRequestId = (this.openRequestId || 0) + 1;
         this.currentVideo = video;
 
         // Actualizar título del modal
@@ -131,16 +135,18 @@ const VideoPlayer = {
 
         // Configurar el iframe del video
         this.setupVideoFrame(video);
+        const playbackUrl = this.videoFrame.src;
 
         // Cargar resumen didáctico
         await this.loadAndDisplaySummary(video);
+        if (requestId !== this.openRequestId) return;
 
         // BRIDGE: Si estamos en un iframe, usar el reproductor del padre
         if (window.parent !== window) {
             const summaryHTML = document.getElementById('modalContent').innerHTML;
             window.parent.postMessage({
                 type: 'OPEN_VIDEO',
-                url: this.videoFrame.src,
+                url: playbackUrl,
                 title: video.titulo,
                 summary: summaryHTML
             }, '*');
@@ -181,6 +187,7 @@ const VideoPlayer = {
         try {
             // Intentar cargar el resumen desde JSON
             const summary = await DataLoader.loadSummary(video.idVideo);
+            if (this.currentVideo !== video) return;
 
             if (summary) {
                 modalContent.innerHTML = this.renderSummary(summary);
@@ -338,6 +345,7 @@ const VideoPlayer = {
      * Cierra el modal y detiene el video
      */
     closeVideo() {
+        this.openRequestId = (this.openRequestId || 0) + 1;
         this.modal.style.display = 'none';
         document.body.style.overflow = 'auto';
         this.videoFrame.src = '';

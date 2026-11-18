@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - Video Player
+ * Academia TI - Video Player
  * Portal: Git & GitHub
  */
 
@@ -63,7 +63,7 @@ const VideoPlayer = {
 
     setupVideoFrame(video) {
         this.videoFrame.style.display = 'block';
-        this.videoFrame.src = CONFIG.DRIVE.VIDEO_EMBED_URL.replace('{FILE_ID}', video.idVideo);
+        this.videoFrame.src = YouTubeVideos.embedUrl('github', video.idVideo);
         const htmlPreview = document.getElementById('htmlPreview');
         if (htmlPreview) htmlPreview.style.display = 'none';
     },

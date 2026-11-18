@@ -1,5 +1,5 @@
 /**
- * GESSOF Academy - UI Builder
+ * Academia TI - UI Builder
  * Portal: Git & GitHub
  */
 

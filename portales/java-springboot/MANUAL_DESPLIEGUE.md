@@ -23,7 +23,7 @@ Para desplegar, solo necesitas copiar los siguientes archivos y carpetas al dire
 │
 ├── index.html                          # Archivo principal
 ├── Drive.csv                           # Base de datos de clases
-├── logo_gessof_academy_header_v2.png   # Logo
+├── logo-academia.svg   # Logo
 │
 ├── css/                                # Estilos
 │   ├── main.css

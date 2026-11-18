@@ -944,4 +944,4 @@ Client Secret debe guardarse seguro. No en código. Azure Key Vault típicamente
 **Fecha**: Junio 2026  
 **Total de Términos**: 400+  
 **Categorías**: 23  
-**Cliente**: GESSOF Ltda.
+**Cliente**: Academia TI

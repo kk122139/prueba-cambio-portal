@@ -4,3 +4,6 @@ _patch_password.ps1
 *.tmp
 .DS_Store
 _revision_local/
+.env
+.env.*
+!.env.example

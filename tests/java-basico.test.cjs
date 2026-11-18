@@ -1,4 +1,4 @@
-// Pruebas locales con Chrome/Chromium: ningún recurso externo ni Supabase es accesible.
+// Pruebas locales con Chrome/Chromium: ningún recurso externo es accesible.
 // Ejecutar: node --test tests/java-basico.test.cjs
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
 const originales = path.join(root, '_revision_local/2026-10-21-java-basico');
-const baseline = process.env.GESSOF_BASELINE === '1';
+const baseline = process.env.PORTAL_BASELINE === '1';
 const watchedKey = 'java_basico_videos_vistos';
 const favoriteKey = 'java_basico_favoritos';
 let server, browser, origin;
@@ -20,12 +20,6 @@ before(async () => {
         const filename = path.resolve(root, relative);
         if (!filename.startsWith(root + path.sep) || relative.startsWith('.')) {
             res.writeHead(403).end();
-            return;
-        }
-        // Reemplazar el único punto de acceso a Supabase, incluso para el código original.
-        if (relative.endsWith('js/supabase-config.js')) {
-            res.writeHead(200, { 'Content-Type': 'application/javascript' });
-            res.end('export async function getSupabase() { window.__dbCalls = (window.__dbCalls || 0) + 1; throw new Error("Supabase deshabilitado en pruebas"); }');
             return;
         }
         const snapshot = path.join(originales, relative);
@@ -198,15 +192,15 @@ test('Una actualización real cancela cualquier animación anterior', async t =>
     assert.equal(await page.locator('#progressText').textContent(), '3%');
 });
 
-test('La función de limpieza no llega a solicitar un cliente de base de datos', async t => {
+test('La función de limpieza del almacén local no borra avances', async t => {
     const { page } = await pagina(t);
     const result = await page.evaluate(async () => {
-        const client = await import('/js/supabase-client.js');
-        window.__dbCalls = 0;
+        const client = await import('/js/local-store.js');
+        const before = JSON.stringify(localStorage);
         const deleted = await client.deleteObsoleteCourseProgress();
-        return { deleted, calls: window.__dbCalls };
+        return { deleted, unchanged: before === JSON.stringify(localStorage) };
     });
-    assert.deepEqual(result, { deleted: false, calls: 0 });
+    assert.deepEqual(result, { deleted: false, unchanged: true });
 });
 
 test('El iframe notifica una vez por cambio y el portal actualiza el indicador, incluso al volver a cero', async t => {
